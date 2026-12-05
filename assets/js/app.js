@@ -1,0 +1,177 @@
+/* Survei App: navigasi, drawer, dan render data contoh (JavaScript vanilla). */
+(function () {
+  "use strict";
+
+  const config = window.SURVEI_CONFIG;
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => document.querySelectorAll(selector);
+
+  const shell = $("#app-shell");
+  const layer = $("#drawer-layer");
+  const drawer = $("#drawer");
+  const openButton = $("#menu-open");
+
+  /* ---------- Util ---------- */
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function icon(name, className) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const use = document.createElementNS(ns, "use");
+    svg.setAttribute("class", "icon " + (className || ""));
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "#i-" + name);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  /* ---------- Burger menu ---------- */
+  function renderMenu() {
+    const container = $("#drawer-menu");
+    config.menu.forEach((group) => {
+      const section = el("section", "menu-group");
+      const heading = el("h3", "menu-group__title");
+      heading.append(icon(group.icon, "icon--sm"), group.title);
+      const list = el("ul");
+      group.items.forEach(([route, label]) => {
+        const link = el("a", "menu-link");
+        link.href = "#/" + route;
+        link.dataset.route = route;
+        link.append(el("span", "", label), el("span", "badge badge--soon", "Segera Hadir"));
+        const item = el("li");
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      section.append(heading, list);
+      container.appendChild(section);
+    });
+  }
+
+  /* ---------- Data contoh ---------- */
+  function projectCard(project) {
+    const card = el("a", "project");
+    card.href = "#/ruang-proyek";
+
+    const avatar = el("span", "project__avatar");
+    avatar.appendChild(icon("graduation-cap", "icon--lg"));
+
+    const head = el("span", "project__head");
+    head.append(el("span", "project__name", project.name), el("span", "badge badge--active", project.status));
+
+    const bar = el("progress", "project__bar");
+    bar.max = 100;
+    bar.value = project.progress;
+    bar.setAttribute("aria-label", "Progres " + project.name);
+    const progress = el("span", "project__progress");
+    progress.append(bar, el("span", "project__percent", project.progress + "%"));
+
+    const body = el("span", "project__body");
+    body.append(head, el("span", "project__meta", project.type + " • Data contoh"), progress);
+    card.append(avatar, body);
+    return card;
+  }
+
+  function renderProjects() {
+    $$("[data-project-list]").forEach((container) => {
+      const limit = Number(container.dataset.projectList) || config.sampleProjects.length;
+      const projects = config.sampleProjects.slice(0, limit);
+      if (!projects.length) {
+        container.appendChild(el("p", "note", "Belum ada proyek."));
+        return;
+      }
+      projects.forEach((project) => container.appendChild(projectCard(project)));
+    });
+  }
+
+  /* ---------- WhatsApp ---------- */
+  function setupWhatsApp() {
+    const { number, message } = config.whatsapp;
+    const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+    $$("[data-whatsapp]").forEach((link) => { link.href = url; });
+  }
+
+  /* ---------- Drawer ---------- */
+  function setDrawer(open) {
+    if (layer.classList.contains("is-open") === open) return;
+    layer.classList.toggle("is-open", open);
+    document.body.classList.toggle("no-scroll", open);
+    openButton.setAttribute("aria-expanded", String(open));
+    drawer.inert = !open;
+    shell.inert = open; // fokus keyboard tetap di dalam drawer
+    (open ? $("#menu-close") : openButton).focus({ preventScroll: true });
+  }
+
+  function setupDrawer() {
+    openButton.addEventListener("click", () => setDrawer(true));
+    $$("[data-drawer-close]").forEach((node) => node.addEventListener("click", () => setDrawer(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setDrawer(false);
+    });
+    // Termasuk saat memilih halaman yang sedang terbuka
+    drawer.addEventListener("click", (event) => {
+      if (event.target.closest("a[data-route]")) setDrawer(false);
+    });
+  }
+
+  /* ---------- Router berbasis hash ---------- */
+  function findPage(route) {
+    if (config.pages[route]) return config.pages[route];
+    for (const group of config.menu) {
+      const match = group.items.find((item) => item[0] === route);
+      if (match) return { title: match[1], desc: "Menu " + group.title + "." };
+    }
+    return null;
+  }
+
+  function setActive(route) {
+    $$("[data-nav]").forEach((link) => {
+      if (link.dataset.nav === route) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    $$("[data-route]").forEach((link) => {
+      if (link.dataset.route === route) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function render(moveFocus) {
+    const route = location.hash.replace(/^#\/?/, "") || "beranda";
+    const isHome = route === "beranda";
+    const page = isHome ? null : findPage(route) ||
+      { title: "Halaman tidak ditemukan", desc: "Alamat yang dibuka tidak tersedia.", missing: true };
+
+    setDrawer(false);
+    $("#view-home").hidden = !isHome;
+    $("#view-page").hidden = isHome;
+
+    if (page) {
+      $("#page-title").textContent = page.title;
+      $("#page-desc").textContent = page.desc;
+      $("#page-projects").hidden = route !== "proyek";
+      $("#page-soon").hidden = route === "proyek" || Boolean(page.missing);
+    }
+
+    document.title = page ? page.title + " — " + config.appName : config.appName + " — Dari Ide, Jadi Temuan.";
+    setActive(route);
+    window.scrollTo(0, 0);
+    if (moveFocus) (page ? $("#page-title") : $("#konten")).focus({ preventScroll: true });
+  }
+
+  /* ---------- Mulai ---------- */
+  renderMenu();
+  renderProjects();
+  setupWhatsApp();
+  setupDrawer();
+  // Tautan "lewati" tidak boleh mengubah rute
+  $("[data-skip]").addEventListener("click", (event) => {
+    event.preventDefault();
+    $("#konten").focus();
+  });
+  window.addEventListener("hashchange", () => render(true));
+  render(false);
+})();
