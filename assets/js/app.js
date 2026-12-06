@@ -204,7 +204,6 @@
     $("#menu-open-icon use").setAttribute("href", focus ? "#i-ellipsis" : "#i-menu");
     // Judul halaman tetap ada untuk pembaca layar; tampilan visual memakai judul header
     $("#page-title").classList.toggle("sr-only", focus);
-    $(".page__back").hidden = focus;
   }
 
   function render(moveFocus) {
@@ -225,6 +224,8 @@
       $("#page-projects").hidden = route !== "proyek";
       $("#page-soon").hidden = route === "proyek" || Boolean(page.missing);
     }
+
+    $("#page-missing").hidden = !(page && page.missing);
 
     document.title = page ? page.title + " — " + config.appName : config.appName + " — Dari Ide, Jadi Temuan.";
     setActive(route);
