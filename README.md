@@ -44,7 +44,7 @@ Untuk tampilan HP: DevTools > Toggle device toolbar.
 | Font | `--font-family` di CSS dan tautan Google Fonts di `index.html` |
 | Nomor dan pesan WhatsApp | `whatsapp` di `assets/js/config.js` |
 | Proyek contoh | `sampleProjects` di `assets/js/config.js` |
-| Menu dan halaman | `menu` dan `pages` di `assets/js/config.js` |
+| Menu drawer (4 menu), halaman, rute utama | `drawer`, `pages`, `mainRoutes` di `assets/js/config.js` (`legacyMenu` = rute lama yang dipertahankan) |
 
 Ilustrasi `hero.svg` memakai warna tetap di dalam filenya.
 
@@ -71,7 +71,7 @@ Proyek Vercel **survei-app** (tim Klik Sumenep) sudah ada dan online di https://
    Build Command dan Output Directory kosong.
 
 Setelah tersambung, setiap push ke `main` di-deploy ke production.
-`.vercelignore` mencegah file dokumentasi ikut disajikan di website.
+`.vercelignore` mencegah `README.md`, `.env.example`, folder `Dokumen/`, dan folder `mockup/` ikut disajikan di website.
 
 ## Sebelum publik
 
