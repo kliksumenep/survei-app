@@ -30,6 +30,8 @@
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/guide.js" defer></script>
+  <script src="assets/js/create.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -64,6 +66,7 @@
   <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
   <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /> <path d="m20 20-4-4" /></symbol>
 </svg>
 
   <div id="app-shell">
@@ -92,10 +95,15 @@
 
       <!-- ============ BERANDA ============ -->
       <div id="view-home">
-        <section class="hero">
-          <img class="hero__art" src="assets/images/hero.svg" alt="" width="200" height="170">
-          <h1 class="hero__title">Semua urusan survei, lebih&nbsp;mudah.</h1>
-          <p class="hero__text">Buat pertanyaan, kumpulkan jawaban, dan lihat hasilnya.</p>
+        <section class="home-greeting" aria-labelledby="home-greeting-title">
+          <span class="home-greeting__avatar" aria-hidden="true">
+            <svg class="icon icon--lg"><use href="#i-user-round"/></svg>
+          </span>
+          <div class="home-greeting__content">
+            <p class="home-greeting__eyebrow">Survei App</p>
+            <h1 class="home-greeting__title" id="home-greeting-title">Selamat datang!</h1>
+            <p class="home-greeting__text">Mulai dari satu langkah kecil—buat survei atau lanjutkan proyek yang sudah berjalan.</p>
+          </div>
         </section>
 
         <section class="section" aria-labelledby="judul-fitur">
@@ -128,24 +136,26 @@
           </ul>
         </section>
 
-        <section class="section" aria-labelledby="judul-ringkasan">
-          <h2 class="section__title" id="judul-ringkasan">Ringkasan</h2>
-          <ul class="stats" id="home-stats"></ul>
-          <p class="note note--small">Data contoh. Angka asli muncul setelah survei berjalan.</p>
-        </section>
+        <div class="home-overview">
+          <section class="section home-overview__stats" aria-labelledby="judul-ringkasan">
+            <h2 class="section__title" id="judul-ringkasan">Ringkasan</h2>
+            <ul class="stats" id="home-stats"></ul>
+            <p class="note note--small">Data contoh. Angka asli muncul setelah survei berjalan.</p>
+          </section>
 
-        <section class="section" aria-labelledby="judul-proyek">
-          <div class="section__head">
-            <h2 class="section__title" id="judul-proyek">Proyek Terakhir</h2>
-            <a class="text-link" href="#/proyek">Lihat Semua <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
-          </div>
-          <div data-project-list="1"></div>
-        </section>
+          <section class="section home-overview__projects" aria-labelledby="judul-proyek">
+            <div class="section__head">
+              <h2 class="section__title" id="judul-proyek">Proyek Terakhir</h2>
+              <a class="text-link" href="#/proyek">Lihat Semua <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+            </div>
+            <div data-project-list="1"></div>
+          </section>
 
-        <section class="section" aria-labelledby="judul-aktivitas">
-          <h2 class="section__title" id="judul-aktivitas">Aktivitas Terbaru</h2>
-          <ul class="activity" id="home-activity"></ul>
-        </section>
+          <section class="section home-overview__activity" aria-labelledby="judul-aktivitas">
+            <h2 class="section__title">Aktivitas Terbaru</h2>
+            <ul class="activity" id="home-activity"></ul>
+          </section>
+        </div>
 
         <a class="ai-banner" href="#/ai">
           <svg class="icon ai-banner__icon"><use href="#i-sparkles"/></svg>
@@ -161,6 +171,9 @@
       <div id="view-page" class="page" hidden>
         <h1 class="page__title" id="page-title" tabindex="-1"></h1>
         <p class="page__desc" id="page-desc"></p>
+
+        <div class="create-flow" id="create-page" hidden></div>
+        <div class="guide" id="guide-page" hidden></div>
 
         <div id="page-projects" hidden>
           <div data-project-list="all"></div>
