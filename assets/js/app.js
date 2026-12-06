@@ -84,6 +84,39 @@
     });
   }
 
+  function renderSummary() {
+    const projects = config.sampleProjects;
+    const active = projects.filter((p) => p.status === "Aktif").length;
+    const answers = projects.reduce((sum, p) => sum + (p.responses || 0), 0);
+    const target = projects.reduce((sum, p) => sum + (p.target || 0), 0);
+    const stats = [
+      [String(active), "Proyek aktif"],
+      [String(answers), "Jawaban terkumpul"],
+      [String(target), "Target responden"]
+    ];
+    const list = $("#home-stats");
+    stats.forEach(([value, label]) => {
+      const item = el("li");
+      item.append(el("span", "stats__value", value), el("span", "stats__label", label));
+      list.appendChild(item);
+    });
+
+    const feed = $("#home-activity");
+    if (!config.sampleActivity.length) {
+      feed.appendChild(el("li", "note", "Belum ada aktivitas."));
+      return;
+    }
+    config.sampleActivity.forEach((entry) => {
+      const dot = el("span", "activity__dot");
+      dot.appendChild(icon("clock", "icon--sm"));
+      const body = el("span", "activity__body");
+      body.append(el("span", "activity__text", entry.text), el("span", "activity__meta", entry.detail + " • Data contoh"));
+      const item = el("li");
+      item.append(dot, body);
+      feed.appendChild(item);
+    });
+  }
+
   /* ---------- WhatsApp ---------- */
   function setupWhatsApp() {
     const { number, message } = config.whatsapp;
@@ -202,6 +235,7 @@
   /* ---------- Mulai ---------- */
   renderMenu();
   renderProjects();
+  renderSummary();
   setupWhatsApp();
   setupDrawer();
   // Tautan "lewati" tidak boleh mengubah rute
