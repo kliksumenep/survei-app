@@ -512,38 +512,22 @@
       needButtons + '<div class="guide-journey__path">' + path + '</div></section>';
   }
 
-  function renderLessons(openId) {
+  function renderLessons() {
     const list = state.root.querySelector("#guide-lessons");
     let visibleLessons = lessons;
     if (state.mode === "direct") {
       const selectedNeed = needs.find((need) => need.id === state.need);
       visibleLessons = selectedNeed ? lessons.filter((lesson) => selectedNeed.lessons.includes(lesson.id)) : [];
     }
-
     if (!visibleLessons.length) {
       list.innerHTML = '<p class="guide-empty">Pilih satu kebutuhan di atas untuk melihat panduannya.</p>';
       return;
     }
-
-    const autoOpen = openId || (state.mode === "from-start" ? "survey" : "");
     list.innerHTML = visibleLessons.map((lesson) => {
       const articleId = "lesson-" + state.category + "-" + lesson.id;
-      const article = findArticle(articleId);
-      const expanded = lesson.id === autoOpen;
-      return '<article class="guide-accordion"><h4 class="guide-accordion__heading">' +
-        '<button class="guide-accordion__trigger" id="guide-trigger-' + lesson.id + '" type="button" ' +
-        'aria-expanded="' + expanded + '" aria-controls="guide-panel-' + lesson.id + '" data-accordion="' + lesson.id + '">' +
-        '<span class="guide-accordion__number">' + (lessons.indexOf(lesson) + 1) + '</span>' +
-        '<span>' + escapeHtml(lesson.title) + '</span>' + icon("chevron-right", "guide-accordion__chevron") + '</button></h4>' +
-        '<div class="guide-accordion__panel" id="guide-panel-' + lesson.id + '" role="region" aria-labelledby="guide-trigger-' +
-        lesson.id + '"' + (expanded ? "" : " hidden") + '>' +
-        '<p><strong>Apa itu?</strong> ' + escapeHtml(lesson.what) + '</p>' +
-        '<p><strong>Mengapa penting?</strong> ' + escapeHtml(lesson.why) + '</p>' +
-        '<div><strong>Apa yang dilakukan?</strong><ul>' + lesson.actions.map((action) => '<li>' + escapeHtml(action) + '</li>').join("") + '</ul></div>' +
-        '<p class="guide-example"><strong>Contoh ' + escapeHtml(state.category) + ':</strong> ' +
-        escapeHtml(categories[state.category].examples[lesson.id]) + '</p>' +
-        '<div class="guide-accordion__footer"><button class="guide-text-button" type="button" data-open-article="' +
-        article.id + '">Baca panduan lengkap</button>' + renderCta(lesson.route, lesson.cta) + '</div></div></article>';
+      return '<button class="guide-material" type="button" data-open-article="' + articleId + '">' +
+        '<span class="guide-material__copy"><strong>' + escapeHtml(lesson.title) + '</strong>' +
+        '<span>' + escapeHtml(lesson.what) + '</span></span>' + icon("chevron-right", "icon--sm") + '</button>';
     }).join("");
   }
 
@@ -561,28 +545,32 @@
     state.root.querySelector("#guide-category-panel").innerHTML =
       '<div class="guide-category-intro"><h2>' + escapeHtml(category.label) + '</h2><p>' +
       escapeHtml(category.description) + '</p></div>' +
-      '<div id="guide-journey"></div>' +
-      '<section class="guide-content-section" aria-labelledby="guide-lessons-heading">' +
-      '<div class="guide-section-heading"><div><h3 id="guide-lessons-heading">Panduan dan Alur</h3>' +
-      '<p>Enam tahap umum survei. Buka satu materi untuk membaca penjelasannya.</p></div></div>' +
-      '<div class="guide-lessons" id="guide-lessons"></div></section>' +
-      '<section class="guide-content-section" aria-labelledby="guide-template-heading">' +
-      '<div class="guide-section-heading"><div><h3 id="guide-template-heading">Contoh dan Template</h3>' +
-      '<p>Kerangka awal untuk disesuaikan dengan tujuan dan responden.</p></div></div>' +
-      '<button class="guide-template-card" type="button" data-open-article="template-' + state.category + '">' +
+      '<details class="guide-group" data-guide-accordion>' +
+      '<summary class="guide-group__summary"><span><h3 id="guide-lessons-heading">Panduan dan Alur</h3>' +
+      '<p>Enam materi inti alur survei.</p></span>' + icon("chevron-right", "guide-group__chevron") + '</summary>' +
+      '<div class="guide-group__panel"><div class="guide-material-list" id="guide-lessons"></div></div></details>' +
+      '<details class="guide-group" data-guide-accordion>' +
+      '<summary class="guide-group__summary"><span><h3 id="guide-template-heading">Contoh dan Template</h3>' +
+      '<p>Kerangka yang dapat disesuaikan dengan kebutuhanmu.</p></span>' + icon("chevron-right", "guide-group__chevron") + '</summary>' +
+      '<div class="guide-group__panel"><button class="guide-template-card" type="button" data-open-article="template-' + state.category + '">' +
       '<span class="guide-template-card__icon">' + icon("clipboard-list", "icon--sm") + '</span><span><strong>' +
       escapeHtml(category.templateTitle) + '</strong><span>' + escapeHtml(category.templateSummary) +
-      '</span></span>' + icon("chevron-right", "icon--sm") + '</button></section>' +
-      '<section class="guide-content-section" aria-labelledby="guide-glossary-heading">' +
-      '<div class="guide-section-heading"><div><h3 id="guide-glossary-heading">Pengetahuan dan Istilah</h3>' +
-      '<p>Istilah survei dengan contoh sesuai kategori.</p></div></div>' +
-      '<div class="guide-glossary">' + glossary.map((entry) =>
-        '<button class="guide-term-card" type="button" data-open-article="term-' + state.category + '-' + entry.id + '">' +
-        '<strong>' + escapeHtml(entry.term) + '</strong><span>' + escapeHtml(entry.definition) + '</span>' +
-        '<span class="guide-term-card__more">Baca istilah ' + icon("chevron-right", "icon--sm") + '</span></button>'
-      ).join("") + '</div></section>';
+      '</span></span>' + icon("chevron-right", "icon--sm") + '</button></div></details>' +
+      '<details class="guide-group" data-guide-accordion>' +
+      '<summary class="guide-group__summary"><span><h3 id="guide-glossary-heading">Pengetahuan dan Istilah</h3>' +
+      '<p>Istilah penting dengan contoh sesuai konteks.</p></span>' + icon("chevron-right", "guide-group__chevron") + '</summary>' +
+      '<div class="guide-group__panel"><div class="guide-material-list">' + glossary.map((entry) =>
+        '<button class="guide-material" type="button" data-open-article="term-' + state.category + '-' + entry.id + '">' +
+        '<span class="guide-material__copy"><strong>' + escapeHtml(entry.term) + '</strong><span>' +
+        escapeHtml(entry.definition) + '</span></span>' + icon("chevron-right", "icon--sm") + '</button>'
+      ).join("") + '</div></div></details>' +
+      '<details class="guide-group guide-group--journey" data-guide-accordion>' +
+      '<summary class="guide-group__summary"><span><h3 id="guide-journey-heading">Jalur belajar (opsional)</h3>' +
+      '<p>Buka jika ingin menyesuaikan urutan belajar.</p></span>' + icon("chevron-right", "guide-group__chevron") + '</summary>' +
+      '<div class="guide-group__panel"><div id="guide-journey"></div></div></details>';
     renderJourney();
     renderLessons();
+    bindGuideAccordions();
   }
 
   function renderSearch(query) {
@@ -706,18 +694,18 @@
     renderCategoryContent();
   }
 
-  function openAccordion(openId) {
-    const triggers = state.root.querySelectorAll("[data-accordion]");
-    triggers.forEach((trigger) => {
-      const expanded = trigger.dataset.accordion === openId;
-      trigger.setAttribute("aria-expanded", String(expanded));
-      state.root.querySelector("#guide-panel-" + trigger.dataset.accordion).hidden = !expanded;
+  function bindGuideAccordions() {
+    const accordions = state.root.querySelectorAll("[data-guide-accordion]");
+    accordions.forEach((accordion) => {
+      if (accordion.dataset.exclusiveBound) return;
+      accordion.dataset.exclusiveBound = "true";
+      accordion.addEventListener("toggle", () => {
+        if (!accordion.open) return;
+        state.root.querySelectorAll("[data-guide-accordion]").forEach((other) => {
+          if (other !== accordion) other.open = false;
+        });
+      });
     });
-  }
-
-  function setAccordion(openId) {
-    const trigger = state.root.querySelector('[data-accordion="' + openId + '"]');
-    openAccordion(trigger.getAttribute("aria-expanded") === "true" ? "" : openId);
   }
 
   function onClick(event) {
@@ -743,12 +731,8 @@
       const selectedNeed = needs.find((need) => need.id === state.need);
       renderJourney();
       renderLessons(selectedNeed.lessons[0]);
-    } else if (target.dataset.accordion) {
-      setAccordion(target.dataset.accordion);
     } else if (target.dataset.openLesson) {
-      openAccordion(target.dataset.openLesson);
-      const panel = state.root.querySelector("#guide-panel-" + target.dataset.openLesson);
-      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      openArticle("lesson-" + state.category + "-" + target.dataset.openLesson, target);
     } else if (target.dataset.openArticle) {
       openArticle(target.dataset.openArticle, target);
     } else if (target.hasAttribute("data-article-back")) {
@@ -786,18 +770,20 @@
       '<div class="guide-search__field">' + icon("search", "icon--sm") +
       '<input id="guide-search" type="search" autocomplete="off" placeholder="Cari panduan, istilah, metode, atau template..."></div></div>' +
       '<section class="guide-search-results" id="guide-search-results" aria-live="polite" hidden></section>' +
-      '<div id="guide-main-content">' +
-      '<section class="guide-basics" id="guide-basics" aria-labelledby="guide-basics-title">' +
-      '<div class="guide-section-heading"><div><h2 id="guide-basics-title">Dasar-Dasar Survei</h2>' +
-      '<p>Konsep umum yang membantu sebelum menyusun dan menjalankan survei.</p></div></div>' +
-      '<div class="guide-basics-list" id="guide-basics-list"></div></section>' +
+            '<div id="guide-main-content">' +
       '<section class="guide-category-section" aria-labelledby="guide-category-title">' +
-      '<div class="guide-section-heading"><div><h2 id="guide-category-title">Pilih Kategori</h2>' +
-      '<p>Temukan contoh dan panduan yang sesuai dengan kebutuhanmu.</p></div></div>' +
+      '<div class="guide-section-heading"><div><h2 id="guide-category-title">Pilih konteks</h2>' +
+      '<p>Pilih Akademik, Bisnis, atau Organisasi untuk melihat materi yang sesuai.</p></div></div>' +
       '<div class="guide-tabs" id="guide-tabs" role="tablist" aria-label="Kategori panduan"></div>' +
       '<div class="guide-category-panel" id="guide-category-panel" role="tabpanel"></div></section>' +
+      '<section class="guide-basics" id="guide-basics" aria-labelledby="guide-basics-title">' +
+      '<details class="guide-group" data-guide-accordion>' +
+      '<summary class="guide-group__summary"><span><h2 id="guide-basics-title">Dasar-Dasar Survei</h2>' +
+      '<p>Konsep umum sebelum menyusun dan menjalankan survei.</p></span>' + icon("chevron-right", "guide-group__chevron") + '</summary>' +
+      '<div class="guide-group__panel"><div class="guide-basics-list" id="guide-basics-list"></div></div></details></section>' +
       '<aside class="guide-tip"><strong>Tips</strong><p>Pilih tujuan dan responden terlebih dahulu. Materi ini adalah panduan awal; tinjau kembali metode dan hasil sesuai kebutuhan penelitianmu.</p></aside>' +
-      '</div><section class="guide-article-view" id="guide-article" hidden></section>';
+
+'</div><section class="guide-article-view" id="guide-article" hidden></section>';
 
     renderBasics();
     renderTabs();
