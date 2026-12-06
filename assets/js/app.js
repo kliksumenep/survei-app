@@ -41,6 +41,13 @@
       const link = el("a", "menu-link");
       link.href = "#/" + entry.route;
       link.dataset.route = entry.route;
+      if (entry.modal) {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          setDrawer(false);
+          showInfoModal(entry.route);
+        });
+      }
       const main = el("span", "menu-link__main");
       main.append(icon(entry.icon), el("span", "", entry.label));
       link.appendChild(main);
@@ -123,8 +130,8 @@
 
   /* ---------- WhatsApp ---------- */
   function setupWhatsApp() {
-    const { number, message } = config.whatsapp;
-    const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+    
+    const url = whatsappUrl();
     $$("[data-whatsapp]").forEach((link) => { link.href = url; });
   }
 
@@ -245,6 +252,94 @@
     if (moveFocus) (isGuide ? guide.focusTarget() : isCreate ? createFlow.focusTarget() : page ? $("#page-title") : $("#konten")).focus({ preventScroll: true });
   }
 
+    function whatsappUrl() {
+    const { number, message } = config.whatsapp;
+    return "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+  }
+
+  const infoModals = {
+    pengaturan: {
+      title: "Pengaturan",
+      headline: "Atur pengalaman surveimu.",
+      description: "Kelola preferensi dan informasi akun dalam satu tempat.",
+      status: "Pengaturan belum tersedia sepenuhnya.",
+      ctaLabel: "Baca Panduan & Edukasi",
+      ctaRoute: "panduan-edukasi"
+    },
+    bantuan: {
+      title: "Pusat Bantuan",
+      headline: "Butuh bantuan menggunakan Survei App?",
+      description: "Temukan panduan dan bantuan untuk menggunakan fitur Survei App.",
+      ctaLabel: "Hubungi via WhatsApp",
+      whatsapp: true
+    },
+    tentang: {
+      title: "Tentang Survei App",
+      headline: "Dari Ide, Jadi Temuan.",
+      description: "Survei App membantu kamu menyusun survei, mengumpulkan jawaban, mengolah data, dan menyajikan hasil dalam satu tempat.",
+      ctaLabel: "Baca Panduan & Edukasi",
+      ctaRoute: "panduan-edukasi"
+    }
+  };
+
+  function showInfoModal(route) {
+    const content = infoModals[route];
+    if (!content) throw new Error("Missing drawer modal content for route: " + route);
+
+    const dialog = $("#info-modal");
+    $("#info-modal-title").textContent = content.title;
+    $("#info-modal-headline").textContent = content.headline;
+    $("#info-modal-description").textContent = content.description;
+    const status = $("#info-modal-status");
+    status.textContent = content.status || "";
+    status.hidden = !content.status;
+
+    const cta = $("#info-modal-cta");
+    cta.textContent = content.ctaLabel;
+    cta.removeAttribute("target");
+    cta.removeAttribute("rel");
+    delete cta.dataset.modalRoute;
+    if (content.whatsapp) {
+      cta.href = whatsappUrl();
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+    } else {
+      cta.href = "#/" + content.ctaRoute;
+      cta.dataset.modalRoute = content.ctaRoute;
+    }
+
+    dialog.showModal();
+    document.body.classList.add("no-scroll");
+    $("#info-modal-x").focus({ preventScroll: true });
+  }
+
+  function closeInfoModal() {
+    const dialog = $("#info-modal");
+    if (dialog.open) dialog.close();
+  }
+
+  function setupInfoModal() {
+    const dialog = $("#info-modal");
+    $("#info-modal-x").addEventListener("click", closeInfoModal);
+    $("#info-modal-dismiss").addEventListener("click", closeInfoModal);
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("no-scroll");
+      openButton.focus({ preventScroll: true });
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        closeInfoModal();
+        return;
+      }
+      const routeLink = event.target.closest("[data-modal-route]");
+      if (!routeLink) return;
+      event.preventDefault();
+      const nextRoute = routeLink.dataset.modalRoute;
+      closeInfoModal();
+      location.hash = "#/" + nextRoute;
+    });
+  }
+
   /* ---------- Mulai ---------- */
   guide.mount(guidePage);
   createFlow.mount(createPage);
@@ -253,6 +348,7 @@
   renderSummary();
   setupWhatsApp();
   setupDrawer();
+  setupInfoModal();
   // Tautan "lewati" tidak boleh mengubah rute
   $("[data-skip]").addEventListener("click", (event) => {
     event.preventDefault();
