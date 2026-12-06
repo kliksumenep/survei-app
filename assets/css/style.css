@@ -206,13 +206,13 @@ main.container {
 .is-focus .bottom-nav { display: none; }
 .is-focus main.container { padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom)); }
 
-.hero { position: relative; isolation: isolate; padding-block: var(--space-5) var(--space-6); }
+.hero { position: relative; isolation: isolate; padding-block: var(--space-3) var(--space-5); }
 .hero__art {
   position: absolute;
   z-index: -1;
   top: -4px;
   right: calc(-1 * var(--space-4));
-  width: clamp(130px, 42vw, 230px);
+  width: clamp(100px, 30vw, 170px);
   height: auto;
 }
 .hero__title {
@@ -264,12 +264,17 @@ main.container {
 .feature__desc { grid-column: 1 / -1; align-self: start; font-size: var(--font-caption); color: var(--color-text-on-tint); line-height: 1.45; }
 .feature--mint { background: var(--color-mint); }
 .feature--mint .feature__icon { color: var(--color-primary); }
-.feature--blue { background: var(--color-blue); }
-.feature--blue .feature__icon { color: var(--color-accent-blue); }
-.feature--amber { background: var(--color-amber); }
-.feature--amber .feature__icon { color: var(--color-accent-amber); }
-.feature--violet { background: var(--color-violet); }
-.feature--violet .feature__icon { color: var(--color-accent-violet); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.stats li { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-bg); }
+.stats__value { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-primary); }
+.stats__label { display: block; font-size: var(--font-caption); color: var(--color-text-secondary); line-height: 1.35; }
+.note--small { margin-top: var(--space-2); font-size: var(--font-caption); }
+.activity li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.activity li:last-child { border-bottom: 0; }
+.activity__dot { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--color-mint); color: var(--color-primary); }
+.activity__body { flex: 1; min-width: 0; }
+.activity__text { display: block; font-weight: 600; }
+.activity__meta { display: block; font-size: var(--font-caption); color: var(--color-text-secondary); }
 .feature:active, .project:active, .ai-banner:active { transform: scale(0.985); }
 
 /* ==========================================================================
