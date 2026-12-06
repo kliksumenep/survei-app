@@ -159,12 +159,18 @@
 
       <!-- ============ HALAMAN LAIN (diisi oleh app.js) ============ -->
       <div id="view-page" class="page" hidden>
-        <a class="btn btn--tertiary page__back" href="#/beranda"><svg class="icon icon--sm"><use href="#i-arrow-left"/></svg> Beranda</a>
         <h1 class="page__title" id="page-title" tabindex="-1"></h1>
         <p class="page__desc" id="page-desc"></p>
 
         <div id="page-projects" hidden>
           <div data-project-list="all"></div>
+        </div>
+
+        <div class="soon" id="page-missing" hidden>
+          <span class="soon__icon"><svg class="icon icon--lg"><use href="#i-circle-help"/></svg></span>
+          <div class="soon__actions">
+            <a class="btn btn--primary" href="#/beranda">Kembali ke Beranda</a>
+          </div>
         </div>
 
         <div class="soon" id="page-soon">
