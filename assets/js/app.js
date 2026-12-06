@@ -10,6 +10,10 @@
   const layer = $("#drawer-layer");
   const drawer = $("#drawer");
   const openButton = $("#menu-open");
+  const guidePage = $("#guide-page");
+  const guide = window.SURVEI_GUIDE;
+  const createPage = $("#create-page");
+  const createFlow = window.SURVEI_CREATE;
 
   /* ---------- Util ---------- */
   function el(tag, className, text) {
@@ -212,17 +216,25 @@
     const page = isHome ? null : findPage(route) ||
       { title: "Halaman tidak ditemukan", desc: "Alamat yang dibuka tidak tersedia.", missing: true };
     const focus = !config.mainRoutes.includes(route); // rute utama = navbar tampil
+    const isGuide = route === "panduan-edukasi";
+    const isCreate = route === "buat";
 
     setDrawer(false);
     $("#view-home").hidden = !isHome;
     $("#view-page").hidden = isHome;
+    guidePage.hidden = !isGuide;
+    createPage.hidden = !isCreate;
+    $("#view-page").classList.toggle("page--guide", isGuide);
+    $("#view-page").classList.toggle("page--create", isCreate);
+    $("#page-title").hidden = isGuide || isCreate;
+    $("#page-desc").hidden = isGuide || isCreate;
     setFocusMode(focus, page ? page.title : "");
 
     if (page) {
       $("#page-title").textContent = page.title;
       $("#page-desc").textContent = page.desc;
       $("#page-projects").hidden = route !== "proyek";
-      $("#page-soon").hidden = route === "proyek" || Boolean(page.missing);
+      $("#page-soon").hidden = route === "proyek" || isGuide || isCreate || Boolean(page.missing);
     }
 
     $("#page-missing").hidden = !(page && page.missing);
@@ -230,10 +242,12 @@
     document.title = page ? page.title + " — " + config.appName : config.appName + " — Dari Ide, Jadi Temuan.";
     setActive(route);
     window.scrollTo(0, 0);
-    if (moveFocus) (page ? $("#page-title") : $("#konten")).focus({ preventScroll: true });
+    if (moveFocus) (isGuide ? guide.focusTarget() : isCreate ? createFlow.focusTarget() : page ? $("#page-title") : $("#konten")).focus({ preventScroll: true });
   }
 
   /* ---------- Mulai ---------- */
+  guide.mount(guidePage);
+  createFlow.mount(createPage);
   renderMenu();
   renderProjects();
   renderSummary();
