@@ -44,12 +44,12 @@ window.SURVEI_CONFIG = {
   mainRoutes: ["beranda", "proyek", "ai", "akun"],
 
   // Drawer minimalis: 4 menu. Fitur operasional survei akan hidup di workspace proyek.
-  // soon: true menampilkan penanda "Segera Hadir".
+  // modal: true membuka pengenalan fitur tanpa berpindah rute.
   drawer: [
     { route: "panduan-edukasi", label: "Panduan & Edukasi", icon: "book-open" },
-    { route: "pengaturan", label: "Pengaturan", icon: "settings", soon: true },
-    { route: "bantuan", label: "Bantuan", icon: "circle-help", soon: true },
-    { route: "tentang", label: "Tentang", icon: "info", soon: true }
+    { route: "pengaturan", label: "Pengaturan", icon: "settings", modal: true },
+    { route: "bantuan", label: "Bantuan", icon: "circle-help", modal: true },
+    { route: "tentang", label: "Tentang", icon: "info", modal: true }
   ],
 
   // RUTE LAMA (dulu isi burger menu). Tidak tampil di drawer lagi, tetapi rutenya dipertahankan
