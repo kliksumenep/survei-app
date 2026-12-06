@@ -18,18 +18,37 @@ window.SURVEI_CONFIG = {
   // Halaman utama (bottom navigation dan kartu beranda)
   pages: {
     "proyek": { title: "Proyek", desc: "Daftar proyek penelitian dan surveimu." },
-    "buat": { title: "Buat", desc: "Mulai proyek atau survei baru." },
+    "buat": { title: "Buat Survei", desc: "Buat kuesioner dan siapkan surveimu untuk dibagikan kepada responden." },
     "ai": { title: "AI Assistant", desc: "Bantuan untuk penelitianmu. Layanan AI belum terhubung." },
     "akun": { title: "Akun", desc: "Profil dan pengaturan akunmu. Fitur masuk belum tersedia." },
     "buat-kuesioner": { title: "Buat Kuesioner", desc: "Membuat pertanyaan untuk survei atau penelitian." },
     "sebarkan-survei": { title: "Sebarkan Survei", desc: "Membagikan tautan dan mengumpulkan jawaban." },
     "olah-data": { title: "Olah Data", desc: "Memeriksa jawaban dan melakukan analisis." },
     "buat-laporan": { title: "Buat Laporan", desc: "Menyusun hasil menjadi laporan." },
-    "ruang-proyek": { title: "Ruang Proyek", desc: "Ringkasan dan pekerjaan di dalam satu proyek." }
+    "ruang-proyek": { title: "Ruang Proyek", desc: "Ringkasan dan pekerjaan di dalam satu proyek." },
+    // Tujuan menu drawer
+    "panduan-edukasi": { title: "Panduan & Edukasi", desc: "Belajar survei, dari dasar hingga laporan." },
+    "pengaturan": { title: "Pengaturan", desc: "Atur preferensi aplikasimu." },
+    "bantuan": { title: "Bantuan", desc: "Ada pertanyaan atau kendala? Hubungi kami." },
+    "tentang": { title: "Tentang Survei App", desc: "Informasi tentang Survei App." }
   },
 
-  // Isi burger menu. Setiap item: [rute, label]
-  menu: [
+  // Halaman utama: navbar bawah tampil. Rute lain = Mode Fokus (navbar bawah disembunyikan,
+  // header berisi panah kembali + judul).
+  mainRoutes: ["beranda", "proyek", "ai", "akun"],
+
+  // Drawer minimalis: 4 menu. Fitur operasional survei akan hidup di workspace proyek.
+  // soon: true menampilkan penanda "Segera Hadir".
+  drawer: [
+    { route: "panduan-edukasi", label: "Panduan & Edukasi", icon: "book-open", soon: true },
+    { route: "pengaturan", label: "Pengaturan", icon: "settings", soon: true },
+    { route: "bantuan", label: "Bantuan", icon: "circle-help", soon: true },
+    { route: "tentang", label: "Tentang Survei App", icon: "info", soon: true }
+  ],
+
+  // RUTE LAMA (dulu isi burger menu). Tidak tampil di drawer lagi, tetapi rutenya dipertahankan
+  // agar tautan lama tidak 404 sampai fiturnya pindah ke workspace proyek. Item: [rute, label]
+  legacyMenu: [
     { title: "Penelitian", icon: "flask-conical", items: [
       ["rencana-penelitian", "Rencana Penelitian"], ["variabel-indikator", "Variabel & Indikator"], ["metode-penelitian", "Metode Penelitian"] ] },
     { title: "Survei", icon: "clipboard-list", items: [

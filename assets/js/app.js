@@ -30,26 +30,22 @@
     return svg;
   }
 
-  /* ---------- Burger menu ---------- */
+  /* ---------- Burger menu (4 menu) ---------- */
   function renderMenu() {
-    const container = $("#drawer-menu");
-    config.menu.forEach((group) => {
-      const section = el("section", "menu-group");
-      const heading = el("h3", "menu-group__title");
-      heading.append(icon(group.icon, "icon--sm"), group.title);
-      const list = el("ul");
-      group.items.forEach(([route, label]) => {
-        const link = el("a", "menu-link");
-        link.href = "#/" + route;
-        link.dataset.route = route;
-        link.append(el("span", "", label), el("span", "badge badge--soon", "Segera Hadir"));
-        const item = el("li");
-        item.appendChild(link);
-        list.appendChild(item);
-      });
-      section.append(heading, list);
-      container.appendChild(section);
+    const list = el("ul");
+    config.drawer.forEach((entry) => {
+      const link = el("a", "menu-link");
+      link.href = "#/" + entry.route;
+      link.dataset.route = entry.route;
+      const main = el("span", "menu-link__main");
+      main.append(icon(entry.icon), el("span", "", entry.label));
+      link.appendChild(main);
+      if (entry.soon) link.appendChild(el("span", "badge badge--soon", "Segera Hadir"));
+      const item = el("li");
+      item.appendChild(link);
+      list.appendChild(item);
     });
+    $("#drawer-menu").appendChild(list);
   }
 
   /* ---------- Data contoh ---------- */
@@ -121,7 +117,7 @@
   /* ---------- Router berbasis hash ---------- */
   function findPage(route) {
     if (config.pages[route]) return config.pages[route];
-    for (const group of config.menu) {
+    for (const group of config.legacyMenu) {
       const match = group.items.find((item) => item[0] === route);
       if (match) return { title: match[1], desc: "Menu " + group.title + "." };
     }
@@ -139,15 +135,56 @@
     });
   }
 
+  /* ---------- Mode Fokus & tombol kembali ---------- */
+  // Riwayat dalam aplikasi: indeks disimpan di history.state agar tombol kembali tahu
+  // apakah ada halaman sebelumnya di aplikasi ini (0 = halaman dibuka langsung).
+  let navIndex = 0;
+
+  function syncHistory(isInitial) {
+    const state = history.state;
+    if (state && Number.isInteger(state.survei)) {
+      navIndex = state.survei; // kembali/maju: indeks entri itu sudah tersimpan
+      return;
+    }
+    navIndex = isInitial ? 0 : navIndex + 1; // entri baru dari tautan
+    history.replaceState({ survei: navIndex }, "");
+  }
+
+  function goBack() {
+    if (navIndex > 0) {
+      history.back();
+      return;
+    }
+    // Dibuka langsung: ganti entri ini dengan Beranda (tanpa menumpuk riwayat)
+    history.replaceState({ survei: 0 }, "", "#/beranda");
+    navIndex = 0;
+    render(true);
+  }
+
+  function setFocusMode(focus, title) {
+    shell.classList.toggle("is-focus", focus);
+    $("#app-header").classList.toggle("header--focus", focus);
+    $("#header-brand").hidden = focus;
+    $("#header-back").hidden = !focus;
+    $("#header-title").hidden = !focus;
+    $("#header-title").textContent = focus ? title : "";
+    $("#menu-open-icon use").setAttribute("href", focus ? "#i-ellipsis" : "#i-menu");
+    // Judul halaman tetap ada untuk pembaca layar; tampilan visual memakai judul header
+    $("#page-title").classList.toggle("sr-only", focus);
+    $(".page__back").hidden = focus;
+  }
+
   function render(moveFocus) {
     const route = location.hash.replace(/^#\/?/, "") || "beranda";
     const isHome = route === "beranda";
     const page = isHome ? null : findPage(route) ||
       { title: "Halaman tidak ditemukan", desc: "Alamat yang dibuka tidak tersedia.", missing: true };
+    const focus = !config.mainRoutes.includes(route); // rute utama = navbar tampil
 
     setDrawer(false);
     $("#view-home").hidden = !isHome;
     $("#view-page").hidden = isHome;
+    setFocusMode(focus, page ? page.title : "");
 
     if (page) {
       $("#page-title").textContent = page.title;
@@ -172,6 +209,11 @@
     event.preventDefault();
     $("#konten").focus();
   });
-  window.addEventListener("hashchange", () => render(true));
+  $("#header-back").addEventListener("click", goBack);
+  window.addEventListener("hashchange", () => {
+    syncHistory(false);
+    render(true);
+  });
+  syncHistory(true);
   render(false);
 })();
