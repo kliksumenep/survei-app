@@ -12,7 +12,13 @@ window.SURVEI_CONFIG = {
 
   // DATA CONTOH. Nantinya diganti data dari backend.
   sampleProjects: [
-    { name: "Kepuasan Mahasiswa", type: "Survei", status: "Aktif", progress: 75 }
+    { name: "Kepuasan Mahasiswa", type: "Survei", status: "Aktif", progress: 75, responses: 75, target: 100 }
+  ],
+
+  // DATA CONTOH aktivitas terbaru. Nantinya dari riwayat aktivitas proyek.
+  sampleActivity: [
+    { text: "Jawaban baru masuk", detail: "Kepuasan Mahasiswa", time: "Contoh" },
+    { text: "Draf kuesioner disimpan", detail: "Kepuasan Mahasiswa", time: "Contoh" }
   ],
 
   // Halaman utama (bottom navigation dan kartu beranda)
