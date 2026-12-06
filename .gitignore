@@ -1,4 +1,7 @@
-README.md
-.env.example
-Dokumen
-mockup
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.vercel
+node_modules/
