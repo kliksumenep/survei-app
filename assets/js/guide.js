@@ -633,8 +633,8 @@
       '<p class="guide-article__summary">' + escapeHtml(article.summary) + '</p>' +
       '<section><h2>Apa itu?</h2><p>' + escapeHtml(article.what || article.summary) + '</p></section>' +
       '<section><h2>Mengapa penting?</h2><p>' + escapeHtml(article.why || "Bagian ini membantu menghubungkan materi dengan tujuan survei.") + '</p></section>' +
-      '<section><h2>Apa yang dilakukan?</h2><ul>' + (article.actions || []).map((action) => '<li>' + escapeHtml(action) + '</li>').join("") + '</ul></section>' +
-      '<section class="guide-article__example"><h2>Contoh penerapan</h2><p>' + escapeHtml(article.example || "") + '</p></section>' +
+      '<section><h2>Apa yang perlu dilakukan?</h2><ul>' + (article.actions || []).map((action) => '<li>' + escapeHtml(action) + '</li>').join("") + '</ul></section>' +
+      '<section class="guide-article__example"><h2>Contohnya?</h2><p>' + escapeHtml(article.example || "") + '</p></section>' +
       (article.templateOutline ? '<section><h2>Kerangka yang dapat disesuaikan</h2><ol>' +
         article.templateOutline.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol></section>' : "") +
       templateNote +
