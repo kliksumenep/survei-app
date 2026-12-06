@@ -361,4 +361,11 @@
   });
   syncHistory(true);
   render(false);
-})();
+  document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && $("#info-modal").open) {
+                event.preventDefault();
+                closeInfoModal();
+        }
+  });
+  
+  })();
