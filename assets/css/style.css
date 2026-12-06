@@ -324,8 +324,7 @@ main.container {
    7. HALAMAN LAIN / SEGERA HADIR
    ========================================================================== */
 .page { max-width: 560px; margin-inline: auto; padding-top: var(--space-2); }
-.page__back { margin-left: calc(-1 * var(--space-3)); padding-inline: var(--space-3); }
-.page__title { margin-top: var(--space-2); font-size: var(--font-page-title); font-weight: 800; letter-spacing: -0.02em; }
+.page__title { margin-top: var(--space-1); font-size: var(--font-page-title); font-weight: 800; letter-spacing: -0.02em; }
 .page__desc { margin: var(--space-2) 0 var(--space-5); color: var(--color-text-secondary); }
 .soon {
   display: flex;
