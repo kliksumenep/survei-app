@@ -639,7 +639,7 @@
         article.templateOutline.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ol></section>' : "") +
       templateNote +
       (related ? '<section><h2>Istilah terkait</h2><div class="guide-related-list">' + related + '</div></section>' : "") +
-      '<section class="guide-article__action"><h2>Fitur Survei App terkait</h2>' +
+      '<section class="guide-article__action"><h2>Fitur Survei App yang terkait</h2>' +
       (article.route ? '<p>Rute ini tersedia, tetapi fiturnya masih berstatus Segera Hadir.</p>' + renderCta(article.route, article.cta || "Buka fitur terkait") :
         '<p>Gunakan materi ini sebagai panduan belajar. Rute fitur khusus untuk topik ini belum tersedia.</p>') +
       '</section></article>';
