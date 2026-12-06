@@ -24,7 +24,7 @@ window.SURVEI_CONFIG = {
   // Halaman utama (bottom navigation dan kartu beranda)
   pages: {
     "proyek": { title: "Proyek", desc: "Daftar proyek penelitian dan surveimu." },
-    "buat": { title: "Buat Survei", desc: "Buat kuesioner dan siapkan surveimu untuk dibagikan kepada responden." },
+    "buat": { title: "Mulai Survei Baru", desc: "Buat kuesioner dan siapkan surveimu untuk dibagikan kepada responden." },
     "ai": { title: "AI Assistant", desc: "Bantuan untuk penelitianmu. Layanan AI belum terhubung." },
     "akun": { title: "Akun", desc: "Profil dan pengaturan akunmu. Fitur masuk belum tersedia." },
     "buat-kuesioner": { title: "Buat Kuesioner", desc: "Membuat pertanyaan untuk survei atau penelitian." },
@@ -46,10 +46,10 @@ window.SURVEI_CONFIG = {
   // Drawer minimalis: 4 menu. Fitur operasional survei akan hidup di workspace proyek.
   // soon: true menampilkan penanda "Segera Hadir".
   drawer: [
-    { route: "panduan-edukasi", label: "Panduan & Edukasi", icon: "book-open", soon: true },
+    { route: "panduan-edukasi", label: "Panduan & Edukasi", icon: "book-open" },
     { route: "pengaturan", label: "Pengaturan", icon: "settings", soon: true },
     { route: "bantuan", label: "Bantuan", icon: "circle-help", soon: true },
-    { route: "tentang", label: "Tentang Survei App", icon: "info", soon: true }
+    { route: "tentang", label: "Tentang", icon: "info", soon: true }
   ],
 
   // RUTE LAMA (dulu isi burger menu). Tidak tampil di drawer lagi, tetapi rutenya dipertahankan
