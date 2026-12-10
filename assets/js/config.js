@@ -1,77 +1,30 @@
-/* ==========================================================================
-   Konfigurasi & data contoh. Ubah isi aplikasi dari file ini.
-   JANGAN menaruh API key atau secret apa pun di sini: file ini bisa dibaca publik.
-   ========================================================================== */
+/* Konfigurasi aplikasi. JANGAN menaruh API key atau secret di sini: file ini bisa dibaca publik. */
 window.SURVEI_CONFIG = {
   appName: "Survei App",
 
   whatsapp: {
-    number: "6281364300500", // nomor sementara, format internasional tanpa "+"
+    number: "6281364300500", // format internasional tanpa "+"
     message: "Halo, saya ingin bertanya tentang Survei App. Mohon bantuannya, terima kasih."
   },
 
-  // DATA CONTOH. Nantinya diganti data dari backend.
-  sampleProjects: [
-    { name: "Kepuasan Mahasiswa", type: "Survei", status: "Aktif", progress: 75, responses: 75, target: 100 }
-  ],
-
-  // DATA CONTOH aktivitas terbaru. Nantinya dari riwayat aktivitas proyek.
-  sampleActivity: [
-    { text: "Jawaban baru masuk", detail: "Kepuasan Mahasiswa", time: "Contoh" },
-    { text: "Draf kuesioner disimpan", detail: "Kepuasan Mahasiswa", time: "Contoh" }
-  ],
-
-  // Halaman utama (bottom navigation dan kartu beranda)
   pages: {
-    "proyek": { title: "Proyek", desc: "Daftar proyek penelitian dan surveimu." },
-    "buat": { title: "Mulai Survei Baru", desc: "Buat kuesioner dan siapkan surveimu untuk dibagikan kepada responden." },
-    "ai": { title: "AI Assistant", desc: "Bantuan untuk penelitianmu. Layanan AI belum terhubung." },
-    "akun": { title: "Akun", desc: "Profil dan pengaturan akunmu. Fitur masuk belum tersedia." },
-    "buat-kuesioner": { title: "Buat Kuesioner", desc: "Membuat pertanyaan untuk survei atau penelitian." },
-    "sebarkan-survei": { title: "Sebarkan Survei", desc: "Membagikan tautan dan mengumpulkan jawaban." },
-    "olah-data": { title: "Olah Data", desc: "Memeriksa jawaban dan melakukan analisis." },
-    "buat-laporan": { title: "Buat Laporan", desc: "Menyusun hasil menjadi laporan." },
-    "ruang-proyek": { title: "Ruang Proyek", desc: "Ringkasan dan pekerjaan di dalam satu proyek." },
-    // Tujuan menu drawer
-    "panduan-edukasi": { title: "Panduan & Edukasi", desc: "Belajar survei, dari dasar hingga laporan." },
-    "pengaturan": { title: "Pengaturan", desc: "Atur preferensi aplikasimu." },
-    "bantuan": { title: "Bantuan", desc: "Ada pertanyaan atau kendala? Hubungi kami." },
-    "tentang": { title: "Tentang Survei App", desc: "Informasi tentang Survei App." }
+    "buat": { title: "Buat Kuesioner" },
+    "buat-kuesioner": { title: "Buat Kuesioner" },
+    "panduan-edukasi": { title: "Panduan & Edukasi" },
+    "dasbor": { title: "Dasbor", desc: "Tempat mengelola survei, hasil, dan laporanmu." },
+    "sebarkan-survei": { title: "Bagikan Survei", desc: "Membagikan tautan dan mengumpulkan jawaban." },
+    "olah-data": { title: "Lihat & Olah Hasil", desc: "Memeriksa jawaban dan melakukan analisis." },
+    "buat-laporan": { title: "Susun Laporan", desc: "Menyusun hasil menjadi laporan." }
   },
 
-  // Halaman utama: navbar bawah tampil. Rute lain = Mode Fokus (navbar bawah disembunyikan,
-  // header berisi panah kembali + judul).
-  mainRoutes: ["beranda", "proyek", "ai", "akun"],
-
-  // Drawer minimalis: 4 menu. Fitur operasional survei akan hidup di workspace proyek.
-  // modal: true membuka pengenalan fitur tanpa berpindah rute.
-  drawer: [
-    { route: "panduan-edukasi", label: "Panduan & Edukasi", icon: "book-open" },
-    { route: "pengaturan", label: "Pengaturan", icon: "settings", modal: true },
-    { route: "bantuan", label: "Bantuan", icon: "circle-help", modal: true },
-    { route: "tentang", label: "Tentang", icon: "info", modal: true }
-  ],
-
-  // RUTE LAMA (dulu isi burger menu). Tidak tampil di drawer lagi, tetapi rutenya dipertahankan
-  // agar tautan lama tidak 404 sampai fiturnya pindah ke workspace proyek. Item: [rute, label]
-  legacyMenu: [
-    { title: "Penelitian", icon: "flask-conical", items: [
-      ["rencana-penelitian", "Rencana Penelitian"], ["variabel-indikator", "Variabel & Indikator"], ["metode-penelitian", "Metode Penelitian"] ] },
-    { title: "Survei", icon: "clipboard-list", items: [
-      ["buat-kuesioner", "Buat Kuesioner"], ["editor-pertanyaan", "Editor Pertanyaan"], ["perpustakaan-instrumen", "Perpustakaan Instrumen"] ] },
-    { title: "Pengumpulan Data", icon: "send", items: [
-      ["sebarkan-survei", "Sebarkan Survei"], ["pengisi-survei", "Pengisi Survei"], ["monitoring", "Monitoring"], ["enumerator", "Enumerator"] ] },
-    { title: "Pengolahan Data", icon: "database", items: [
-      ["periksa-jawaban", "Periksa Jawaban"], ["data-mentah", "Data Mentah"], ["data-bersih", "Data Bersih"] ] },
-    { title: "Analisis", icon: "chart-pie", items: [
-      ["statistik", "Statistik"], ["uji-validitas", "Uji Validitas"], ["uji-reliabilitas", "Uji Reliabilitas"], ["analisis-lanjutan", "Analisis Lanjutan"] ] },
-    { title: "Laporan", icon: "file-text", items: [
-      ["grafik-tabel", "Grafik dan Tabel"], ["interpretasi", "Interpretasi"], ["buat-laporan", "Buat Laporan"] ] },
-    { title: "AI Assistant", icon: "sparkles", items: [
-      ["asisten-penelitian", "Asisten Penelitian"], ["pemeriksa-pertanyaan", "Pemeriksa Pertanyaan"], ["bantuan-analisis", "Bantuan Analisis"] ] },
-    { title: "Kolaborasi", icon: "users", items: [
-      ["tim-penelitian", "Tim Penelitian"], ["dosen-pembimbing", "Dosen Pembimbing"], ["berbagi-proyek", "Berbagi Proyek"] ] },
-    { title: "Pengaturan", icon: "settings", items: [
-      ["profil", "Profil"], ["penyimpanan", "Penyimpanan"], ["sinkronisasi", "Sinkronisasi"], ["privasi", "Privasi"] ] }
+  // Menu samping. "info" = modal edukasi, "route" = pindah halaman, "whatsapp" = chat.
+  menu: [
+    { label: "Apa itu Survei App?", icon: "info", info: "Survei App membantu kamu membuat survei, mengumpulkan jawaban, dan menyusun hasilnya dalam satu tempat. Cocok untuk akademik, bisnis, dan organisasi." },
+    { label: "Buat Pertanyaan", icon: "file-plus-2", info: "Punya ide tapi bingung mulai bertanya? Tulis apa yang ingin kamu ketahui, lalu susun pertanyaannya satu per satu. Nanti AI bisa bantu merapikan." },
+    { label: "Bagikan Survei", icon: "send", info: "Terbitkan surveimu, salin tautannya, lalu kirim ke responden lewat WhatsApp atau media sosial." },
+    { label: "Lihat & Olah Hasil", icon: "chart-column", info: "Pantau jawaban yang masuk dan lihat ringkasannya dalam tabel serta grafik. Nanti AI bisa bantu membaca hasilnya." },
+    { label: "Susun Laporan", icon: "file-text", info: "Ubah hasil survei menjadi laporan yang rapi dan mudah dibaca. Nanti AI bisa bantu menuliskannya." },
+    { label: "Panduan & Edukasi", icon: "book-open", route: "panduan-edukasi" },
+    { label: "Hubungi Kami", icon: "message-circle", whatsapp: true }
   ]
 };
