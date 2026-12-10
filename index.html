@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
 
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/guide.js" defer></script>
@@ -67,6 +68,7 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
   <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /> <path d="m20 20-4-4" /></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 </svg>
 
   <div id="app-shell">
@@ -94,77 +96,53 @@
       <noscript><p class="note">Aktifkan JavaScript untuk menggunakan Survei App.</p></noscript>
 
       <!-- ============ BERANDA ============ -->
-      <div id="view-home">
-        <section class="home-greeting" aria-labelledby="home-greeting-title">
-          <span class="home-greeting__avatar" aria-hidden="true">
-            <svg class="icon icon--lg"><use href="#i-user-round"/></svg>
-          </span>
-          <div class="home-greeting__content">
-            <p class="home-greeting__eyebrow">Survei App</p>
-            <h1 class="home-greeting__title" id="home-greeting-title">Semua urusan survei, lebih mudah.</h1>
-            <p class="home-greeting__text">Buat pertanyaan, kumpulkan jawaban, dan lihat hasilnya dalam satu tempat.</p>
+      <div id="view-home" class="lp">
+        <section class="lp-hero">
+          <p class="lp-eyebrow">Survei App</p>
+          <h1>Semua urusan survei, lebih mudah.</h1>
+          <p class="lp-muted">Buat pertanyaan, kumpulkan jawaban, dan lihat hasilnya dalam satu tempat.</p>
+          <a class="btn btn--primary btn--block" href="#/buat">Buat Kuesioner</a>
+          <button class="lp-link" type="button" data-scroll="cara">Pelajari dulu caranya</button>
+        </section>
+
+        <section>
+          <h2>Survei untuk apa?</h2>
+          <div class="lp-tabs" role="group" aria-label="Kategori survei">
+            <button type="button" data-tab="0" aria-pressed="true">Akademik</button>
+            <button type="button" data-tab="1" aria-pressed="false">Bisnis</button>
+            <button type="button" data-tab="2" aria-pressed="false">Organisasi</button>
           </div>
+          <div class="lp-box" data-panel="0"><strong>Mahasiswa S1–S3 dan peneliti</strong><p>Susun kuesioner skripsi, tesis, disertasi, atau riset dengan lebih terarah.</p></div>
+          <div class="lp-box" data-panel="1" hidden><strong>Kenali pelangganmu</strong><p>Cari tahu kepuasan, kebutuhan, dan minat mereka.</p></div>
+          <div class="lp-box" data-panel="2" hidden><strong>Dengarkan anggotamu</strong><p>Kumpulkan masukan dan evaluasi kegiatan.</p></div>
         </section>
 
-        <section class="section" aria-labelledby="judul-fitur">
-          <h2 class="section__title" id="judul-fitur">Apa yang ingin kamu lakukan?</h2>
-          <ul class="features">
-            <li><a class="feature feature--mint" href="#/buat">
-              <svg class="icon feature__icon"><use href="#i-file-plus-2"/></svg>
-              <span class="feature__title">Buat Kuesioner</span>
-              <svg class="icon feature__arrow"><use href="#i-chevron-right"/></svg>
-              <span class="feature__desc">Susun pertanyaan untuk surveimu.</span>
-            </a></li>
-            <li><a class="feature feature--mint" href="#/sebarkan-survei">
-              <svg class="icon feature__icon"><use href="#i-send"/></svg>
-              <span class="feature__title">Sebarkan Survei</span>
-              <svg class="icon feature__arrow"><use href="#i-chevron-right"/></svg>
-              <span class="feature__desc">Bagikan tautan, kumpulkan jawaban.</span>
-            </a></li>
-            <li><a class="feature feature--mint" href="#/olah-data">
-              <svg class="icon feature__icon"><use href="#i-chart-column"/></svg>
-              <span class="feature__title">Olah Data</span>
-              <svg class="icon feature__arrow"><use href="#i-chevron-right"/></svg>
-              <span class="feature__desc">Periksa dan analisis jawaban.</span>
-            </a></li>
-            <li><a class="feature feature--mint" href="#/buat-laporan">
-              <svg class="icon feature__icon"><use href="#i-file-chart-column"/></svg>
-              <span class="feature__title">Buat Laporan</span>
-              <svg class="icon feature__arrow"><use href="#i-chevron-right"/></svg>
-              <span class="feature__desc">Sajikan hasil dalam laporan.</span>
-            </a></li>
-          </ul>
+        <section id="cara" tabindex="-1">
+          <h2>Dari ide, jadi temuan</h2>
+          <ol class="lp-steps">
+            <li><strong>Buat pertanyaan</strong><span>Mulai dari ide dan target responden.</span></li>
+            <li><strong>Bagikan survei</strong><span>Cukup kirim satu tautan.</span></li>
+            <li><strong>Lihat hasil</strong><span>Pantau jawaban yang masuk.</span></li>
+            <li><strong>Susun laporan</strong><span>Ubah hasil jadi laporan yang rapi.</span></li>
+          </ol>
         </section>
 
-        <div class="home-overview">
-          <section class="section home-overview__stats" aria-labelledby="judul-ringkasan">
-            <h2 class="section__title" id="judul-ringkasan">Ringkasan</h2>
-            <ul class="stats" id="home-stats"></ul>
-            <p class="note note--small">Data contoh. Angka asli muncul setelah survei berjalan.</p>
-          </section>
+        <section class="lp-box">
+          <h2>Dibantu AI</h2>
+          <p>Bingung menyusun pertanyaan atau membaca hasil? AI akan membantu. <strong>Segera hadir.</strong></p>
+        </section>
 
-          <section class="section home-overview__projects" aria-labelledby="judul-proyek">
-            <div class="section__head">
-              <h2 class="section__title" id="judul-proyek">Proyek Terakhir</h2>
-              <a class="text-link" href="#/proyek">Lihat Semua <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
-            </div>
-            <div data-project-list="1"></div>
-          </section>
+        <section>
+          <h2>Baru pertama bikin survei?</h2>
+          <p class="lp-muted">Pelajari dasarnya, singkat dan mudah.</p>
+          <a class="lp-link" href="#/panduan-edukasi">Buka Panduan &amp; Edukasi →</a>
+        </section>
 
-          <section class="section home-overview__activity" aria-labelledby="judul-aktivitas">
-            <h2 class="section__title">Aktivitas Terbaru</h2>
-            <ul class="activity" id="home-activity"></ul>
-          </section>
-        </div>
-
-        <a class="ai-banner" href="#/ai">
-          <svg class="icon ai-banner__icon"><use href="#i-sparkles"/></svg>
-          <span class="ai-banner__body">
-            <span class="ai-banner__title">AI Assistant</span>
-            <span class="ai-banner__text">Dapatkan bantuan untuk penelitianmu</span>
-          </span>
-          <span class="ai-banner__go"><svg class="icon"><use href="#i-chevron-right"/></svg></span>
-        </a>
+        <section class="lp-end">
+          <h2>Punya pertanyaan untuk dicari jawabannya?</h2>
+          <a class="btn btn--primary btn--block" href="#/buat">Buat Kuesioner</a>
+          <a class="lp-link" data-whatsapp target="_blank" rel="noopener">Hubungi kami via WhatsApp</a>
+        </section>
       </div>
 
       <!-- ============ HALAMAN LAIN (diisi oleh app.js) ============ -->
@@ -174,10 +152,6 @@
 
         <div class="create-flow" id="create-page" hidden></div>
         <div class="guide" id="guide-page" hidden></div>
-
-        <div id="page-projects" hidden>
-          <div data-project-list="all"></div>
-        </div>
 
         <div class="soon" id="page-missing" hidden>
           <span class="soon__icon"><svg class="icon icon--lg"><use href="#i-circle-help"/></svg></span>
@@ -198,15 +172,7 @@
       </div>
     </main>
 
-    <nav class="bottom-nav" aria-label="Navigasi utama">
-      <ul>
-        <li><a href="#/beranda" data-nav="beranda"><svg class="icon"><use href="#i-house"/></svg><span>Beranda</span></a></li>
-        <li><a href="#/proyek" data-nav="proyek"><svg class="icon"><use href="#i-folder"/></svg><span>Proyek</span></a></li>
-        <li><a class="bottom-nav__create" href="#/buat" data-nav="buat"><span class="bottom-nav__fab"><svg class="icon icon--lg"><use href="#i-plus"/></svg></span><span>Buat</span></a></li>
-        <li><a href="#/ai" data-nav="ai"><svg class="icon"><use href="#i-bot"/></svg><span>AI</span></a></li>
-        <li><a href="#/akun" data-nav="akun"><svg class="icon"><use href="#i-user-round"/></svg><span>Akun</span></a></li>
-      </ul>
-    </nav>
+    
   </div>
 
   <!-- ============ DRAWER (burger menu) ============ -->
@@ -231,12 +197,11 @@
         </button>
       </div>
       <h2 class="info-modal__title" id="info-modal-title"></h2>
-      <p class="info-modal__headline" id="info-modal-headline"></p>
       <p class="info-modal__description" id="info-modal-description"></p>
-      <p class="info-modal__status" id="info-modal-status" hidden></p>
+      <p class="info-modal__status" id="info-modal-status" hidden>Fitur ini masih terkunci. <a data-whatsapp target="_blank" rel="noopener">Hubungi pengembang</a></p>
       <div class="info-modal__actions">
-        <a class="btn btn--primary" id="info-modal-cta"></a>
         <button class="btn btn--secondary" type="button" id="info-modal-dismiss">Tutup</button>
+        <button class="btn btn--primary" type="button" id="info-modal-lock"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg> Lihat Detail</button>
       </div>
     </div>
   </dialog>
