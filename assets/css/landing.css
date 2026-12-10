@@ -1,0 +1,35 @@
+/* Halaman depan, menu, dan editor kuesioner */
+.lp, .ed { max-width: 520px; margin-inline: auto; }
+.lp section { margin-top: 48px; scroll-margin-top: 16px; }
+.lp section:focus { outline: none; }
+.lp section.lp-hero { margin-top: 32px; }
+.lp h1 { margin: 8px 0 12px; font-size: 2rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.025em; }
+.lp h2 { margin-bottom: 12px; font-size: var(--font-section); }
+.lp-hero .btn { margin-top: 24px; }
+.lp-eyebrow { color: var(--color-primary); font-size: var(--font-caption); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.lp-muted, .lp-box p, .lp-steps span { color: var(--color-text-secondary); }
+.lp-link { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 0; background: none; color: var(--color-primary); font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
+.lp-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--radius-card); background: var(--color-bg-secondary); }
+.lp-tabs button { min-height: 40px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text-secondary); font: inherit; cursor: pointer; }
+.lp-tabs button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-primary); font-weight: 700; box-shadow: var(--shadow-card); }
+.lp-box { margin-top: 12px; padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.lp-steps { padding: 0; list-style: none; counter-reset: s; }
+.lp-steps li { position: relative; padding: 8px 0 8px 44px; counter-increment: s; }
+.lp-steps li::before { content: counter(s); position: absolute; left: 0; top: 12px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-mint); color: var(--color-primary); font-weight: 700; }
+.lp-steps strong, .lp-steps span { display: block; }
+.lp-end { text-align: center; }
+
+.menu-link { width: 100%; border: 0; background: none; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.menu-split { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-border); }
+.info-modal__status a { color: var(--color-primary); font-weight: 700; }
+
+.ed-title { width: 100%; padding: 12px 0; border: 0; border-bottom: 2px solid var(--color-border); font: inherit; font-size: 1.375rem; font-weight: 800; }
+.ed-input { width: 100%; min-height: 44px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-button); background: var(--color-bg); color: inherit; font: inherit; font-size: 1rem; }
+.ed-row { display: flex; align-items: center; gap: 8px; }
+.ed-remove { margin-top: 8px; padding: 10px; border: 0; background: none; color: #a12a2a; font: inherit; cursor: pointer; }
+.ed-add { width: 100%; margin: 12px 0 24px; padding: 14px; border: 1.5px dashed var(--color-primary); border-radius: var(--radius-card); background: none; color: var(--color-primary); font: inherit; font-weight: 700; cursor: pointer; }
+.ed-choice { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.ed-scale { display: flex; justify-content: space-between; }
+.ed-heading { margin-top: 8px; font-size: 1.375rem; }
+.ed .btn--secondary { margin-top: 24px; }
+.ed-note { margin-top: 12px; text-align: center; }
