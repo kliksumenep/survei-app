@@ -10,6 +10,7 @@ function node(tag, className, text) {
 export async function mountAccount(root) {
   let user = null;
   let organizations = [];
+  let isMasterTemplateAdmin = false;
   let loading = false;
   let errorMessage = "";
   let statusMessage = "";
@@ -99,6 +100,11 @@ export async function mountAccount(root) {
       }
 
       const actions = node("div", "account-actions");
+      if (isMasterTemplateAdmin) {
+        const masterGenerator = node("a", "account-button secondary", "Generator Master");
+        masterGenerator.href = "#/generator-master";
+        actions.appendChild(masterGenerator);
+      }
       const dashboard = node("a", "account-button secondary", "Kembali ke Beranda");
       dashboard.href = "#/beranda";
       const signOut = node("button", "account-button secondary", loading ? "Memproses…" : "Keluar");
@@ -113,6 +119,7 @@ export async function mountAccount(root) {
           await OnlineApi.signOut();
           user = null;
           organizations = [];
+          isMasterTemplateAdmin = false;
           statusMessage = "Anda telah keluar dari akun.";
         } catch (error) {
           errorMessage = OnlineApi.authMessage(error, "general");
@@ -220,8 +227,10 @@ export async function mountAccount(root) {
     }
     loading = true;
     render();
+    isMasterTemplateAdmin = false;
     try {
       user = await OnlineApi.getUser();
+      isMasterTemplateAdmin = user ? await OnlineApi.isMasterTemplateAdmin() : false;
       organizations = user ? await OnlineApi.listOrganizations() : [];
       errorMessage = "";
     } catch (error) {

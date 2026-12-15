@@ -28,3 +28,21 @@
 .projects-page__notice{margin:10px 0;padding:11px 12px;border:1px solid #d6e8f1;border-radius:9px;background:#f2f9fc;color:#35566a;font-size:12px}
 .projects-page__notice.is-error{border-color:#edc2be;background:#fff6f5;color:#8c241d}
 @media(max-width:600px){.projects-page__login{grid-template-columns:1fr}.projects-page__login button{grid-column:auto}.projects-page__toolbar{align-items:stretch}.projects-page__toolbar .projects-page__muted{flex:1 0 100%}.projects-page__select{flex:1 1 100%;width:100%}.projects-page__survey{align-items:flex-start;flex-direction:column}.projects-page__actions{justify-content:flex-start}.projects-page__button{min-height:36px}}
+
+.projects-page { font-size: 16px; }
+.projects-page__heading h2 { font-size: 26px; letter-spacing: -.02em; }
+.projects-page__heading p,
+.projects-page__muted,
+.projects-page__notice { font-size: 14px; line-height: 1.5; }
+.projects-page__login label { font-size: 14px; }
+.projects-page__button { min-height: 44px; padding: 9px 14px; font-size: 15px; }
+.projects-page__button.secondary:hover { border-color: #bac9d9; }
+.projects-page__survey strong { font-size: 16px; line-height: 1.4; }
+.projects-page__survey small,
+.projects-page__response summary { font-size: 14px; line-height: 1.45; }
+.projects-page__response pre { font-size: 13px; }
+@media(max-width:600px) {
+  .projects-page__heading h2 { font-size: 23px; }
+  .projects-page__button { min-height: 44px; }
+  .projects-page__survey { padding: 15px; }
+}

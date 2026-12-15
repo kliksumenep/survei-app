@@ -350,7 +350,18 @@
   }
 
   function icon(name, className) {
-    return '<svg class="icon ' + (className || "") + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+    const iconNames = {
+      "graduation-cap": "mortarboard",
+      "chart-column": "bar-chart",
+      users: "people",
+      "chevron-right": "chevron-right",
+      "clipboard-list": "list-check",
+      "arrow-left": "arrow-left",
+      search: "search"
+    };
+    const iconName = iconNames[name];
+    if (!iconName) throw new Error("Ikon panduan tidak dikenali: " + name);
+    return '<i class="bi bi-' + iconName + ' icon ' + (className || "") + '" aria-hidden="true"></i>';
   }
 
   function getCategoryArticles(categoryId) {

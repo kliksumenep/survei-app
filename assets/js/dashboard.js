@@ -65,10 +65,9 @@ export async function mountDashboard(root) {
     const name = node("p", "dashboard-name", user?.name || user?.email || "Survei App");
     const intro = node("p", "dashboard-intro", "Mau membuat survei apa hari ini?");
     const actions = node("div", "dashboard-actions");
-    actions.append(
-      link("+ Buat Survei Baru", "#/buat", "dashboard-button"),
-      link("Lihat survei saya", "#/survei-saya", "dashboard-button secondary")
-    );
+    const createSurvey = link("Buat Survei Baru", "#/buat", "dashboard-button");
+    createSurvey.innerHTML = '<i class="bi bi-plus-circle" aria-hidden="true"></i><span>Buat Survei Baru</span>';
+    actions.append(createSurvey, link("Lihat survei saya", "#/survei-saya", "dashboard-button secondary"));
     heading.append(greeting, title, name, intro, actions);
     root.appendChild(heading);
 

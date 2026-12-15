@@ -17,8 +17,23 @@
   const projectsPage = $("#projects-page");
   const examplesPage = $("#examples-page");
   const accountPage = $("#account-page");
+  const masterGeneratorPage = $("#master-generator-page");
   const dashboardView = $("#view-dashboard");
   const primaryNav = $("#primary-nav");
+  const bootstrapIconNames = {
+    house: "house",
+    folder: "folder2",
+    plus: "plus-circle",
+    "book-open": "book",
+    "user-round": "person",
+    "chart-pie": "pie-chart",
+    "file-text": "file-earmark-text",
+    send: "send",
+    info: "info-circle",
+    "file-plus-2": "file-earmark-plus",
+    "chart-column": "bar-chart",
+    "message-circle": "chat-dots"
+  };
   const waUrl = "https://wa.me/" + config.whatsapp.number + "?text=" + encodeURIComponent(config.whatsapp.message);
   let navIndex = 0;
   let builderMountPromise = null;
@@ -32,6 +47,8 @@
   let examplesHandle = null;
   let accountMountPromise = null;
   let accountHandle = null;
+  let masterGeneratorMountPromise = null;
+  let masterGeneratorHandle = null;
   let publicSurveyHandle = null;
   let publicSurveySlug = "";
   let publicMountToken = 0;
@@ -123,6 +140,26 @@
       });
   }
 
+  function loadMasterGenerator() {
+    if (masterGeneratorHandle) {
+      void masterGeneratorHandle.refresh();
+      return;
+    }
+    if (masterGeneratorMountPromise) return;
+    masterGeneratorPage.replaceChildren();
+    masterGeneratorMountPromise = import("./master-generator.js")
+      .then(module => module.mountMasterGenerator(masterGeneratorPage))
+      .then(handle => { masterGeneratorHandle = handle; })
+      .catch(error => {
+        console.error("Generator Master gagal dimuat.", error);
+        const status = document.createElement("p");
+        status.className = "master-generator__notice is-error";
+        status.setAttribute("role", "alert");
+        status.textContent = "Generator Master gagal dimuat. Coba muat ulang halaman.";
+        masterGeneratorPage.replaceChildren(status);
+      });
+  }
+
   function renderPublicSurvey(slug) {
     shell.hidden = true;
     layer.hidden = true;
@@ -206,12 +243,14 @@
   }
 
   function createRouteLink(route, className) {
+    const iconName = bootstrapIconNames[route.icon];
+    if (!iconName) throw new Error("Ikon navigasi tidak dikenali: " + route.icon);
     const node = document.createElement("a");
     node.className = className || "menu-link";
     node.href = "#/" + route.path;
     node.dataset.route = route.path;
-    node.innerHTML = '<span class="menu-link__main"><svg class="icon" aria-hidden="true"><use href="#i-' +
-      route.icon + '"/></svg><span></span></span>';
+    node.innerHTML = '<span class="menu-link__main"><i class="bi bi-' +
+      iconName + ' icon" aria-hidden="true"></i><span></span></span>';
     node.querySelector("span span").textContent = route.label;
     node.addEventListener("click", () => setDrawer(false));
     return node;
@@ -231,6 +270,8 @@
   function renderPrimaryNav() {
     const list = $("#primary-nav-list");
     config.routes.filter((route) => route.primary).forEach((route) => {
+      const iconName = bootstrapIconNames[route.icon];
+      if (!iconName) throw new Error("Ikon navigasi tidak dikenali: " + route.icon);
       const li = document.createElement("li");
       const link = document.createElement("a");
       link.href = "#/" + route.path;
@@ -239,11 +280,11 @@
 
       if (route.path === "buat") {
         link.className = "bottom-nav__create";
-        link.innerHTML = '<span class="bottom-nav__fab"><svg class="icon" aria-hidden="true"><use href="#i-' +
-          route.icon + '"/></svg></span><span>' + route.label + "</span>";
+        link.innerHTML = '<span class="bottom-nav__fab"><i class="bi bi-' +
+          iconName + ' icon" aria-hidden="true"></i></span><span>' + route.label + "</span>";
       } else {
-        link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-' +
-          route.icon + '"/></svg><span>' + route.label + "</span>";
+        link.innerHTML = '<i class="bi bi-' +
+          iconName + ' icon" aria-hidden="true"></i><span>' + route.label + "</span>";
       }
 
       li.appendChild(link);
@@ -298,24 +339,28 @@
     const isProjects = route.view === "projects";
     const isExamples = route.view === "examples";
     const isAccount = route.view === "account";
-    const custom = isGuide || isCreate || isProjects || isExamples || isAccount;
+    const isMasterGenerator = route.view === "master-generator";
+    const custom = isGuide || isCreate || isProjects || isExamples || isAccount || isMasterGenerator;
     const isFocus = !isLanding && !isDashboard;
 
     setDrawer(false);
     $("#view-landing").hidden = !isLanding;
     dashboardView.hidden = !isDashboard;
     $("#view-page").hidden = isLanding || isDashboard;
-    primaryNav.hidden = isLanding;
+    primaryNav.hidden = isLanding || isCreate;
+    $("#konten").classList.toggle("without-bottom-nav", isLanding || isCreate);
     guidePage.hidden = !isGuide;
     createPage.hidden = !isCreate;
     projectsPage.hidden = !isProjects;
     examplesPage.hidden = !isExamples;
     accountPage.hidden = !isAccount;
+    masterGeneratorPage.hidden = !isMasterGenerator;
     if (isDashboard) loadDashboard();
     if (isCreate) loadBuilder();
     if (isProjects) loadProjects();
     if (isExamples) loadExamples();
     if (isAccount) loadAccount();
+    if (isMasterGenerator) loadMasterGenerator();
     $("#view-page").classList.toggle("page--guide", isGuide);
     $("#view-page").classList.toggle("page--create", isCreate);
 
@@ -325,6 +370,7 @@
     $("#header-back").hidden = !isFocus;
     $("#header-title").hidden = !isFocus;
     $("#header-title").textContent = page ? page.title : "";
+    openButton.hidden = isDashboard;
 
     if (page) {
       $("#page-title").textContent = page.title;
@@ -514,6 +560,7 @@
     dashboardHandle?.destroy();
     examplesHandle?.destroy();
     accountHandle?.destroy();
+    masterGeneratorHandle?.destroy();
   }, {once:true});
   renderMenu();
   renderPrimaryNav();

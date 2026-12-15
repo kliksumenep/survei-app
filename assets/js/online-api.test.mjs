@@ -10,6 +10,7 @@ const userId = "11111111-1111-4111-8111-111111111111";
 const organizationId = "22222222-2222-4222-8222-222222222222";
 const surveyId = "33333333-3333-4333-8333-333333333333";
 const versionId = "44444444-4444-4444-8444-444444444444";
+const masterTemplateId = "55555555-5555-4555-8555-555555555555";
 
 let storage;
 let requests;
@@ -309,4 +310,102 @@ test("dashboard response counts use an exact server count and retain available a
   assert.equal(countRequest.options.headers.Prefer, "count=exact");
   assert.equal(countRequest.options.headers.Range, "0-0");
   assert.equal(countRequest.options.headers["Accept-Profile"], "survei");
+});
+
+test("master admin access is checked through the authenticated survei schema", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/master_template_admins?")) {
+      return response([{ user_id: userId }]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  assert.equal(await OnlineApi.isMasterTemplateAdmin(), true);
+  const check = requests.find(request => request.url.includes("/rest/v1/master_template_admins?"));
+  assert.match(check.url, new RegExp(`user_id=eq\\.${userId}`));
+  assert.equal(check.options.headers["Accept-Profile"], "survei");
+  assert.equal(check.options.headers.Authorization, "Bearer test-access-token");
+});
+
+test("master metadata list and writes require an admin and use explicit schema headers", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/master_template_admins?")) {
+      return response([{ user_id: userId }]);
+    }
+    if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "GET") {
+      return response([]);
+    }
+    if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "POST") {
+      return response([{ id: masterTemplateId, status: "draft" }]);
+    }
+    if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "PATCH") {
+      return response([{ id: masterTemplateId, status: "review" }]);
+    }
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  assert.deepEqual(await OnlineApi.listMasterTemplates(), []);
+  const metadata = {
+    code: "SURVEI-UJI",
+    name: "Template Uji",
+    category: "academic",
+    description: "Deskripsi singkat.",
+    complexity: "intermediate",
+    thumbnail_url: ""
+  };
+  assert.equal((await OnlineApi.saveMasterTemplateMetadata(metadata)).status, "draft");
+  assert.equal((await OnlineApi.saveMasterTemplateMetadata(metadata, masterTemplateId)).status, "review");
+
+  const list = requests.find(request =>
+    request.url.includes("/rest/v1/master_templates?") && request.options.method === "GET"
+  );
+  assert.equal(list.options.headers["Accept-Profile"], "survei");
+  const insert = requests.find(request => request.options.method === "POST" &&
+    request.url.includes("/rest/v1/master_templates?"));
+  assert.equal(insert.options.headers["Content-Profile"], "survei");
+  assert.equal(insert.options.headers["Prefer"], "return=representation");
+  assert.deepEqual(JSON.parse(insert.options.body), {
+    ...metadata,
+    thumbnail_url: null,
+    status: "draft",
+    created_by: userId
+  });
+  const update = requests.find(request => request.options.method === "PATCH" &&
+    request.url.includes("/rest/v1/master_templates?"));
+  assert.equal(update.options.headers["Content-Profile"], "survei");
+  assert.equal(JSON.parse(update.options.body).updated_by, userId);
+  assert.equal(requests.some(request => request.url.includes("/rest/v1/master_template_versions")), false);
+});
+
+test("non-admin master metadata operations are rejected before table writes", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/master_template_admins?")) return response([]);
+    return response([]);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  await assert.rejects(OnlineApi.listMasterTemplates(), error => error.status === 403);
+  await assert.rejects(
+    OnlineApi.saveMasterTemplateMetadata({
+      code: "SURVEI-UJI",
+      name: "Template Uji",
+      category: "academic",
+      description: "",
+      complexity: "simple",
+      thumbnail_url: ""
+    }),
+    error => error.status === 403
+  );
+  assert.equal(requests.some(request => request.url.includes("/rest/v1/master_templates?")), false);
 });

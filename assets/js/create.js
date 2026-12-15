@@ -19,7 +19,7 @@
         (state.questions.length > 1 ? '<button class="ed-remove" type="button" data-remove>Hapus</button>' : "") + '</div>' +
         (hasOptions(q.type) ? '<textarea class="ed-input" data-key="options" rows="3" placeholder="Satu pilihan per baris" aria-label="Pilihan jawaban">' + esc(q.options) + '</textarea>' : "") +
         '</div>').join("") +
-      '<button class="ed-add" type="button" data-add>+ Tambah pertanyaan</button>' +
+      '<button class="ed-add" type="button" data-add><i class="bi bi-plus-circle" aria-hidden="true"></i> Tambah pertanyaan</button>' +
       '<button class="btn btn--primary btn--block" type="button" data-preview>Lihat Pratinjau</button>';
   }
 

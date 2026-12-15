@@ -4,24 +4,24 @@ import { OnlineApi } from "./online-api.js";
 const BUILDER_MARKUP = `<div id="adminMode">
     <header class="app-header">
       <div class="header-inner">
-        <a class="builder-back" href="#/survei-saya"><span aria-hidden="true">←</span> Survei Saya</a>
+        <a class="builder-back" href="#/survei-saya"><i class="bi bi-arrow-left icon" aria-hidden="true"></i> Survei Saya</a>
         <div class="header-survey">
           <input id="headerSurveyTitle" type="text" aria-label="Judul survei" placeholder="Beri judul survei">
           <span id="statusPill" class="status-pill" role="status" aria-live="polite">Belum disimpan</span>
         </div>
         <div class="header-actions">
-          <button id="previewBtn" class="btn secondary header-icon-button" type="button" aria-label="Preview" title="Preview"><span aria-hidden="true">◉</span></button>
-          <button id="publishBtn" class="btn accent" type="button">Terbitkan</button>
+          <button id="previewBtn" class="btn secondary header-icon-button" type="button" title="Lihat pratinjau"><i class="bi bi-eye" aria-hidden="true"></i><span>Preview</span></button>
+          <button id="publishBtn" class="btn accent" type="button"><i class="bi bi-send" aria-hidden="true"></i><span>Terbitkan</span></button>
           <div class="more-actions">
-            <button id="moreActionsBtn" class="btn secondary header-icon-button" type="button" aria-label="Tindakan lainnya" title="Tindakan lainnya" aria-expanded="false" aria-controls="moreActionsMenu"><span aria-hidden="true">⋮</span></button>
+            <button id="moreActionsBtn" class="btn secondary header-icon-button more-actions-trigger" type="button" aria-label="Tindakan lainnya" title="Tindakan lainnya" aria-expanded="false" aria-controls="moreActionsMenu"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
             <div id="moreActionsMenu" class="more-actions-menu" hidden>
-              <button id="saveBtn" type="button">Simpan lokal</button>
-              <button id="saveOnlineBtn" type="button">Simpan online</button>
-              <button id="accountBtn" type="button">Akun dan penyimpanan online</button>
-              <button id="newSurveyBtn" type="button">Buat survei baru</button>
-              <button id="loadBtn" type="button">Buka draft tersimpan</button>
-              <button id="exportBtn" type="button">Ekspor JSON</button>
-              <label class="more-actions-menu__file">Impor JSON<input id="importFile" type="file" accept=".json,application/json"></label>
+              <button id="saveBtn" type="button"><i class="bi bi-download" aria-hidden="true"></i> Simpan lokal</button>
+              <button id="saveOnlineBtn" type="button"><i class="bi bi-cloud-check" aria-hidden="true"></i> Simpan online</button>
+              <button id="accountBtn" type="button"><i class="bi bi-person-lock" aria-hidden="true"></i> Akun dan penyimpanan online</button>
+              <button id="newSurveyBtn" type="button"><i class="bi bi-file-earmark-plus" aria-hidden="true"></i> Buat survei baru</button>
+              <button id="loadBtn" type="button"><i class="bi bi-folder2-open" aria-hidden="true"></i> Buka draft tersimpan</button>
+              <button id="exportBtn" type="button"><i class="bi bi-box-arrow-down" aria-hidden="true"></i> Ekspor JSON</button>
+              <label class="more-actions-menu__file"><i class="bi bi-upload" aria-hidden="true"></i> Impor JSON<input id="importFile" type="file" accept=".json,application/json"></label>
             </div>
           </div>
         </div>
@@ -35,9 +35,9 @@ const BUILDER_MARKUP = `<div id="adminMode">
       </div>
 
       <nav class="tabs" aria-label="Menu builder">
-        <button class="tab-button" type="button" data-tab="questions" aria-selected="true">Pertanyaan</button>
-        <button class="tab-button" type="button" data-tab="answers" aria-selected="false">Jawaban</button>
-        <button class="tab-button" type="button" data-tab="settings" aria-selected="false">Setelan</button>
+        <button class="tab-button" type="button" data-tab="questions" aria-selected="true"><i class="bi bi-ui-checks" aria-hidden="true"></i> Pertanyaan</button>
+        <button class="tab-button" type="button" data-tab="answers" aria-selected="false"><i class="bi bi-chat-square-text" aria-hidden="true"></i> Jawaban</button>
+        <button class="tab-button" type="button" data-tab="settings" aria-selected="false"><i class="bi bi-sliders" aria-hidden="true"></i> Setelan</button>
       </nav>
 
       <section id="questionsView" class="builder-grid" aria-label="Editor pertanyaan">
@@ -47,12 +47,11 @@ const BUILDER_MARKUP = `<div id="adminMode">
               <h2>Pertanyaan survei <span id="questionCount"></span></h2>
               <p class="help">Pilih kartu untuk mengubah pertanyaan. Gunakan tombol panah untuk mengatur urutannya.</p>
             </div>
-            <button id="addQuestionTop" class="btn small" type="button">+ Tambah pertanyaan</button>
           </div>
           <div class="panel-body">
             <div id="questionList" class="question-list"></div>
             <div class="list-footer">
-              <button id="addQuestionBottom" class="btn secondary small" type="button">+ Tambah pertanyaan</button>
+              <button id="addQuestionBottom" class="btn secondary add-question-button" type="button"><i class="bi bi-plus-circle" aria-hidden="true"></i> Tambah pertanyaan</button>
             </div>
           </div>
         </section>
@@ -94,7 +93,7 @@ const BUILDER_MARKUP = `<div id="adminMode">
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <div id="onlineDialog" class="online-dialog-backdrop hidden">
     <section class="online-dialog" role="dialog" aria-modal="true" aria-labelledby="onlineDialogTitle">
-      <button id="closeOnlineDialog" class="online-dialog__close" type="button" aria-label="Tutup">×</button>
+      <button id="closeOnlineDialog" class="online-dialog__close" type="button" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       <h2 id="onlineDialogTitle">Akun dan penyimpanan online</h2>
       <p class="help">Draft lokal tetap tersedia tanpa login. Gunakan akun Survei App untuk menyimpan survei ke organisasi atau menerbitkannya.</p>
       <form id="onlineForm">
@@ -1062,18 +1061,18 @@ function createInstance(root) {
         <article class="question-row ${question.questionId === selectedQuestionId ? "selected" : ""}" draggable="true" data-question-id="${escapeHTML(question.questionId)}">
           <div class="question-row-main">
             <div class="question-row-heading">
-              <span class="drag-handle" aria-label="Geser pertanyaan" title="Geser untuk mengurutkan">⠿</span>
+              <span class="drag-handle" aria-label="Geser pertanyaan" title="Geser untuk mengurutkan"><i class="bi bi-grip-vertical" aria-hidden="true"></i></span>
               <button class="question-row-select" type="button" data-action="edit" data-id="${escapeHTML(question.questionId)}" aria-expanded="${question.questionId === selectedQuestionId}">
                 <strong>${index + 1}. ${escapeHTML(question.title || "Pertanyaan tanpa judul")}</strong>
                 <small>${escapeHTML(TYPE_NAMES[question.type] || question.type)} · ${question.required ? "Wajib dijawab" : "Opsional"}</small>
               </button>
             </div>
             <div class="question-row-actions" aria-label="Tindakan pertanyaan">
-              <button class="icon-button" type="button" data-action="edit" data-id="${escapeHTML(question.questionId)}" title="Edit pertanyaan" aria-label="Edit pertanyaan ${index + 1}"><span aria-hidden="true">✎</span><span class="question-action-label">Edit</span></button>
-              <button class="icon-button" type="button" data-action="duplicate" data-id="${escapeHTML(question.questionId)}" title="Duplikat" aria-label="Duplikat pertanyaan ${index + 1}"><span aria-hidden="true">⧉</span><span class="question-action-label">Salin</span></button>
-              <button class="icon-button" type="button" data-action="move-up" data-id="${escapeHTML(question.questionId)}" title="Naikkan" aria-label="Naikkan pertanyaan ${index + 1}" ${index === 0 ? "disabled" : ""}><span aria-hidden="true">↑</span><span class="question-action-label">Naik</span></button>
-              <button class="icon-button" type="button" data-action="move-down" data-id="${escapeHTML(question.questionId)}" title="Turunkan" aria-label="Turunkan pertanyaan ${index + 1}" ${index === model().questions.length - 1 ? "disabled" : ""}><span aria-hidden="true">↓</span><span class="question-action-label">Turun</span></button>
-              <button class="icon-button" type="button" data-action="delete" data-id="${escapeHTML(question.questionId)}" title="Hapus" aria-label="Hapus pertanyaan ${index + 1}"><span aria-hidden="true">⌫</span><span class="question-action-label">Hapus</span></button>
+              <button class="icon-button" type="button" data-action="edit" data-id="${escapeHTML(question.questionId)}" title="Edit pertanyaan" aria-label="Edit pertanyaan ${index + 1}"><i class="bi bi-pencil" aria-hidden="true"></i><span class="question-action-label">Edit</span></button>
+              <button class="icon-button" type="button" data-action="duplicate" data-id="${escapeHTML(question.questionId)}" title="Duplikat" aria-label="Duplikat pertanyaan ${index + 1}"><i class="bi bi-copy" aria-hidden="true"></i><span class="question-action-label">Salin</span></button>
+              <button class="icon-button" type="button" data-action="move-up" data-id="${escapeHTML(question.questionId)}" title="Naikkan" aria-label="Naikkan pertanyaan ${index + 1}" ${index === 0 ? "disabled" : ""}><i class="bi bi-arrow-up" aria-hidden="true"></i><span class="question-action-label">Naik</span></button>
+              <button class="icon-button" type="button" data-action="move-down" data-id="${escapeHTML(question.questionId)}" title="Turunkan" aria-label="Turunkan pertanyaan ${index + 1}" ${index === model().questions.length - 1 ? "disabled" : ""}><i class="bi bi-arrow-down" aria-hidden="true"></i><span class="question-action-label">Turun</span></button>
+              <button class="icon-button danger-action" type="button" data-action="delete" data-id="${escapeHTML(question.questionId)}" title="Hapus" aria-label="Hapus pertanyaan ${index + 1}"><i class="bi bi-trash3" aria-hidden="true"></i><span class="question-action-label">Hapus</span></button>
             </div>
             <div class="question-row-editor" data-question-editor="${escapeHTML(question.questionId)}" ${question.questionId === selectedQuestionId ? "" : "hidden"}></div>
           </div>
@@ -1102,11 +1101,11 @@ function createInstance(root) {
               <div class="option-edit-row">
                 <span class="option-index">${index + 1}</span>
                 <input class="text-control" type="text" value="${escapeHTML(value)}" data-array-type="${type}" data-array-key="${key}" data-array-index="${index}" aria-label="${escapeHTML(label)} ${index + 1}">
-                <button class="icon-button" type="button" data-action="remove-option" data-type="${type}" data-key="${key}" data-index="${index}" aria-label="Hapus ${escapeHTML(label)} ${index + 1}">×</button>
+                <button class="icon-button danger-action" type="button" data-action="remove-option" data-type="${type}" data-key="${key}" data-index="${index}" aria-label="Hapus ${escapeHTML(label)} ${index + 1}" title="Hapus pilihan"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
               </div>
             `).join("")}
           </div>
-          <button class="btn secondary small" type="button" data-action="add-option" data-type="${type}" data-key="${key}">+ Tambah baris</button>
+          <button class="btn secondary small" type="button" data-action="add-option" data-type="${type}" data-key="${key}"><i class="bi bi-plus" aria-hidden="true"></i> Tambah baris</button>
         </div>
       `;
     }
@@ -2116,7 +2115,6 @@ function createInstance(root) {
     root.querySelectorAll("[data-tab]").forEach(button => listen(button,"click",() => setTab(button.dataset.tab)));
     listen($("surveySelect"),"change",event => switchSurvey(event.target.value));
     listen($("newSurveyBtn"),"click",createNewSurvey);
-    listen($("addQuestionTop"),"click",addQuestion);
     listen($("addQuestionBottom"),"click",addQuestion);
     listen($("previewBtn"),"click",openPreview);
     listen($("exitPreviewBtn"),"click",exitPreview);

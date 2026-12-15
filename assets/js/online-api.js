@@ -242,6 +242,46 @@ async function surveyRowsById(surveyId, session) {
   }, session);
 }
 
+async function hasMasterTemplateAdminAccess(session) {
+  const rows = await selectRows("master_template_admins", {
+    select: "user_id",
+    user_id: `eq.${session.user.id}`,
+    limit: "1"
+  }, session);
+  return rows.some(row => row.user_id === session.user.id);
+}
+
+async function requireMasterTemplateAdminSession() {
+  const session = await requireSession();
+  if (!await hasMasterTemplateAdminAccess(session)) {
+    const error = new Error("Akses Generator Master hanya untuk master admin.");
+    error.status = 403;
+    throw error;
+  }
+  return session;
+}
+
+function masterTemplateMetadata(metadata) {
+  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+    throw new Error("Metadata master harus berupa objek.");
+  }
+  const categories = ["academic", "business", "organization"];
+  const complexities = ["simple", "intermediate", "expert"];
+  if (!categories.includes(metadata.category)) throw new Error("Pilih kategori master yang valid.");
+  if (!complexities.includes(metadata.complexity)) throw new Error("Pilih tingkat kompleksitas yang valid.");
+  if (typeof metadata.description !== "string") throw new Error("Deskripsi master harus berupa teks.");
+  const thumbnailUrl = metadata.thumbnail_url == null ? "" : metadata.thumbnail_url;
+  if (typeof thumbnailUrl !== "string") throw new Error("URL thumbnail harus berupa teks.");
+  return {
+    code: requireText(metadata.code, "Kode master"),
+    name: requireText(metadata.name, "Nama master"),
+    category: metadata.category,
+    description: metadata.description.trim(),
+    complexity: metadata.complexity,
+    thumbnail_url: thumbnailUrl.trim() || null
+  };
+}
+
 export const OnlineApi = Object.freeze({
   isValidEmail(email) {
     return typeof email === "string" && EMAIL_PATTERN.test(email.trim());
@@ -336,6 +376,40 @@ export const OnlineApi = Object.freeze({
   async getUser() {
     const session = await currentSession();
     return session ? session.user : null;
+  },
+
+  async isMasterTemplateAdmin() {
+    const session = await currentSession();
+    return session ? hasMasterTemplateAdminAccess(session) : false;
+  },
+
+  async listMasterTemplates() {
+    const session = await requireMasterTemplateAdminSession();
+    return selectRows("master_templates", {
+      select: "id,code,name,category,description,complexity,thumbnail_url,status,current_version_id,created_at,updated_at",
+      order: "category.asc,name.asc"
+    }, session);
+  },
+
+  async saveMasterTemplateMetadata(metadata, templateId) {
+    const session = await requireMasterTemplateAdminSession();
+    const payload = masterTemplateMetadata(metadata);
+    const isUpdate = templateId !== undefined;
+    const query = isUpdate ? { id: `eq.${requireUuid(templateId, "ID master")}` } : {};
+    const body = isUpdate
+      ? { ...payload, updated_by: session.user.id, updated_at: new Date().toISOString() }
+      : { ...payload, status: "draft", created_by: session.user.id };
+    const rows = await send(restPath("master_templates", query), {
+      method: isUpdate ? "PATCH" : "POST",
+      profile: SCHEMA,
+      prefer: "return=representation",
+      body,
+      session
+    });
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error("Server tidak mengembalikan metadata master yang tersimpan.");
+    }
+    return rows[0];
   },
 
   async createOrganization(name) {
