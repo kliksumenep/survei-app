@@ -5,3 +5,10 @@ Thumbs.db
 !.env.example
 .vercel
 node_modules/
+
+# Local archives, source copies, and test exports are not release inputs.
+/archive/
+/docs/source-github/
+/docs/CONSOLIDATION-MANIFEST.md
+/docs/Konsep Besar Survei App.docx
+/preview/akademik/*-draft.json

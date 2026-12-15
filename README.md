@@ -1,7 +1,6 @@
 # Survei App
 
-**Dari Ide, Jadi Temuan.** Frontend awal: beranda, burger menu, navigasi bawah, dan halaman "Segera Hadir".
-HTML, CSS, dan JavaScript vanilla. Tanpa framework, build step, atau backend.
+**Dari Ide, Jadi Temuan.** Aplikasi memakai HTML, CSS, dan JavaScript vanilla tanpa framework atau build step. Backend Supabase online disiapkan untuk penyimpanan draft, publikasi, dan respons; konfigurasi serta validasi penerapannya ada di [docs/backend-online.md](docs/backend-online.md).
 
 ## Struktur folder
 
@@ -11,12 +10,22 @@ survei-app/
 ├── favicon.svg
 ├── assets/
 │   ├── css/style.css     Design tokens (bagian atas) dan gaya komponen
-│   ├── js/config.js      WhatsApp, data contoh, judul halaman, isi menu
-│   ├── js/app.js         Router, drawer, active state, render
+│   ├── js/config.js      Konfigurasi Supabase publik, menu, dan rute
+│   ├── js/app.js         Router SPA, drawer, active state, dan lazy views
+│   ├── js/builder.js     Builder survei dan integrasi simpan/publikasi online
+│   ├── js/projects.js    Daftar survei dan tampilan respons
+│   ├── js/public-survey.js Halaman responden pada /s/:slug
+│   ├── js/online-api.js  Auth dan pemanggilan Supabase Auth/PostgREST/RPC
 │   └── images/           logo.svg, hero.svg, og-image.png
+├── shared/               Renderer bersama dan fixture schema v2
+├── supabase/              Riwayat migration dan sumber Edge Functions
+│   ├── config.toml
+│   ├── functions/
+│   └── migrations/
 ├── .env.example          Placeholder nama variabel (belum dipakai)
 ├── .gitignore
 ├── .vercelignore         File yang tidak ikut di-deploy
+├── vercel.json           Rewrite route survei publik ke SPA
 └── README.md
 ```
 
@@ -71,18 +80,19 @@ Proyek Vercel **survei-app** (tim Klik Sumenep) sudah ada dan online di https://
    Build Command dan Output Directory kosong.
 
 Setelah tersambung, setiap push ke `main` di-deploy ke production.
-`.vercelignore` mencegah `README.md`, `.env.example`, folder `Dokumen/`, dan folder `mockup/` ikut disajikan di website.
+`.vercelignore` mencegah dokumentasi, arsip, master, preview pengembangan, sumber Supabase, dan artefak lama ikut disajikan. `shared/` tetap perlu tersedia karena renderer publik memuatnya saat runtime.
 
 ## Sebelum publik
 
-- Ganti `DOMAIN-ANDA.example` di `index.html` (canonical, Open Graph, Twitter).
-- Ubah `meta robots` dari `noindex, nofollow` menjadi `index, follow`.
+- Canonical dan Open Graph saat ini menunjuk ke `https://survei-app.vercel.app/`; cocokkan kembali jika domain production berubah.
+- `meta robots` masih `noindex, nofollow`. Ubah ke `index, follow` hanya ketika siap diindeks publik.
 
-## Yang masih placeholder
+## Status modul dan backend
 
-- Semua halaman modul berstatus **Segera Hadir**.
-- Halaman Proyek hanya menampilkan data contoh dari `config.js`; progres 75% bukan data nyata.
-- Belum ada login, database, penyimpanan, sinkronisasi, mode offline/PWA, atau integrasi AI.
+- Builder tetap mendukung draft lokal tanpa login. Simpan permanen, publikasi, daftar proyek, dan respons memerlukan konfigurasi Supabase dan akun yang sudah menjadi anggota organisasi.
+- Halaman Analisis dan Laporan masih placeholder.
+- Upload berkas responden belum aktif. Simpan dan publikasi online memerlukan login dan keanggotaan organisasi; keduanya belum diuji ulang pada verifikasi terbaru karena sesi akun pengujian tidak tersedia.
+- Pembacaan survei publik dan pengiriman respons berhasil diuji pada survei integrasi khusus. Sumber Edge Functions tersimpan di repository, tetapi browser memakai Supabase Auth/PostgREST/RPC langsung dan tidak memanggil fungsi tersebut.
 - Domain, logo final, dan nomor WhatsApp masih sementara.
 
 ## Keamanan

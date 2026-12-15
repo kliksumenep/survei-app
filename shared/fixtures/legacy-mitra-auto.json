@@ -1,0 +1,127 @@
+{
+  "questions": [
+    {
+      "key": "first_visit",
+      "type": "yesno",
+      "q": "Apakah ini kunjungan pertama Anda ke Mitra Auto?"
+    },
+    {
+      "key": "last_service",
+      "type": "radio",
+      "q": "Layanan apa yang terakhir Anda gunakan di Mitra Auto?",
+      "opts": [
+        "Servis berkala",
+        "Ganti oli",
+        "Perbaikan mesin",
+        "Kelistrikan",
+        "AC mobil",
+        "Kaki-kaki dan rem",
+        "Lainnya"
+      ]
+    },
+    {
+      "key": "services",
+      "type": "checkbox",
+      "q": "Layanan apa saja yang pernah Anda gunakan di Mitra Auto?",
+      "opts": [
+        "Servis berkala",
+        "Ganti oli",
+        "Perbaikan mesin",
+        "Kelistrikan",
+        "AC mobil",
+        "Kaki-kaki dan rem",
+        "Lainnya"
+      ]
+    },
+    {
+      "key": "satisfaction",
+      "type": "scale",
+      "q": "Seberapa puas Anda terhadap pelayanan Mitra Auto secara keseluruhan?",
+      "opts": [
+        "1 · Sangat tidak puas",
+        "2 · Tidak puas",
+        "3 · Cukup puas",
+        "4 · Puas",
+        "5 · Sangat puas"
+      ]
+    },
+    {
+      "key": "staff_rating",
+      "type": "stars",
+      "q": "Bagaimana penilaian Anda terhadap keramahan petugas kami?"
+    },
+    {
+      "key": "reason",
+      "type": "choice_ae",
+      "q": "Apa alasan utama Anda memilih Mitra Auto?",
+      "opts": [
+        "A · Harga kompetitif",
+        "B · Lokasi strategis",
+        "C · Pelayanan ramah",
+        "D · Kualitas pengerjaan",
+        "E · Rekomendasi orang lain"
+      ]
+    },
+    {
+      "key": "vehicle",
+      "type": "select",
+      "q": "Apa merek kendaraan yang Anda gunakan?",
+      "opts": [
+        "Toyota",
+        "Honda",
+        "Suzuki",
+        "Mitsubishi",
+        "Daihatsu",
+        "Nissan",
+        "Hyundai",
+        "Wuling",
+        "Lainnya"
+      ]
+    },
+    {
+      "key": "promo",
+      "type": "toggle",
+      "q": "Apakah Anda bersedia menerima informasi promo dan pengingat servis?"
+    },
+    {
+      "key": "service_quality",
+      "type": "matrix",
+      "q": "Bagaimana penilaian Anda terhadap aspek pelayanan bengkel berikut?",
+      "rows": [
+        "Keramahan petugas",
+        "Kecepatan pelayanan",
+        "Kualitas pengerjaan",
+        "Kebersihan ruang tunggu"
+      ],
+      "cols": [
+        "Kurang",
+        "Cukup",
+        "Baik",
+        "Sangat baik"
+      ]
+    },
+    {
+      "key": "improvement",
+      "type": "ranking",
+      "q": "Urutkan aspek pelayanan yang menurut Anda paling perlu ditingkatkan.",
+      "opts": [
+        "Kecepatan pelayanan",
+        "Kualitas pengerjaan",
+        "Harga layanan",
+        "Fasilitas ruang tunggu"
+      ]
+    },
+    {
+      "key": "odometer",
+      "type": "input",
+      "inputType": "number",
+      "placeholder": "Contoh: 45000",
+      "q": "Berapa kilometer kendaraan Anda saat kunjungan terakhir?"
+    },
+    {
+      "key": "visit_proof",
+      "type": "datetimeupload",
+      "q": "Kapan kunjungan servis terakhir Anda? Unggah foto kendaraan atau bukti servis jika tersedia."
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+import assert from "node:assert/strict";
+import { afterEach, beforeEach, test } from "node:test";
+
+const originalWindow = globalThis.window;
+const originalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+const originalFetch = globalThis.fetch;
+const { OnlineApi } = await import("./online-api.js");
+
+const userId = "11111111-1111-4111-8111-111111111111";
+const organizationId = "22222222-2222-4222-8222-222222222222";
+const surveyId = "33333333-3333-4333-8333-333333333333";
+const versionId = "44444444-4444-4444-8444-444444444444";
+
+let storage;
+let requests;
+
+function response(payload, status = 200, headers = {}) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    headers: {
+      get(name) {
+        return headers[name.toLowerCase()] || null;
+      }
+    },
+    async text() {
+      return payload === null ? "" : JSON.stringify(payload);
+    }
+  };
+}
+
+function sessionResponse() {
+  return {
+    access_token: "test-access-token",
+    refresh_token: "test-refresh-token",
+    expires_in: 3600,
+    user: { id: userId, email: "tester@example.test" }
+  };
+}
+
+beforeEach(() => {
+  storage = new Map();
+  requests = [];
+  globalThis.window = {
+    SURVEI_CONFIG: {
+      supabase: {
+        url: "https://project.supabase.co",
+        publishableKey: "sb_publishable_test"
+      }
+    },
+    location: {
+      origin: "https://survei.example.test",
+      pathname: "/",
+      search: "",
+      hash: ""
+    }
+  };
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    writable: true,
+    value: {
+      getItem: key => storage.get(key) || null,
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: key => storage.delete(key)
+    }
+  });
+});
+
+afterEach(() => {
+  globalThis.window = originalWindow;
+  if (originalStorageDescriptor) {
+    Object.defineProperty(globalThis, "localStorage", originalStorageDescriptor);
+  } else {
+    delete globalThis.localStorage;
+  }
+  globalThis.fetch = originalFetch;
+});
+
+test("public survey and response use the exposed survei RPC schema", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).endsWith("/rpc/get_public_survey")) {
+      return response({
+        survey_id: surveyId,
+        version_id: versionId,
+        title: "Test survey",
+        description: "",
+        category: "academic",
+        snapshot: { surveyId, survey: { title: "Test survey" }, questions: [] }
+      });
+    }
+    return response("55555555-5555-4555-8555-555555555555");
+  };
+
+  const published = await OnlineApi.getPublicSurvey("test-survey");
+  assert.equal(published.versionId, versionId);
+  assert.equal(published.config.survey.title, "Test survey");
+  assert.deepEqual(JSON.parse(requests[0].options.body), { p_public_slug: "test-survey" });
+  assert.equal(requests[0].options.headers["Accept-Profile"], "survei");
+  assert.equal(requests[0].options.headers["Content-Profile"], "survei");
+
+  await OnlineApi.submitResponse("test-survey", versionId, { q1: "answer" });
+  assert.match(requests[1].url, /\/rpc\/submit_public_response$/);
+  assert.deepEqual(JSON.parse(requests[1].options.body), {
+    p_public_slug: "test-survey",
+    p_survey_version_id: versionId,
+    p_answers: { q1: "answer" }
+  });
+  assert.equal(requests[1].options.headers["Content-Profile"], "survei");
+});
+
+test("authenticated project reads and draft writes use survei profile headers", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/organization_memberships?")) {
+      return response([{ organization_id: organizationId, role: "owner" }]);
+    }
+    if (request.url.includes("/organizations?")) {
+      return response([{ id: organizationId, name: "Test org", slug: null }]);
+    }
+    if (request.url.includes("/surveys?")) return response([]);
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const organizations = await OnlineApi.listOrganizations();
+  assert.equal(organizations[0].role, "owner");
+  assert.equal(requests[1].options.headers["Accept-Profile"], "survei");
+
+  await OnlineApi.saveSurveyDraft({
+    surveyId,
+    survey: { title: "Test draft", description: "", category: "academic" }
+  }, organizationId);
+  const insert = requests.find(request => request.options.method === "POST" &&
+    request.url.endsWith("/rest/v1/surveys"));
+  assert.ok(insert);
+  assert.equal(insert.options.headers["Content-Profile"], "survei");
+  assert.equal(insert.options.headers["Accept-Profile"], "survei");
+  assert.equal(JSON.parse(insert.options.body).created_by, userId);
+  assert.equal(requests.some(request => request.url.includes("/functions/v1/")), false);
+});
+
+test("publication saves the draft, invokes publish_survey, and reads trigger-generated slug", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/surveys?") && request.options.method === "GET") {
+      if (request.url.includes("select=id%2Cpublic_slug")) {
+        return response([{
+          id: surveyId,
+          public_slug: "test-draft-33333333",
+          status: "published",
+          latest_published_version_id: versionId
+        }]);
+      }
+      return response([{ id: surveyId }]);
+    }
+    if (request.url.endsWith("/rpc/publish_survey")) return response(versionId);
+    if (request.url.includes("/rest/v1/survey_versions?")) {
+      return response([{ version_number: 1, published_at: "2026-12-15T00:00:00Z" }]);
+    }
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const result = await OnlineApi.publishSurvey({
+    surveyId,
+    survey: { title: "Test draft", description: "", category: "business" }
+  }, organizationId);
+  const publishCall = requests.find(request => request.url.endsWith("/rpc/publish_survey"));
+  assert.deepEqual(JSON.parse(publishCall.options.body), { p_survey_id: surveyId });
+  assert.equal(publishCall.options.headers["Content-Profile"], "survei");
+  assert.equal(publishCall.options.headers["Accept-Profile"], "survei");
+  assert.equal(result.slug, "test-draft-33333333");
+  assert.equal(result.versionId, versionId);
+});
+
+test("password recovery callback restores the session for password update", async () => {
+  window.location.hash = "#access_token=recovery-access&refresh_token=recovery-refresh&expires_in=3600&type=recovery";
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).endsWith("/auth/v1/user")) {
+      return response({ id: userId, email: "tester@example.test" });
+    }
+    return response({ id: userId });
+  };
+
+  const callback = await OnlineApi.consumeAuthCallback();
+  assert.equal(callback.type, "recovery");
+  await OnlineApi.setNewPassword("new-password");
+  const update = requests.find(request => request.url.endsWith("/auth/v1/user") &&
+    request.options.method === "PUT");
+  assert.equal(JSON.parse(update.options.body).password, "new-password");
+});
+
+test("signup, recovery request, and logout use Supabase Auth endpoints", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/signup")) {
+      return response({ id: userId, email: "tester@example.test" });
+    }
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    return response(null);
+  };
+
+  const registration = await OnlineApi.signUp("tester@example.test", "password");
+  assert.equal(registration.confirmationRequired, true);
+  await OnlineApi.requestPasswordReset("tester@example.test");
+  await OnlineApi.signIn("tester@example.test", "password");
+  await OnlineApi.signOut();
+
+  assert.equal(requests.some(request => request.url.includes("/auth/v1/signup?redirect_to=")), true);
+  assert.equal(requests.some(request => request.url.includes("/auth/v1/recover?redirect_to=")), true);
+  assert.equal(requests.some(request => request.url.endsWith("/auth/v1/logout")), true);
+  assert.equal(storage.has("survei-app:supabase-session:v1"), false);
+});
+
+test("auth inputs and errors are mapped to safe Indonesian messages", async () => {
+  let requestCount = 0;
+  globalThis.fetch = async () => {
+    requestCount += 1;
+    return response({ message: "Invalid login credentials" }, 400);
+  };
+
+  assert.equal(OnlineApi.isValidEmail("tester@example.test"), true);
+  assert.equal(OnlineApi.isValidEmail("bukan-email"), false);
+  await assert.rejects(
+    OnlineApi.signIn("bukan-email", "password"),
+    /Format email belum benar\. Periksa kembali alamat email Anda\./
+  );
+  assert.equal(requestCount, 0);
+  assert.equal(
+    OnlineApi.authMessage(new Error("Invalid login credentials"), "signin"),
+    "Email atau kata sandi tidak sesuai. Periksa kembali dan coba lagi."
+  );
+  assert.equal(
+    OnlineApi.authMessage(new Error("User already registered"), "signup"),
+    "Email ini sudah terdaftar. Silakan masuk atau gunakan fitur Lupa Kata Sandi."
+  );
+  assert.equal(
+    OnlineApi.authMessage(new TypeError("Failed to fetch"), "recover"),
+    "Koneksi bermasalah. Periksa internet Anda dan coba kembali."
+  );
+  assert.equal(
+    OnlineApi.authMessage(new Error("Password should be at least 8 characters"), "reset"),
+    "Kata sandi belum memenuhi ketentuan keamanan."
+  );
+});
+
+test("response records include the real publication snapshot for question labels", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/responses?")) {
+      return response([{
+        id: "55555555-5555-4555-8555-555555555555",
+        survey_id: surveyId,
+        survey_version_id: versionId,
+        answers: { "question-1": "Ya" },
+        submitted_at: "2026-12-15T10:00:00Z"
+      }]);
+    }
+    if (request.url.includes("/rest/v1/survey_versions?")) {
+      return response([{
+        id: versionId,
+        version_number: 2,
+        snapshot: {
+          questions: [{ questionId: "question-1", title: "Apakah survei ini jelas?" }]
+        }
+      }]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const rows = await OnlineApi.listResponses(surveyId);
+  assert.equal(rows[0].version_number, 2);
+  assert.equal(rows[0].snapshot.questions[0].title, "Apakah survei ini jelas?");
+  const versionRequest = requests.find(request => request.url.includes("/rest/v1/survey_versions?"));
+  assert.match(versionRequest.url, /snapshot/);
+});
+
+test("dashboard response counts use an exact server count and retain available account name", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) {
+      return response({
+        ...sessionResponse(),
+        user: {
+          ...sessionResponse().user,
+          user_metadata: { full_name: "Test User" }
+        }
+      });
+    }
+    return response([{ id: "55555555-5555-4555-8555-555555555555" }], 200, {
+      "content-range": "0-0/237"
+    });
+  };
+
+  const user = await OnlineApi.signIn("tester@example.test", "password");
+  assert.equal(user.name, "Test User");
+  assert.equal((await OnlineApi.getUser()).name, "Test User");
+  assert.equal(await OnlineApi.countResponses(surveyId), 237);
+  const countRequest = requests.find(request => request.url.includes("/rest/v1/responses?"));
+  assert.equal(countRequest.options.headers.Prefer, "count=exact");
+  assert.equal(countRequest.options.headers.Range, "0-0");
+  assert.equal(countRequest.options.headers["Accept-Profile"], "survei");
+});

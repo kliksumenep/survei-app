@@ -1,0 +1,32 @@
+project_id = "cfcsmrrgqjyssiptfwof"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public", "survei"]
+extra_search_path = ["public", "extensions", "survei"]
+max_rows = 1000
+
+[db.migrations]
+enabled = true
+schema_paths = ["./migrations/*.sql"]
+
+[functions.publish-survey]
+verify_jwt = false
+
+[functions.save-survey-draft]
+verify_jwt = false
+
+[functions.list-organizations]
+verify_jwt = false
+
+[functions.list-surveys]
+verify_jwt = false
+
+[functions.list-responses]
+verify_jwt = false
+
+[functions.get-public-survey]
+verify_jwt = false
+
+[functions.submit-response]
+verify_jwt = false

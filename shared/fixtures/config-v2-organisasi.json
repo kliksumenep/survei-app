@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "fx-survey-organisasi",
+  "slug": "fixture-kepuasan-keterlibatan-anggota",
+  "survey": {
+    "title": "Kepuasan dan Keterlibatan Anggota Organisasi",
+    "description": "Survei contoh untuk memahami pengalaman anggota, manfaat keanggotaan, komunikasi, dan peluang berpartisipasi dalam kegiatan organisasi.",
+    "surveyInfo": "Fixture ini digunakan untuk pengujian konfigurasi dan pola pertanyaan. Isilah berdasarkan pengalaman Anda sebagai anggota.",
+    "criteria": [
+      "Anggota aktif atau pernah mengikuti kegiatan organisasi."
+    ],
+    "consent": "Saya bersedia berpartisipasi secara sukarela dalam survei contoh ini."
+  },
+  "organizer": {
+    "name": "Organisasi Contoh",
+    "category": "Organisasi · Fixture",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "questions": [
+    {
+      "questionId": "fx-organisasi-membership",
+      "type": "yesno",
+      "title": "Apakah Anda saat ini terdaftar sebagai anggota organisasi?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "yesno": {
+          "options": ["Ya", "Tidak"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-tenure",
+      "type": "radio",
+      "title": "Sudah berapa lama Anda menjadi anggota?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": ["Kurang dari 1 tahun", "1–3 tahun", "4–6 tahun", "Lebih dari 6 tahun"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-activities",
+      "type": "checkbox",
+      "title": "Kegiatan organisasi apa saja yang pernah Anda ikuti?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": ["Pertemuan anggota", "Pelatihan", "Kegiatan sosial", "Musyawarah", "Program pengembangan anggota", "Belum pernah mengikuti kegiatan"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-communication",
+      "type": "scale",
+      "title": "Seberapa puas Anda terhadap kejelasan komunikasi organisasi kepada anggota?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": ["1 · Sangat tidak puas", "2 · Tidak puas", "3 · Cukup puas", "4 · Puas", "5 · Sangat puas"],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak puas",
+          "maxLabel": "Sangat puas"
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-event-rating",
+      "type": "stars",
+      "title": "Bagaimana penilaian Anda terhadap kegiatan organisasi yang terakhir diikuti?",
+      "description": "Lewati jika Anda belum mengikuti kegiatan.",
+      "required": false,
+      "typeSettings": {
+        "stars": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-benefit",
+      "type": "choice_ae",
+      "title": "Aspek manfaat keanggotaan apa yang paling penting untuk ditingkatkan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "choice_ae": {
+          "options": ["A · Akses informasi", "B · Pelatihan dan pengembangan", "C · Dukungan antaranggota", "D · Kesempatan berpartisipasi", "E · Layanan administrasi"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-channel",
+      "type": "select",
+      "title": "Saluran komunikasi mana yang paling nyaman Anda gunakan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "select": {
+          "options": ["Grup pesan", "Email", "Situs atau portal anggota", "Pertemuan langsung", "Telepon", "Lainnya"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-volunteer",
+      "type": "toggle",
+      "title": "Apakah Anda bersedia menjadi relawan pada kegiatan organisasi berikutnya?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "toggle": {
+          "label": "Ya, saya bersedia berpartisipasi"
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-services-matrix",
+      "type": "matrix",
+      "title": "Nilai pengalaman Anda terhadap layanan organisasi berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": ["Kemudahan mendapatkan informasi", "Kecepatan tanggapan pengurus", "Kejelasan administrasi anggota", "Manfaat program keanggotaan"],
+          "cols": ["Sangat kurang", "Kurang", "Baik", "Sangat baik"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-priorities",
+      "type": "ranking",
+      "title": "Urutkan prioritas perbaikan organisasi menurut Anda.",
+      "description": "Urutan 1 berarti prioritas tertinggi.",
+      "required": false,
+      "typeSettings": {
+        "ranking": {
+          "options": ["Komunikasi dengan anggota", "Kualitas kegiatan", "Layanan administrasi", "Manfaat keanggotaan"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-suggestion",
+      "type": "input",
+      "title": "Apa satu saran singkat untuk meningkatkan keterlibatan anggota?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Tuliskan saran singkat",
+          "min": "",
+          "max": ""
+        }
+      }
+    },
+    {
+      "questionId": "fx-organisasi-last-activity",
+      "type": "datetimeupload",
+      "title": "Kapan terakhir kali Anda mengikuti kegiatan organisasi? Bukti kegiatan dapat dipilih jika tersedia.",
+      "description": "Pemilihan berkas di sini hanya contoh input lokal, bukan konfirmasi unggah.",
+      "required": false,
+      "typeSettings": {
+        "datetimeupload": {
+          "includeDate": true,
+          "includeTime": false,
+          "allowUpload": true,
+          "dateMin": "",
+          "dateMax": ""
+        }
+      }
+    }
+  ],
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "openGraph": {
+    "title": "",
+    "description": "",
+    "image": ""
+  }
+}

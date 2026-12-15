@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
+  <base href="/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  
   <title>Survei App — Dari Ide, Jadi Temuan.</title>
@@ -29,10 +30,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/landing.css">
+  <link rel="stylesheet" href="assets/css/public-survey.css">
+  <link rel="stylesheet" href="assets/css/projects.css">
 
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/guide.js" defer></script>
-  <script src="assets/js/create.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -95,8 +97,8 @@
     <main id="konten" class="container" tabindex="-1">
       <noscript><p class="note">Aktifkan JavaScript untuk menggunakan Survei App.</p></noscript>
 
-      <!-- ============ BERANDA ============ -->
-      <div id="view-home" class="lp">
+      <!-- ============ LANDING PUBLIK ============ -->
+      <div id="view-landing" class="lp">
         <section class="lp-hero">
           <p class="lp-eyebrow">Survei App</p>
           <h1>Semua urusan survei, lebih mudah.</h1>
@@ -145,12 +147,18 @@
         </section>
       </div>
 
+      <!-- ============ DASHBOARD ============ -->
+      <div id="view-dashboard" class="dashboard-page" hidden></div>
+
       <!-- ============ HALAMAN LAIN (diisi oleh app.js) ============ -->
       <div id="view-page" class="page" hidden>
         <h1 class="page__title" id="page-title" tabindex="-1"></h1>
         <p class="page__desc" id="page-desc"></p>
 
         <div class="create-flow" id="create-page" hidden></div>
+        <div class="projects-page" id="projects-page" hidden></div>
+        <div class="examples-page" id="examples-page" hidden></div>
+        <div class="account-page" id="account-page" hidden></div>
         <div class="guide" id="guide-page" hidden></div>
 
         <div class="soon" id="page-missing" hidden>
@@ -172,8 +180,11 @@
       </div>
     </main>
 
-    
+    <nav id="primary-nav" class="bottom-nav" aria-label="Navigasi utama" hidden>
+      <ul id="primary-nav-list"></ul>
+    </nav>
   </div>
+  <main id="public-survey-root" class="public-survey-root" hidden></main>
 
   <!-- ============ DRAWER (burger menu) ============ -->
   <div class="drawer-layer" id="drawer-layer">

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "fx-survey-mitra-auto",
+  "slug": "fixture-mitra-auto",
+  "survey": {
+    "title": "Fixture Survei Mitra Auto",
+    "description": "Konfigurasi uji v2 berdasarkan pertanyaan master MITRA AUTO.",
+    "surveyInfo": "Fixture untuk menguji kontrak renderer; bukan survei produksi.",
+    "criteria": [],
+    "consent": "Saya bersedia berpartisipasi dalam fixture pengujian."
+  },
+  "organizer": {
+    "name": "Fixture MITRA AUTO",
+    "category": "Fixture",
+    "responsible": {
+      "name": "Fixture",
+      "role": "Pengujian"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "questions": [
+    {
+      "questionId": "fx-mitra-first-visit",
+      "type": "yesno",
+      "title": "Apakah ini kunjungan pertama Anda ke Mitra Auto?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "yesno": {
+          "options": ["Ya", "Tidak"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-last-service",
+      "type": "radio",
+      "title": "Layanan apa yang terakhir Anda gunakan di Mitra Auto?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": ["Servis berkala", "Ganti oli", "Perbaikan mesin", "Kelistrikan", "AC mobil", "Kaki-kaki dan rem", "Lainnya"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-services",
+      "type": "checkbox",
+      "title": "Layanan apa saja yang pernah Anda gunakan di Mitra Auto?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": ["Servis berkala", "Ganti oli", "Perbaikan mesin", "Kelistrikan", "AC mobil", "Kaki-kaki dan rem", "Lainnya"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-satisfaction",
+      "type": "scale",
+      "title": "Seberapa puas Anda terhadap pelayanan Mitra Auto secara keseluruhan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": ["1 · Sangat tidak puas", "2 · Tidak puas", "3 · Cukup puas", "4 · Puas", "5 · Sangat puas"],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat rendah",
+          "maxLabel": "Sangat tinggi"
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-staff-rating",
+      "type": "stars",
+      "title": "Bagaimana penilaian Anda terhadap keramahan petugas kami?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "stars": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-reason",
+      "type": "choice_ae",
+      "title": "Apa alasan utama Anda memilih Mitra Auto?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "choice_ae": {
+          "options": ["A · Harga kompetitif", "B · Lokasi strategis", "C · Pelayanan ramah", "D · Kualitas pengerjaan", "E · Rekomendasi orang lain"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-vehicle",
+      "type": "select",
+      "title": "Apa merek kendaraan yang Anda gunakan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "select": {
+          "options": ["Toyota", "Honda", "Suzuki", "Mitsubishi", "Daihatsu", "Nissan", "Hyundai", "Wuling", "Lainnya"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-promo",
+      "type": "toggle",
+      "title": "Apakah Anda bersedia menerima informasi promo dan pengingat servis?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "toggle": {
+          "label": "Ya, saya bersedia"
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-service-quality",
+      "type": "matrix",
+      "title": "Bagaimana penilaian Anda terhadap aspek pelayanan bengkel berikut?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": ["Keramahan petugas", "Kecepatan pelayanan", "Kualitas pengerjaan", "Kebersihan ruang tunggu"],
+          "cols": ["Kurang", "Cukup", "Baik", "Sangat baik"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-improvement",
+      "type": "ranking",
+      "title": "Urutkan aspek pelayanan yang menurut Anda paling perlu ditingkatkan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "ranking": {
+          "options": ["Kecepatan pelayanan", "Kualitas pengerjaan", "Harga layanan", "Fasilitas ruang tunggu"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-odometer",
+      "type": "input",
+      "title": "Berapa kilometer kendaraan Anda saat kunjungan terakhir?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "input": {
+          "inputType": "number",
+          "placeholder": "Contoh: 45000",
+          "min": "0",
+          "max": "250000"
+        }
+      }
+    },
+    {
+      "questionId": "fx-mitra-visit-proof",
+      "type": "datetimeupload",
+      "title": "Kapan kunjungan servis terakhir Anda? Unggah foto kendaraan atau bukti servis jika tersedia.",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "datetimeupload": {
+          "includeDate": true,
+          "includeTime": true,
+          "allowUpload": true,
+          "dateMin": "2020-01-01",
+          "dateMax": "2026-12-31"
+        }
+      }
+    }
+  ],
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "openGraph": {
+    "title": "",
+    "description": "",
+    "image": ""
+  }
+}

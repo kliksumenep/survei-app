@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "fx-survey-akademik",
+  "slug": "fixture-akademik",
+  "survey": {
+    "title": "Fixture Survei Akademik",
+    "description": "Konfigurasi uji v2 berdasarkan pertanyaan master akademik.",
+    "surveyInfo": "Fixture untuk menguji kontrak renderer; bukan survei produksi.",
+    "criteria": [],
+    "consent": "Saya bersedia berpartisipasi dalam fixture pengujian."
+  },
+  "organizer": {
+    "name": "Fixture Akademik",
+    "category": "Fixture",
+    "responsible": {
+      "name": "Fixture",
+      "role": "Pengujian"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "questions": [
+    {
+      "questionId": "fx-akademik-age",
+      "type": "yesno",
+      "title": "Apakah Anda berusia 18 tahun atau lebih?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "yesno": {
+          "options": ["Ya", "Tidak"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-experience",
+      "type": "radio",
+      "title": "Apakah Anda pernah menggunakan chatbot pada aplikasi OTA?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": ["Pernah", "Belum pernah"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-features",
+      "type": "checkbox",
+      "title": "Fitur chatbot apa saja yang pernah Anda gunakan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": ["Mencari informasi", "Menanyakan harga", "Memeriksa status pesanan", "Mengubah atau membatalkan pesanan", "Menyampaikan keluhan"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-agreement",
+      "type": "scale",
+      "title": "Seberapa setuju Anda bahwa chatbot mudah digunakan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": ["1 · Sangat tidak setuju", "2 · Tidak setuju", "3 · Netral", "4 · Setuju", "5 · Sangat setuju"],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat rendah",
+          "maxLabel": "Sangat tinggi"
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-rating",
+      "type": "stars",
+      "title": "Bagaimana penilaian Anda terhadap pengalaman menggunakan chatbot?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "stars": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-advantage",
+      "type": "choice_ae",
+      "title": "Menurut Anda, apa keunggulan utama chatbot?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "choice_ae": {
+          "options": ["A · Cepat memberikan jawaban", "B · Mudah digunakan", "C · Tersedia setiap saat", "D · Informasi cukup lengkap", "E · Belum menemukan keunggulan"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-ota",
+      "type": "select",
+      "title": "Aplikasi OTA apa yang paling sering Anda gunakan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "select": {
+          "options": ["Traveloka", "Tiket.com", "Trip.com", "Agoda", "Lainnya"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-reuse",
+      "type": "toggle",
+      "title": "Apakah Anda bersedia menggunakan chatbot kembali?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "toggle": {
+          "label": "Ya, saya bersedia"
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-matrix",
+      "type": "matrix",
+      "title": "Berikan penilaian terhadap aspek chatbot berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": ["Kecepatan respons", "Ketepatan informasi", "Kemudahan penggunaan"],
+          "cols": ["Kurang", "Cukup", "Baik", "Sangat baik"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-ranking",
+      "type": "ranking",
+      "title": "Urutkan prioritas perbaikan layanan chatbot.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "ranking": {
+          "options": ["Kecepatan respons", "Ketepatan jawaban", "Kemudahan penggunaan", "Kemampuan memahami pertanyaan"]
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-frequency",
+      "type": "input",
+      "title": "Berapa kali kira-kira Anda menggunakan chatbot dalam satu bulan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "input": {
+          "inputType": "number",
+          "placeholder": "Masukkan jumlah penggunaan",
+          "min": "0",
+          "max": "50"
+        }
+      }
+    },
+    {
+      "questionId": "fx-akademik-details",
+      "type": "datetimeupload",
+      "title": "Silakan isi tanggal dan waktu pengalaman terakhir Anda menggunakan chatbot, serta unggah bukti jika tersedia.",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "datetimeupload": {
+          "includeDate": true,
+          "includeTime": true,
+          "allowUpload": true,
+          "dateMin": "2020-01-01",
+          "dateMax": "2026-12-31"
+        }
+      }
+    }
+  ],
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "openGraph": {
+    "title": "",
+    "description": "",
+    "image": ""
+  }
+}

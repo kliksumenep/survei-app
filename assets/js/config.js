@@ -1,20 +1,37 @@
-/* Konfigurasi aplikasi. JANGAN menaruh API key atau secret di sini: file ini bisa dibaca publik. */
+/* Publishable key Supabase bersifat publik. Jangan menaruh service-role key atau secret di sini. */
 window.SURVEI_CONFIG = {
   appName: "Survei App",
+
+  supabase: {
+    url: "https://cfcsmrrgqjyssiptfwof.supabase.co",
+    publishableKey: "sb_publishable_bpi6flOjkD1ZZTE56zAamw_82FUe7L9"
+  },
 
   whatsapp: {
     number: "6281364300500", // format internasional tanpa "+"
     message: "Halo, saya ingin bertanya tentang Survei App. Mohon bantuannya, terima kasih."
   },
 
-  pages: {
-    "buat": { title: "Buat Kuesioner" },
-    "buat-kuesioner": { title: "Buat Kuesioner" },
-    "panduan-edukasi": { title: "Panduan & Edukasi" },
-    "dasbor": { title: "Dasbor", desc: "Tempat mengelola survei, hasil, dan laporanmu." },
-    "sebarkan-survei": { title: "Bagikan Survei", desc: "Membagikan tautan dan mengumpulkan jawaban." },
-    "olah-data": { title: "Lihat & Olah Hasil", desc: "Memeriksa jawaban dan melakukan analisis." },
-    "buat-laporan": { title: "Susun Laporan", desc: "Menyusun hasil menjadi laporan." }
+  routes: [
+    { path: "", title: "Survei App", view: "landing" },
+    { path: "beranda", label: "Beranda", title: "Beranda", desc: "Ringkasan survei dan akses cepat ke ruang kerjamu.", icon: "house", primary: true, view: "dashboard" },
+    { path: "survei-saya", label: "Survei Saya", title: "Survei Saya", desc: "Lihat survei milik Anda dan organisasi.", icon: "folder", primary: true, view: "projects" },
+    { path: "buat", label: "Buat Survei", title: "Buat Survei", desc: "Mulai menyusun survei.", icon: "plus", primary: true, view: "create" },
+    { path: "contoh-survei", label: "Contoh Survei", title: "Contoh Survei", desc: "Lihat contoh survei akademik dan bisnis.", icon: "book-open", primary: true, view: "examples" },
+    { path: "akun", label: "Akun Saya", title: "Akun Saya", desc: "Kelola akun dan organisasi Anda.", icon: "user-round", primary: true, view: "account" },
+    { path: "analisis", label: "Analisis", title: "Analisis", desc: "Ringkasan dan analisis hasil survei.", icon: "chart-pie", view: "placeholder" },
+    { path: "laporan", label: "Laporan", title: "Laporan", desc: "Susun hasil survei menjadi laporan.", icon: "file-text", view: "placeholder" },
+    { path: "panduan-edukasi", label: "Panduan & Edukasi", title: "Panduan & Edukasi", icon: "book-open", view: "guide" },
+    { path: "sebarkan-survei", label: "Bagikan Survei", title: "Bagikan Survei", desc: "Membagikan tautan dan mengumpulkan jawaban.", icon: "send", view: "placeholder" }
+  ],
+
+  aliases: {
+    dasbor: "beranda",
+    proyek: "survei-saya",
+    "akun-saya": "akun",
+    "buat-kuesioner": "buat",
+    "olah-data": "analisis",
+    "buat-laporan": "laporan"
   },
 
   // Menu samping. "info" = modal edukasi, "route" = pindah halaman, "whatsapp" = chat.
@@ -24,7 +41,6 @@ window.SURVEI_CONFIG = {
     { label: "Bagikan Survei", icon: "send", info: "Terbitkan surveimu, salin tautannya, lalu kirim ke responden lewat WhatsApp atau media sosial." },
     { label: "Lihat & Olah Hasil", icon: "chart-column", info: "Pantau jawaban yang masuk dan lihat ringkasannya dalam tabel serta grafik. Nanti AI bisa bantu membaca hasilnya." },
     { label: "Susun Laporan", icon: "file-text", info: "Ubah hasil survei menjadi laporan yang rapi dan mudah dibaca. Nanti AI bisa bantu menuliskannya." },
-    { label: "Panduan & Edukasi", icon: "book-open", route: "panduan-edukasi" },
     { label: "Hubungi Kami", icon: "message-circle", whatsapp: true }
   ]
 };

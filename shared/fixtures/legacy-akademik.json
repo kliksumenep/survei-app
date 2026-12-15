@@ -1,0 +1,124 @@
+{
+  "questions": [
+    {
+      "part": "1 · KONFIRMASI",
+      "q": "Apakah Anda berusia 18 tahun atau lebih?",
+      "type": "yesno",
+      "key": "age"
+    },
+    {
+      "part": "2 · PENGALAMAN",
+      "q": "Apakah Anda pernah menggunakan chatbot pada aplikasi OTA?",
+      "type": "radio",
+      "opts": ["Pernah", "Belum pernah"],
+      "key": "experience"
+    },
+    {
+      "part": "3 · FITUR",
+      "q": "Fitur chatbot apa saja yang pernah Anda gunakan?",
+      "type": "checkbox",
+      "opts": [
+        "Mencari informasi",
+        "Menanyakan harga",
+        "Memeriksa status pesanan",
+        "Mengubah atau membatalkan pesanan",
+        "Menyampaikan keluhan"
+      ],
+      "key": "features"
+    },
+    {
+      "part": "4 · PENILAIAN",
+      "q": "Seberapa setuju Anda bahwa chatbot mudah digunakan?",
+      "type": "scale",
+      "opts": [
+        "1 · Sangat tidak setuju",
+        "2 · Tidak setuju",
+        "3 · Netral",
+        "4 · Setuju",
+        "5 · Sangat setuju"
+      ],
+      "key": "agreement"
+    },
+    {
+      "part": "5 · RATING BINTANG",
+      "q": "Bagaimana penilaian Anda terhadap pengalaman menggunakan chatbot?",
+      "type": "stars",
+      "key": "rating"
+    },
+    {
+      "part": "6 · PILIHAN A–E",
+      "q": "Menurut Anda, apa keunggulan utama chatbot?",
+      "type": "choice_ae",
+      "opts": [
+        "A · Cepat memberikan jawaban",
+        "B · Mudah digunakan",
+        "C · Tersedia setiap saat",
+        "D · Informasi cukup lengkap",
+        "E · Belum menemukan keunggulan"
+      ],
+      "key": "advantage"
+    },
+    {
+      "part": "7 · DROPDOWN",
+      "q": "Aplikasi OTA apa yang paling sering Anda gunakan?",
+      "type": "select",
+      "opts": [
+        "Traveloka",
+        "Tiket.com",
+        "Trip.com",
+        "Agoda",
+        "Lainnya"
+      ],
+      "key": "ota"
+    },
+    {
+      "part": "8 · TOGGLE",
+      "q": "Apakah Anda bersedia menggunakan chatbot kembali?",
+      "type": "toggle",
+      "key": "reuse"
+    },
+    {
+      "part": "9 · MATRIKS",
+      "q": "Berikan penilaian terhadap aspek chatbot berikut.",
+      "type": "matrix",
+      "rows": [
+        "Kecepatan respons",
+        "Ketepatan informasi",
+        "Kemudahan penggunaan"
+      ],
+      "cols": [
+        "Kurang",
+        "Cukup",
+        "Baik",
+        "Sangat baik"
+      ],
+      "key": "matrix"
+    },
+    {
+      "part": "10 · RANKING",
+      "q": "Urutkan prioritas perbaikan layanan chatbot.",
+      "type": "ranking",
+      "opts": [
+        "Kecepatan respons",
+        "Ketepatan jawaban",
+        "Kemudahan penggunaan",
+        "Kemampuan memahami pertanyaan"
+      ],
+      "key": "ranking"
+    },
+    {
+      "part": "11 · INPUT",
+      "q": "Berapa kali kira-kira Anda menggunakan chatbot dalam satu bulan?",
+      "type": "input",
+      "inputType": "number",
+      "placeholder": "Masukkan jumlah penggunaan",
+      "key": "frequency"
+    },
+    {
+      "part": "12 · TANGGAL / WAKTU / UPLOAD",
+      "q": "Silakan isi tanggal dan waktu pengalaman terakhir Anda menggunakan chatbot, serta unggah bukti jika tersedia.",
+      "type": "datetimeupload",
+      "key": "details"
+    }
+  ]
+}

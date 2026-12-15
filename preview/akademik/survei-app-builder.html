@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survei App Builder</title>
+</head>
+<body style="margin:0">
+  <div id="builder-root"></div>
+  <script type="module">
+    import {mount} from "../../assets/js/builder.js";
+    const handle = await mount(document.getElementById("builder-root"));
+    window.addEventListener("pagehide", () => handle.destroy(), {once:true});
+  </script>
+</body>
+</html>
