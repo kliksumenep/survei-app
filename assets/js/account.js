@@ -10,7 +10,7 @@ function node(tag, className, text) {
 export async function mountAccount(root) {
   let user = null;
   let organizations = [];
-  let isMasterTemplateAdmin = false;
+  let isSuperAdmin = false;
   let loading = false;
   let errorMessage = "";
   let statusMessage = "";
@@ -100,10 +100,10 @@ export async function mountAccount(root) {
       }
 
       const actions = node("div", "account-actions");
-      if (isMasterTemplateAdmin) {
-        const masterGenerator = node("a", "account-button secondary", "Generator Master");
-        masterGenerator.href = "#/generator-master";
-        actions.appendChild(masterGenerator);
+      if (isSuperAdmin) {
+        const controlCenter = node("a", "account-button secondary", "Control Center");
+        controlCenter.href = "#/control-center";
+        actions.appendChild(controlCenter);
       }
       const dashboard = node("a", "account-button secondary", "Kembali ke Beranda");
       dashboard.href = "#/beranda";
@@ -119,7 +119,7 @@ export async function mountAccount(root) {
           await OnlineApi.signOut();
           user = null;
           organizations = [];
-          isMasterTemplateAdmin = false;
+          isSuperAdmin = false;
           statusMessage = "Anda telah keluar dari akun.";
         } catch (error) {
           errorMessage = OnlineApi.authMessage(error, "general");
@@ -227,10 +227,10 @@ export async function mountAccount(root) {
     }
     loading = true;
     render();
-    isMasterTemplateAdmin = false;
+    isSuperAdmin = false;
     try {
       user = await OnlineApi.getUser();
-      isMasterTemplateAdmin = user ? await OnlineApi.isMasterTemplateAdmin() : false;
+      isSuperAdmin = user ? await OnlineApi.isSuperAdmin() : false;
       organizations = user ? await OnlineApi.listOrganizations() : [];
       errorMessage = "";
     } catch (error) {

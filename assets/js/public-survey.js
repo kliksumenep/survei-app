@@ -31,10 +31,11 @@ export async function mountPublicSurvey(root, slug) {
     throw new Error("Respons survei publik tidak valid.");
   }
   const config = published.config;
+  const bannerUrl = config.assets.bannerImageUrl || config.assets.bannerImage;
   document.title = `${config.survey.title} — Survei App`;
   setMeta("og:title", config.openGraph.title || config.survey.title);
   setMeta("og:description", config.openGraph.description || config.survey.description);
-  setMeta("og:image", config.openGraph.image || config.assets.bannerImage);
+  setMeta("og:image", config.openGraph.image || bannerUrl);
 
   const page = document.createElement("div");
   page.className = "public-survey";
@@ -50,10 +51,10 @@ export async function mountPublicSurvey(root, slug) {
 
   const content = document.createElement("main");
   content.className = "public-survey__content";
-  if (config.assets.bannerImage) {
+  if (bannerUrl) {
     const banner = document.createElement("img");
     banner.className = "public-survey__banner";
-    banner.src = config.assets.bannerImage;
+    banner.src = bannerUrl;
     banner.alt = "Banner survei";
     content.appendChild(banner);
   }

@@ -1,5 +1,6 @@
 import "../../shared/survei-renderer.js";
 import { OnlineApi } from "./online-api.js";
+import { mountBannerGallery } from "./banner-gallery.js";
 
 const BUILDER_MARKUP = `<div id="adminMode">
     <header class="app-header">
@@ -743,6 +744,7 @@ function createInstance(root) {
     let toastTimer = 0;
     let saveTimer = 0;
     let previewHandle = null;
+    let bannerGalleryHandle = null;
     let savingOnline = false;
     let publishing = false;
     let activeTab = "questions";
@@ -1200,6 +1202,10 @@ function createInstance(root) {
       const organizer = config.organizer;
       const assets = config.assets;
       const openGraph = config.openGraph;
+      if (bannerGalleryHandle) {
+        bannerGalleryHandle.destroy();
+        bannerGalleryHandle = null;
+      }
       $("surveySettings").innerHTML = `
         <section class="settings-card full">
           <h3>Informasi survei</h3>
@@ -1213,7 +1219,7 @@ function createInstance(root) {
         <section class="settings-card full">
           <h3>Tampilan dan identitas visual</h3>
           <div class="form-grid">
-            <div class="field"><label>Banner survei</label><div class="image-setting">${imageThumb(assets.bannerImage,"Banner belum dipilih",false)}<label class="file-label">Pilih gambar<input type="file" accept="image/*" data-image-field="bannerImage"></label><button class="btn secondary small" type="button" data-action="clear-image" data-field="bannerImage">Hapus gambar</button></div><small>Gambar disimpan dalam draft lokal dan diperkecil di browser.</small></div>
+            <div class="field span-2"><label>Banner survei</label><div class="image-setting"><label class="file-label">Unggah gambar untuk draft ini<input type="file" accept="image/*" data-image-field="bannerImage"></label><button class="btn secondary small" type="button" data-action="clear-image" data-field="bannerImage">Hapus banner terpilih</button></div><small>Pilih banner master aktif atau gunakan gambar khusus yang hanya tersimpan pada draft ini.</small><div id="bannerGalleryRoot"></div></div>
             <div class="field"><label>Logo penyelenggara</label><div class="image-setting">${imageThumb(assets.organizerLogo,"Logo belum dipilih",true)}<label class="file-label">Pilih logo<input type="file" accept="image/*" data-image-field="organizerLogo"></label><button class="btn secondary small" type="button" data-action="clear-image" data-field="organizerLogo">Hapus logo</button></div></div>
           </div>
         </section>
@@ -1252,6 +1258,70 @@ function createInstance(root) {
           <div class="field"><label for="og-image">URL gambar pratinjau (opsional)</label><input id="og-image" type="url" data-survey-field="openGraphImage" value="${escapeHTML(openGraph.image)}"></div>
         </details>
       `;
+      const localBanner = assets.bannerImage ? [{
+        id: `draft-banner:${config.surveyId}`,
+        name: "Banner unggahan saat ini",
+        category: ["academic", "business", "organization"].includes(survey.category) ? survey.category : "universal",
+        description: "Banner yang saat ini tersimpan pada draft survei.",
+        assetUrl: assets.bannerImage,
+        source: "draft"
+      }] : [];
+      const currentBanner = assets.bannerId && assets.bannerImageUrl ? [{
+        id: assets.bannerId,
+        name: "Banner yang tersimpan pada survei",
+        category: ["academic", "business", "organization"].includes(survey.category) ? survey.category : "universal",
+        description: "Aset yang sudah dipakai oleh konfigurasi survei ini.",
+        assetUrl: assets.bannerImageUrl,
+        source: "current"
+      }] : [];
+      const selectedBannerId = assets.bannerId || (localBanner.length ? localBanner[0].id : "");
+      bannerGalleryHandle = mountBannerGallery($("bannerGalleryRoot"), {
+        userBanners: [...localBanner, ...currentBanner],
+        selectedBannerId,
+        onSelect: banner => {
+          if (banner.source === "draft") {
+            if (model().assets.bannerId || model().assets.bannerImage !== banner.assetUrl) {
+              model().assets.bannerId = "";
+              model().assets.bannerImageUrl = "";
+              model().assets.bannerImage = banner.assetUrl;
+              scheduleSave();
+            }
+            showToast("Banner lokal dipilih untuk survei ini.");
+            return;
+          }
+          if (model().assets.bannerId === banner.id && model().assets.bannerImageUrl === banner.assetUrl) return;
+          model().assets.bannerId = banner.id;
+          model().assets.bannerImageUrl = banner.assetUrl;
+          model().assets.bannerImage = "";
+          scheduleSave();
+          showToast("Banner galeri dipilih untuk survei ini.");
+        }
+      });
+      const currentGallery = bannerGalleryHandle;
+      const gallerySurveyId = config.surveyId;
+      void OnlineApi.listPublishedSurveyBanners()
+        .then(rows => {
+          if (bannerGalleryHandle !== currentGallery || model().surveyId !== gallerySurveyId) return;
+          const onlineBanners = rows.map(row => ({
+            ...row,
+            assetUrl: row.image_url,
+            source: row.source
+          }));
+          const onlineIds = new Set(onlineBanners.map(item => item.id));
+          const currentFallback = currentBanner.filter(item => !onlineIds.has(item.id));
+          const mergedBanners = [...onlineBanners, ...localBanner, ...currentFallback];
+          const currentBanners = mergedBanners.filter(item => item.source !== "builtin");
+          bannerGalleryHandle.setItems({
+            banners: mergedBanners.filter(item => item.source === "builtin"),
+            userBanners: currentBanners,
+            selectedBannerId: assets.bannerId || (localBanner.length ? localBanner[0].id : "")
+          });
+        })
+        .catch(error => {
+          if (bannerGalleryHandle === currentGallery && model().surveyId === gallerySurveyId) {
+            showToast(`Galeri banner online tidak dapat dimuat: ${error.message}`, true);
+          }
+        });
       renderVersionHistory();
     }
 
@@ -1561,6 +1631,10 @@ function createInstance(root) {
       try {
         const isBanner = field === "bannerImage";
         model().assets[field] = await imageToDataUrl(file,isBanner ? 1600 : 500,isBanner ? 600 : 500);
+        if (isBanner) {
+          model().assets.bannerId = "";
+          model().assets.bannerImageUrl = "";
+        }
         renderSurveySettings();
         scheduleSave();
         showToast(isBanner ? "Banner ditambahkan ke draft lokal." : "Logo ditambahkan ke draft lokal.");
@@ -1726,14 +1800,15 @@ function createInstance(root) {
         document.title = config.openGraph.title || config.survey.title || "Survei responden";
         addMeta("og:title",config.openGraph.title || config.survey.title);
         addMeta("og:description",config.openGraph.description || config.survey.description);
-        addMeta("og:image",config.openGraph.image || config.assets.bannerImage);
+        const bannerUrl = config.assets.bannerImageUrl || config.assets.bannerImage;
+        addMeta("og:image",config.openGraph.image || bannerUrl);
 
         const branding = document.getElementById("survey-branding");
         const banner = document.createElement("div");
         banner.className = "export-banner";
-        if (config.assets.bannerImage) {
+        if (bannerUrl) {
           const image = document.createElement("img");
-          image.src = config.assets.bannerImage;
+          image.src = bannerUrl;
           image.alt = "Banner survei";
           banner.appendChild(image);
         } else {
@@ -2008,8 +2083,9 @@ function createInstance(root) {
 
     function renderPreviewBranding(config) {
       const {organizer,assets} = config;
-      const banner = assets.bannerImage
-        ? `<img src="${escapeHTML(assets.bannerImage)}" alt="Banner survei">`
+      const bannerUrl = assets.bannerImageUrl || assets.bannerImage;
+      const banner = bannerUrl
+        ? `<img src="${escapeHTML(bannerUrl)}" alt="Banner survei">`
         : '<div class="banner-placeholder">Banner survei · tambahkan gambar melalui Setelan</div>';
       const organizerLogo = assets.organizerLogo
         ? `<img src="${escapeHTML(assets.organizerLogo)}" alt="Logo ${escapeHTML(organizer.name)}">`
@@ -2170,6 +2246,10 @@ function createInstance(root) {
       const button = event.target.closest("[data-action='clear-image']");
       if (!button) return;
       model().assets[button.dataset.field] = "";
+      if (button.dataset.field === "bannerImage") {
+        model().assets.bannerId = "";
+        model().assets.bannerImageUrl = "";
+      }
       renderSurveySettings();
       scheduleSave();
       showToast("Gambar dihapus dari draft lokal.");
@@ -2373,6 +2453,10 @@ function createInstance(root) {
         if (previewHandle) {
           previewHandle.destroy();
           previewHandle = null;
+        }
+        if (bannerGalleryHandle) {
+          bannerGalleryHandle.destroy();
+          bannerGalleryHandle = null;
         }
         listenerController.abort();
       }

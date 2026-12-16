@@ -54,7 +54,7 @@ function textField(labelText, name, value, options) {
 
 export async function mountMasterGenerator(root) {
   let user = null;
-  let isAdmin = false;
+  let isSuperAdmin = false;
   let templates = [];
   let loading = false;
   let errorMessage = "";
@@ -153,7 +153,7 @@ export async function mountMasterGenerator(root) {
     const heading = node("header", "master-generator__heading");
     heading.append(
       node("p", "master-generator__eyebrow", "Khusus pengelola"),
-      node("h1", "", "Generator Master"),
+      node("h1", "", "Master Contoh Kuesioner"),
       node("p", "", "Kelola metadata master survei akademik, bisnis, dan organisasi.")
     );
     root.appendChild(heading);
@@ -178,7 +178,7 @@ export async function mountMasterGenerator(root) {
       const card = node("section", "master-generator__access");
       card.append(
         node("h2", "", "Masuk untuk melanjutkan"),
-        node("p", "", "Generator Master hanya tersedia bagi akun yang terdaftar sebagai master admin.")
+        node("p", "", "Pengelolaan master hanya tersedia bagi Super Admin pemilik aplikasi.")
       );
       const link = node("a", "master-generator__button", "Masuk ke Akun Saya");
       link.href = "#/akun";
@@ -186,11 +186,11 @@ export async function mountMasterGenerator(root) {
       root.appendChild(card);
       return;
     }
-    if (!isAdmin) {
+    if (!isSuperAdmin) {
       const card = node("section", "master-generator__access");
       card.append(
         node("h2", "", "Akses terbatas"),
-        node("p", "", "Akun ini tidak terdaftar sebagai master admin.")
+        node("p", "", "Akun ini tidak memiliki kewenangan Super Admin.")
       );
       root.appendChild(card);
       return;
@@ -240,15 +240,15 @@ export async function mountMasterGenerator(root) {
       if (!OnlineApi.isConfigured()) return;
       user = await OnlineApi.getUser();
       if (!user) {
-        isAdmin = false;
+        isSuperAdmin = false;
         templates = [];
         return;
       }
-      isAdmin = await OnlineApi.isMasterTemplateAdmin();
-      templates = isAdmin ? await OnlineApi.listMasterTemplates() : [];
+      isSuperAdmin = await OnlineApi.isSuperAdmin();
+      templates = isSuperAdmin ? await OnlineApi.listMasterTemplatesForSuperAdmin() : [];
     } catch (error) {
       user = user || null;
-      isAdmin = false;
+      isSuperAdmin = false;
       templates = [];
       errorMessage = OnlineApi.authMessage(error, "general");
     } finally {

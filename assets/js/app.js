@@ -17,7 +17,7 @@
   const projectsPage = $("#projects-page");
   const examplesPage = $("#examples-page");
   const accountPage = $("#account-page");
-  const masterGeneratorPage = $("#master-generator-page");
+  const masterAdminPage = $("#master-admin-page");
   const dashboardView = $("#view-dashboard");
   const primaryNav = $("#primary-nav");
   const bootstrapIconNames = {
@@ -32,7 +32,8 @@
     info: "info-circle",
     "file-plus-2": "file-earmark-plus",
     "chart-column": "bar-chart",
-    "message-circle": "chat-dots"
+    "message-circle": "chat-dots",
+    "shield-lock": "shield-lock"
   };
   const waUrl = "https://wa.me/" + config.whatsapp.number + "?text=" + encodeURIComponent(config.whatsapp.message);
   let navIndex = 0;
@@ -47,8 +48,9 @@
   let examplesHandle = null;
   let accountMountPromise = null;
   let accountHandle = null;
-  let masterGeneratorMountPromise = null;
-  let masterGeneratorHandle = null;
+  let masterAdminMountPromise = null;
+  let masterAdminHandle = null;
+  let superAdminAccess = false;
   let publicSurveyHandle = null;
   let publicSurveySlug = "";
   let publicMountToken = 0;
@@ -157,23 +159,23 @@
       });
   }
 
-  function loadMasterGenerator() {
-    if (masterGeneratorHandle) {
-      void masterGeneratorHandle.refresh();
+  function loadMasterAdmin() {
+    if (masterAdminHandle) {
+      void masterAdminHandle.refresh();
       return;
     }
-    if (masterGeneratorMountPromise) return;
-    masterGeneratorPage.replaceChildren();
-    masterGeneratorMountPromise = import("./master-generator.js")
-      .then(module => module.mountMasterGenerator(masterGeneratorPage))
-      .then(handle => { masterGeneratorHandle = handle; })
+    if (masterAdminMountPromise) return;
+    masterAdminPage.replaceChildren();
+    masterAdminMountPromise = import("./control-center.js")
+      .then(module => module.mountControlCenter(masterAdminPage))
+      .then(handle => { masterAdminHandle = handle; })
       .catch(error => {
-        console.error("Generator Master gagal dimuat.", error);
+        console.error("Control Center gagal dimuat.", error);
         const status = document.createElement("p");
-        status.className = "master-generator__notice is-error";
+        status.className = "cc-inline-notice is-error";
         status.setAttribute("role", "alert");
-        status.textContent = "Generator Master gagal dimuat. Coba muat ulang halaman.";
-        masterGeneratorPage.replaceChildren(status);
+        status.textContent = "Control Center gagal dimuat. Coba muat ulang halaman.";
+        masterAdminPage.replaceChildren(status);
       });
   }
 
@@ -277,16 +279,19 @@
   function renderMenu() {
     const list = document.createElement("ul");
 
-    config.routes.filter((route) => route.path && route.primary).forEach((route) => {
+    config.routes.filter((route) =>
+      route.path && (route.primary || route.superAdminOnly && superAdminAccess)
+    ).forEach((route) => {
       const li = document.createElement("li");
       li.appendChild(createRouteLink(route));
       list.appendChild(li);
     });
-    $("#drawer-menu").appendChild(list);
+    $("#drawer-menu").replaceChildren(list);
   }
 
   function renderPrimaryNav() {
     const list = $("#primary-nav-list");
+    list.replaceChildren();
     config.routes.filter((route) => route.primary).forEach((route) => {
       const iconName = bootstrapIconNames[route.icon];
       if (!iconName) throw new Error("Ikon navigasi tidak dikenali: " + route.icon);
@@ -308,6 +313,23 @@
       li.appendChild(link);
       list.appendChild(li);
     });
+  }
+
+  async function refreshMasterAdminNavigation() {
+    let access = false;
+    try {
+      const { OnlineApi } = await import("./online-api.js");
+      access = await OnlineApi.isSuperAdmin();
+    } catch (error) {
+      console.error("Pemeriksaan akses Super Admin gagal.", error);
+    }
+    if (superAdminAccess === access) return;
+    superAdminAccess = access;
+    renderMenu();
+    renderPrimaryNav();
+    if (resolveCurrentRoute().view === "master-admin") {
+      void masterAdminHandle?.refresh();
+    }
   }
 
   function updateActiveRoute(path) {
@@ -357,34 +379,36 @@
     const isProjects = route.view === "projects";
     const isExamples = route.view === "examples";
     const isAccount = route.view === "account";
-    const isMasterGenerator = route.view === "master-generator";
-    const custom = isGuide || isCreate || isProjects || isExamples || isAccount || isMasterGenerator;
+    const isMasterAdmin = route.view === "master-admin";
+    const custom = isGuide || isCreate || isProjects || isExamples || isAccount || isMasterAdmin;
     const isFocus = !isLanding && !isDashboard;
 
     setDrawer(false);
     $("#view-landing").hidden = !isLanding;
     dashboardView.hidden = !isDashboard;
     $("#view-page").hidden = isLanding || isDashboard;
-    primaryNav.hidden = isLanding || isCreate;
-    $("#konten").classList.toggle("without-bottom-nav", isLanding || isCreate);
+    primaryNav.hidden = isLanding || isCreate || isMasterAdmin;
+    $("#konten").classList.toggle("without-bottom-nav", isLanding || isCreate || isMasterAdmin);
+    $("#konten").classList.toggle("is-control-center", isMasterAdmin);
     guidePage.hidden = !isGuide;
     createPage.hidden = !isCreate;
     projectsPage.hidden = !isProjects;
     examplesPage.hidden = !isExamples;
     accountPage.hidden = !isAccount;
-    masterGeneratorPage.hidden = !isMasterGenerator;
+    masterAdminPage.hidden = !isMasterAdmin;
     if (isDashboard) loadDashboard();
     if (isCreate) loadBuilder();
     if (isProjects) loadProjects();
     if (isExamples) loadExamples();
     if (isAccount) loadAccount();
-    if (isMasterGenerator) loadMasterGenerator();
+    if (isMasterAdmin) loadMasterAdmin();
     $("#view-page").classList.toggle("page--guide", isGuide);
     $("#view-page").classList.toggle("page--create", isCreate);
 
     shell.classList.toggle("is-focus", isFocus);
     $("#app-header").classList.toggle("header--focus", isFocus);
     $("#app-header").classList.toggle("header--create", isCreate);
+    $("#app-header").classList.toggle("header--control-center", isMasterAdmin);
     $("#header-brand").hidden = isFocus;
     $("#header-back").hidden = !isFocus;
     $("#header-title").hidden = !isFocus;
@@ -427,6 +451,9 @@
     pendingMasterConfig = config;
     navigate("buat");
     consumePendingMaster();
+  });
+  window.addEventListener("survei:auth-changed", () => {
+    void refreshMasterAdminNavigation();
   });
 
   function handleRouteClick(event) {
@@ -562,6 +589,7 @@
           );
         }
       }
+      await refreshMasterAdminNavigation();
       render(false);
     } catch (error) {
       if (hasCallback) {
@@ -587,7 +615,7 @@
     dashboardHandle?.destroy();
     examplesHandle?.destroy();
     accountHandle?.destroy();
-    masterGeneratorHandle?.destroy();
+    masterAdminHandle?.destroy();
   }, {once:true});
   renderMenu();
   renderPrimaryNav();

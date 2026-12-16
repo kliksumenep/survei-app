@@ -8,6 +8,18 @@ const EMAIL_REGISTERED = "Email ini sudah terdaftar. Silakan masuk atau gunakan 
 const PASSWORD_INVALID = "Kata sandi belum memenuhi ketentuan keamanan.";
 const NETWORK_ERROR = "Koneksi bermasalah. Periksa internet Anda dan coba kembali.";
 const SESSION_EXPIRED = "Sesi Anda telah berakhir. Silakan masuk kembali.";
+const SUPER_ADMIN_RPC_UNAVAILABLE =
+  "Verifikasi Super Admin tidak tersedia: layanan tidak menemukan RPC is_survey_super_admin pada schema survei. Periksa fungsi RPC dan paparan schema Supabase. Akses Control Center tetap dibatasi.";
+const SURVEY_BANNER_BUCKET = "survey-banners";
+const SURVEY_BANNER_CATEGORIES = ["academic", "business", "organization", "tourism", "event", "universal"];
+const SURVEY_BANNER_MIME_TYPES = Object.freeze({
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif"
+});
+const SURVEY_BANNER_MAX_FILE_SIZE = 5 * 1024 * 1024;
+const SURVEY_BANNER_SELECT = "id,name,category,description,image_path,image_url,source,owner_id,is_active,created_at,updated_at";
 
 function settings() {
   const config = window.SURVEI_CONFIG?.supabase;
@@ -98,17 +110,21 @@ async function send(path, options) {
   const accessToken = request.accessToken || request.session?.access_token;
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   if (request.body !== undefined) headers["Content-Type"] = "application/json";
+  if (request.rawBody !== undefined) headers["Content-Type"] = request.contentType || "application/octet-stream";
   if (request.profile) {
     headers["Accept-Profile"] = request.profile;
     if (method !== "GET" && method !== "HEAD") headers["Content-Profile"] = request.profile;
   }
   if (request.prefer) headers.Prefer = request.prefer;
   if (request.range) headers.Range = request.range;
+  if (request.headers) Object.assign(headers, request.headers);
 
   const response = await fetch(url + path, {
     method,
     headers,
-    body: request.body === undefined ? undefined : JSON.stringify(request.body)
+    body: request.rawBody !== undefined
+      ? request.rawBody
+      : request.body === undefined ? undefined : JSON.stringify(request.body)
   });
   const payload = await responseBody(response);
   if (!response.ok) {
@@ -210,6 +226,7 @@ function requireEmail(value) {
 
 function authErrorMessage(error, flow) {
   const message = error && typeof error.message === "string" ? error.message.toLowerCase() : "";
+  if (error?.code === "SUPER_ADMIN_RPC_UNAVAILABLE") return SUPER_ADMIN_RPC_UNAVAILABLE;
   if (/failed to fetch|network|load failed|fetch failed|internet/.test(message) ||
       error instanceof TypeError && !error.status) return NETWORK_ERROR;
   if (error && error.status >= 500) return NETWORK_ERROR;
@@ -261,6 +278,42 @@ async function requireMasterTemplateAdminSession() {
   return session;
 }
 
+async function hasSuperAdminAccess(session) {
+  let result;
+  try {
+    result = await rpc("is_survey_super_admin", {}, session);
+  } catch (error) {
+    if (error?.status === 404) {
+      const unavailable = new Error("RPC pemeriksaan Super Admin tidak ditemukan.");
+      unavailable.status = 404;
+      unavailable.code = "SUPER_ADMIN_RPC_UNAVAILABLE";
+      throw unavailable;
+    }
+    throw error;
+  }
+  if (typeof result !== "boolean") {
+    throw new Error("Respons pemeriksaan Super Admin dari server tidak valid.");
+  }
+  return result;
+}
+
+async function requireSuperAdminSession() {
+  const session = await requireSession();
+  if (!await hasSuperAdminAccess(session)) {
+    const error = new Error("Akses Pengaturan Master Admin hanya untuk Super Admin.");
+    error.status = 403;
+    throw error;
+  }
+  return session;
+}
+
+function notifyAuthChanged() {
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" &&
+      typeof CustomEvent === "function") {
+    window.dispatchEvent(new CustomEvent("survei:auth-changed"));
+  }
+}
+
 function masterTemplateMetadata(metadata) {
   if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
     throw new Error("Metadata master harus berupa objek.");
@@ -280,6 +333,85 @@ function masterTemplateMetadata(metadata) {
     complexity: metadata.complexity,
     thumbnail_url: thumbnailUrl.trim() || null
   };
+}
+
+function surveyBannerPublicUrl(imagePath) {
+  const { url } = settings();
+  const encodedPath = imagePath.split("/").map(segment => encodeURIComponent(segment)).join("/");
+  return `${url}/storage/v1/object/public/${SURVEY_BANNER_BUCKET}/${encodedPath}`;
+}
+
+function validateSurveyBanner(row) {
+  if (!row || typeof row !== "object" || Array.isArray(row)) {
+    throw new Error("Respons banner dari server tidak valid.");
+  }
+  const id = requireUuid(row.id, "ID banner");
+  if (!SURVEY_BANNER_CATEGORIES.includes(row.category) ||
+      !["builtin", "user_upload"].includes(row.source) ||
+      typeof row.name !== "string" || !row.name.trim() ||
+      typeof row.description !== "string" ||
+      typeof row.image_path !== "string" ||
+      typeof row.image_url !== "string" ||
+      typeof row.is_active !== "boolean") {
+    throw new Error("Data banner dari server tidak lengkap atau tidak valid.");
+  }
+
+  const extension = "(?:png|jpg|jpeg|webp|gif)";
+  const expectedPath = row.source === "builtin"
+    ? new RegExp(`^builtin/${id}\\.${extension}$`)
+    : new RegExp(`^user/${requireUuid(row.owner_id, "Pemilik banner")}/${id}\\.${extension}$`);
+  if (row.source === "builtin" && row.owner_id !== null) {
+    throw new Error("Banner bawaan tidak boleh memiliki pemilik pengguna.");
+  }
+  if (!expectedPath.test(row.image_path) || row.image_url !== surveyBannerPublicUrl(row.image_path)) {
+    throw new Error("Lokasi aset banner dari server tidak sesuai.");
+  }
+  return { ...row };
+}
+
+function surveyBannerStoragePath(imagePath) {
+  const encodedPath = imagePath.split("/").map(segment => encodeURIComponent(segment)).join("/");
+  return `/storage/v1/object/${SURVEY_BANNER_BUCKET}/${encodedPath}`;
+}
+
+function surveyBannerRestPath(id) {
+  return restPath("survey_banners", { id: `eq.${id}` });
+}
+
+async function fetchSurveyBanner(bannerId, session) {
+  const rows = await selectRows("survey_banners", {
+    select: SURVEY_BANNER_SELECT,
+    id: `eq.${bannerId}`,
+    limit: "1"
+  }, session);
+  if (!rows.length) throw new Error("Banner tidak ditemukan atau akses ditolak.");
+  return validateSurveyBanner(rows[0]);
+}
+
+async function surveyBannerFileType(file) {
+  if (!file || typeof file !== "object" || typeof file.type !== "string" ||
+      typeof file.size !== "number" || typeof file.name !== "string" ||
+      typeof file.slice !== "function") {
+    throw new Error("Pilih file gambar yang valid.");
+  }
+  const extension = SURVEY_BANNER_MIME_TYPES[file.type];
+  if (!extension) throw new Error("Format gambar harus JPEG, PNG, WebP, atau GIF.");
+  if (file.size < 1 || file.size > SURVEY_BANNER_MAX_FILE_SIZE) {
+    throw new Error("Ukuran gambar maksimal 5 MB.");
+  }
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const matches = {
+    "image/png": bytes.length >= 8 &&
+      [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((value, index) => bytes[index] === value),
+    "image/jpeg": bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff,
+    "image/gif": bytes.length >= 6 &&
+      ["GIF87a", "GIF89a"].includes(String.fromCharCode(...bytes.slice(0, 6))),
+    "image/webp": bytes.length >= 12 &&
+      String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
+      String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
+  };
+  if (!matches[file.type]) throw new Error("Isi file tidak sesuai dengan format gambar yang dipilih.");
+  return extension;
 }
 
 export const OnlineApi = Object.freeze({
@@ -310,7 +442,9 @@ export const OnlineApi = Object.freeze({
     const authSession = result?.session || result;
     const user = authSession?.user || result?.user || (result?.id ? result : null);
     if (authSession?.access_token && user) {
-      return { user: storeSession({ ...authSession, user }).user, confirmationRequired: false };
+      const signedInUser = storeSession({ ...authSession, user }).user;
+      notifyAuthChanged();
+      return { user: signedInUser, confirmationRequired: false };
     }
     return { user, confirmationRequired: true };
   },
@@ -320,7 +454,9 @@ export const OnlineApi = Object.freeze({
       query: { grant_type: "password" },
       body: { email: requireEmail(email), password: requireText(password, "Kata sandi") }
     });
-    return storeSession(result).user;
+    const user = storeSession(result).user;
+    notifyAuthChanged();
+    return user;
   },
 
   async requestPasswordReset(email) {
@@ -367,10 +503,12 @@ export const OnlineApi = Object.freeze({
     const session = await currentSession();
     if (!session) {
       clearSession();
+      notifyAuthChanged();
       return;
     }
     await authRequest("logout", { accessToken: session.access_token });
     clearSession();
+    notifyAuthChanged();
   },
 
   async getUser() {
@@ -383,8 +521,21 @@ export const OnlineApi = Object.freeze({
     return session ? hasMasterTemplateAdminAccess(session) : false;
   },
 
+  async isSuperAdmin() {
+    const session = await currentSession();
+    return session ? hasSuperAdminAccess(session) : false;
+  },
+
   async listMasterTemplates() {
     const session = await requireMasterTemplateAdminSession();
+    return selectRows("master_templates", {
+      select: "id,code,name,category,description,complexity,thumbnail_url,status,current_version_id,created_at,updated_at",
+      order: "category.asc,name.asc"
+    }, session);
+  },
+
+  async listMasterTemplatesForSuperAdmin() {
+    const session = await requireSuperAdminSession();
     return selectRows("master_templates", {
       select: "id,code,name,category,description,complexity,thumbnail_url,status,current_version_id,created_at,updated_at",
       order: "category.asc,name.asc"
@@ -398,6 +549,205 @@ export const OnlineApi = Object.freeze({
       status: "eq.published",
       order: "category.asc,name.asc"
     }, session);
+  },
+
+  async listSurveyBanners(category) {
+    if (category != null && !SURVEY_BANNER_CATEGORIES.includes(category)) {
+      throw new Error("Pilih kategori banner yang valid.");
+    }
+    const session = await currentSession();
+    if (!session) return [];
+    const query = {
+      select: SURVEY_BANNER_SELECT,
+      is_active: "eq.true",
+      order: "category.asc,source.asc,name.asc",
+      limit: "500"
+    };
+    if (category) query.category = `eq.${category}`;
+    const rows = await selectRows("survey_banners", query, session);
+    return rows.map(validateSurveyBanner);
+  },
+
+  async listPublishedSurveyBanners(category) {
+    if (category != null && !SURVEY_BANNER_CATEGORIES.includes(category)) {
+      throw new Error("Pilih kategori banner yang valid.");
+    }
+    const session = await currentSession();
+    if (!session) return [];
+    const query = {
+      select: SURVEY_BANNER_SELECT,
+      source: "eq.builtin",
+      is_active: "eq.true",
+      order: "category.asc,name.asc",
+      limit: "500"
+    };
+    if (category) query.category = `eq.${category}`;
+    const rows = await selectRows("survey_banners", query, session);
+    return rows.map(validateSurveyBanner);
+  },
+
+  async listAllSurveyBannersForSuperAdmin() {
+    const session = await requireSuperAdminSession();
+    const rows = await selectRows("survey_banners", {
+      select: SURVEY_BANNER_SELECT,
+      order: "source.asc,category.asc,name.asc",
+      limit: "500"
+    }, session);
+    return rows.map(validateSurveyBanner);
+  },
+
+  async getSurveyBanner(bannerId) {
+    const id = requireUuid(bannerId, "ID banner");
+    const session = await requireSession();
+    return fetchSurveyBanner(id, session);
+  },
+
+  async uploadSurveyBanner(file, metadata) {
+    const session = await requireSession();
+    const details = metadata && typeof metadata === "object" ? metadata : {};
+    const name = requireText(details.name, "Nama banner");
+    const category = details.category;
+    const description = details.description == null ? "" : details.description;
+    const source = details.source == null ? "user_upload" : details.source;
+    if (!SURVEY_BANNER_CATEGORIES.includes(category)) throw new Error("Pilih kategori banner yang valid.");
+    if (name.length > 120) throw new Error("Nama banner maksimal 120 karakter.");
+    if (typeof description !== "string" || description.length > 2000) {
+      throw new Error("Deskripsi banner maksimal 2.000 karakter.");
+    }
+    if (!["builtin", "user_upload"].includes(source)) throw new Error("Sumber banner tidak valid.");
+    if (source === "builtin" && !await hasSuperAdminAccess(session)) {
+      const error = new Error("Hanya Super Admin yang dapat mengunggah banner bawaan.");
+      error.status = 403;
+      throw error;
+    }
+    const extension = await surveyBannerFileType(file);
+    const id = globalThis.crypto?.randomUUID?.();
+    if (!id) throw new Error("Browser tidak menyediakan generator ID aman untuk banner.");
+    const ownerId = source === "builtin" ? null : session.user.id;
+    const imagePath = source === "builtin"
+      ? `builtin/${id}.${extension}`
+      : `user/${ownerId}/${id}.${extension}`;
+    const imageUrl = surveyBannerPublicUrl(imagePath);
+
+    await send(surveyBannerStoragePath(imagePath), {
+      method: "POST",
+      rawBody: file,
+      contentType: file.type,
+      headers: { "x-upsert": "false" },
+      session
+    });
+
+    let rows;
+    try {
+      rows = await send(restPath("survey_banners", {}), {
+        method: "POST",
+        profile: SCHEMA,
+        prefer: "return=representation",
+        body: {
+          id,
+          name,
+          category,
+          description: description.trim(),
+          image_path: imagePath,
+          image_url: imageUrl,
+          source,
+          owner_id: ownerId,
+          is_active: true
+        },
+        session
+      });
+    } catch (error) {
+      throw new Error(
+        `Metadata banner gagal disimpan. File sudah terunggah dan tetap berada di Storage; hubungi admin untuk pemeriksaan: ${error.message}`,
+        { cause: error }
+      );
+    }
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error("File banner sudah terunggah dan tetap berada di Storage, tetapi metadata galeri tidak dikembalikan server.");
+    }
+    return validateSurveyBanner(rows[0]);
+  },
+
+  async updateSurveyBanner(bannerId, metadata) {
+    const id = requireUuid(bannerId, "ID banner");
+    const session = await requireSuperAdminSession();
+    const banner = await fetchSurveyBanner(id, session);
+    if (banner.source !== "builtin") {
+      const error = new Error("Hanya metadata banner master yang dapat dikelola di ruang ini.");
+      error.status = 403;
+      throw error;
+    }
+    const details = metadata && typeof metadata === "object" ? metadata : {};
+    const name = requireText(details.name, "Nama banner");
+    const category = details.category;
+    const description = details.description == null ? "" : details.description;
+    if (!SURVEY_BANNER_CATEGORIES.includes(category)) throw new Error("Pilih kategori banner yang valid.");
+    if (name.length > 120) throw new Error("Nama banner maksimal 120 karakter.");
+    if (typeof description !== "string" || description.length > 2000) {
+      throw new Error("Deskripsi banner maksimal 2.000 karakter.");
+    }
+    const rows = await send(surveyBannerRestPath(id), {
+      method: "PATCH",
+      profile: SCHEMA,
+      prefer: "return=representation",
+      body: { name, category, description: description.trim() },
+      session
+    });
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error("Metadata banner tidak dapat diperbarui.");
+    }
+    return validateSurveyBanner(rows[0]);
+  },
+
+  async setSurveyBannerActive(bannerId, isActive) {
+    const id = requireUuid(bannerId, "ID banner");
+    if (typeof isActive !== "boolean") throw new Error("Status banner harus berupa boolean.");
+    const session = await requireSuperAdminSession();
+    const banner = await fetchSurveyBanner(id, session);
+    if (banner.source !== "builtin") {
+      const error = new Error("Hanya banner master yang dapat diaktifkan atau dinonaktifkan di ruang ini.");
+      error.status = 403;
+      throw error;
+    }
+    const rows = await send(surveyBannerRestPath(id), {
+      method: "PATCH",
+      profile: SCHEMA,
+      prefer: "return=representation",
+      body: { is_active: isActive },
+      session
+    });
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error("Status banner tidak dapat diperbarui.");
+    }
+    return validateSurveyBanner(rows[0]);
+  },
+
+  async deleteSurveyBanner(bannerId) {
+    const id = requireUuid(bannerId, "ID banner");
+    const session = await requireSession();
+    const banner = await fetchSurveyBanner(id, session);
+    if (banner.source === "builtin" && !await hasSuperAdminAccess(session)) {
+      const error = new Error("Hanya Super Admin yang dapat menonaktifkan banner bawaan.");
+      error.status = 403;
+      throw error;
+    }
+    if (banner.source === "user_upload" && banner.owner_id !== session.user.id) {
+      const error = new Error("Anda hanya dapat menghapus banner yang Anda unggah.");
+      error.status = 403;
+      throw error;
+    }
+
+    const rows = await send(surveyBannerRestPath(id), {
+      method: "PATCH",
+      profile: SCHEMA,
+      prefer: "return=representation",
+      body: { is_active: false },
+      session
+    });
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error("Banner tidak dapat dinonaktifkan atau akses ditolak.");
+    }
+    return { ...validateSurveyBanner(rows[0]), storageDeleted: false };
   },
 
   async getMasterTemplateVersion(templateId, versionId) {
@@ -431,7 +781,7 @@ export const OnlineApi = Object.freeze({
   },
 
   async saveMasterTemplateMetadata(metadata, templateId) {
-    const session = await requireMasterTemplateAdminSession();
+    const session = await requireSuperAdminSession();
     const payload = masterTemplateMetadata(metadata);
     const isUpdate = templateId !== undefined;
     const query = isUpdate ? { id: `eq.${requireUuid(templateId, "ID master")}` } : {};

@@ -5,7 +5,7 @@ Browser integration uses the existing vanilla JavaScript modules and Supabase Au
 ## Configuration and authentication
 
 - `assets/js/config.js` contains the Supabase project URL and publishable key. The publishable key is public by design; never put a service-role key or other secret in frontend code.
-- The project exposes the `survei` schema through Supabase API settings. REST reads send `Accept-Profile: survei`; REST writes and RPC calls send `Content-Profile: survei`. RPC calls also send `Accept-Profile: survei`.
+- The application targets the `survei` schema. Confirm `survei` is listed under Supabase API settings → Exposed schemas. REST reads send `Accept-Profile: survei`; REST writes and RPC calls send `Content-Profile: survei`. RPC calls also send `Accept-Profile: survei`.
 - Auth uses `/auth/v1/signup`, `/auth/v1/token`, `/auth/v1/logout`, `/auth/v1/recover`, and `/auth/v1/user`. Browser session data is stored separately at `survei-app:supabase-session:v1` and refreshed when it is close to expiry.
 - Email confirmation and password recovery return to the application root. Recovery links are consumed by the application before routing, and the user can set a new password there.
 - New users need an organization before they can save a survey. The application creates one with `survei.create_organization`.
@@ -22,6 +22,9 @@ The browser uses these RPCs and argument names:
 | `publish_survey` | Authenticated | `p_survey_id` | Save a published snapshot; returns its version UUID |
 | `get_public_survey` | Public | `p_public_slug` | Return the latest public snapshot |
 | `submit_public_response` | Public | `p_public_slug`, `p_survey_version_id`, `p_answers` | Store an answer against the published version |
+| `is_survey_super_admin` | Authenticated | None | Verify the configured Super Admin UUID; defined by migration 0007 |
+
+Migration 0007 creates the Super Admin RPC and requests a PostgREST schema-cache reload. It does not change the project's Exposed schemas setting; that setting must include `survei`.
 
 `get_public_survey` returns `survey_id`, `version_id`, `title`, `description`, `category`, and `snapshot`. Publishing updates the survey status; the database trigger assigns `public_slug`, which the Builder reads back for the public link. Public answers are submitted using the returned `version_id`.
 

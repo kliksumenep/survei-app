@@ -19,7 +19,7 @@ window.SURVEI_CONFIG = {
     { path: "buat", label: "Buat Survei", title: "Buat Survei", desc: "Mulai menyusun survei.", icon: "plus", primary: true, view: "create" },
     { path: "contoh-survei", label: "Contoh Survei", title: "Contoh Survei", desc: "Lihat contoh survei akademik dan bisnis.", icon: "book-open", primary: true, view: "examples" },
     { path: "akun", label: "Akun Saya", title: "Akun Saya", desc: "Kelola akun dan organisasi Anda.", icon: "user-round", primary: true, view: "account" },
-    { path: "generator-master", title: "Generator Master", desc: "Kelola metadata master template survei.", view: "master-generator" },
+    { path: "control-center", label: "Control Center", title: "Survei App Control Center", desc: "Pusat kendali konten dan konfigurasi aplikasi.", icon: "shield-lock", superAdminOnly: true, view: "master-admin" },
     { path: "analisis", label: "Analisis", title: "Analisis", desc: "Ringkasan dan analisis hasil survei.", icon: "chart-pie", view: "placeholder" },
     { path: "laporan", label: "Laporan", title: "Laporan", desc: "Susun hasil survei menjadi laporan.", icon: "file-text", view: "placeholder" },
     { path: "panduan-edukasi", label: "Panduan & Edukasi", title: "Panduan & Edukasi", icon: "book-open", view: "guide" },
@@ -32,7 +32,9 @@ window.SURVEI_CONFIG = {
     "akun-saya": "akun",
     "buat-kuesioner": "buat",
     "olah-data": "analisis",
-    "buat-laporan": "laporan"
+    "buat-laporan": "laporan",
+    "generator-master": "control-center",
+    "pengaturan-master-admin": "control-center"
   },
 
   // Menu samping. "info" = modal edukasi, "route" = pindah halaman, "whatsapp" = chat.

@@ -1,5 +1,4 @@
-.master-generator-page { width: min(100%, 980px); margin: 0 auto; }
-.master-generator-page[hidden] { display: none; }
+.master-admin__generator { width: min(100%, 980px); margin: 0 auto; }
 .master-generator__heading { margin-bottom: 20px; }
 .master-generator__eyebrow { margin: 0 0 4px; color: #64748b; font-size: 14px; font-weight: 700; }
 .master-generator__heading h1 { margin: 0; color: #152d50; font-size: 28px; line-height: 1.25; }

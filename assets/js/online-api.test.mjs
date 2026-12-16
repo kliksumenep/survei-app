@@ -7,6 +7,7 @@ const originalFetch = globalThis.fetch;
 const { OnlineApi } = await import("./online-api.js");
 
 const userId = "11111111-1111-4111-8111-111111111111";
+const superAdminId = "7282f8d4-fa76-468c-8d9d-1707b9c8b6fd";
 const organizationId = "22222222-2222-4222-8222-222222222222";
 const surveyId = "33333333-3333-4333-8333-333333333333";
 const versionId = "44444444-4444-4444-8444-444444444444";
@@ -30,12 +31,12 @@ function response(payload, status = 200, headers = {}) {
   };
 }
 
-function sessionResponse() {
+function sessionResponse(authUserId = userId) {
   return {
     access_token: "test-access-token",
     refresh_token: "test-refresh-token",
     expires_in: 3600,
-    user: { id: userId, email: "tester@example.test" }
+    user: { id: authUserId, email: "tester@example.test" }
   };
 }
 
@@ -331,14 +332,40 @@ test("master admin access is checked through the authenticated survei schema", a
   assert.equal(check.options.headers.Authorization, "Bearer test-access-token");
 });
 
-test("master metadata list and writes require an admin and use explicit schema headers", async () => {
+test("missing Super Admin RPC is reported distinctly and keeps access denied", async () => {
   globalThis.fetch = async (url, options) => {
     const request = { url: String(url), options };
     requests.push(request);
-    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
-    if (request.url.includes("/rest/v1/master_template_admins?")) {
-      return response([{ user_id: userId }]);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse(superAdminId));
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) {
+      return response({
+        code: "PGRST202",
+        message: "Could not find the function in the schema cache."
+      }, 404);
     }
+    return response(null);
+  };
+
+  await OnlineApi.signIn("owner@example.test", "password");
+  let rpcError;
+  await assert.rejects(OnlineApi.isSuperAdmin(), error => {
+    rpcError = error;
+    return error.status === 404 && error.code === "SUPER_ADMIN_RPC_UNAVAILABLE";
+  });
+  assert.match(OnlineApi.authMessage(rpcError, "general"), /RPC is_survey_super_admin/);
+  assert.match(OnlineApi.authMessage(rpcError, "general"), /tetap dibatasi/);
+  assert.equal(requests.some(request =>
+    request.url.endsWith("/rpc/is_survey_super_admin") &&
+    request.options.headers.Authorization === "Bearer test-access-token"
+  ), true);
+});
+
+test("master metadata list and writes require Super Admin and use explicit schema headers", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse(superAdminId));
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) return response(true);
     if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "GET") {
       return response([]);
     }
@@ -351,8 +378,8 @@ test("master metadata list and writes require an admin and use explicit schema h
     return response(null);
   };
 
-  await OnlineApi.signIn("tester@example.test", "password");
-  assert.deepEqual(await OnlineApi.listMasterTemplates(), []);
+  await OnlineApi.signIn("owner@example.test", "password");
+  assert.deepEqual(await OnlineApi.listMasterTemplatesForSuperAdmin(), []);
   const metadata = {
     code: "SURVEI-UJI",
     name: "Template Uji",
@@ -376,12 +403,12 @@ test("master metadata list and writes require an admin and use explicit schema h
     ...metadata,
     thumbnail_url: null,
     status: "draft",
-    created_by: userId
+    created_by: superAdminId
   });
   const update = requests.find(request => request.options.method === "PATCH" &&
     request.url.includes("/rest/v1/master_templates?"));
   assert.equal(update.options.headers["Content-Profile"], "survei");
-  assert.equal(JSON.parse(update.options.body).updated_by, userId);
+  assert.equal(JSON.parse(update.options.body).updated_by, superAdminId);
   assert.equal(requests.some(request => request.url.includes("/rest/v1/master_template_versions")), false);
 });
 
@@ -450,17 +477,27 @@ test("active Master version is fetched by both IDs and requires schemaVersion 2"
   await assert.rejects(OnlineApi.getMasterTemplateVersion(masterTemplateId, versionId), /tidak ditemukan/);
 });
 
-test("non-admin master metadata operations are rejected before table writes", async () => {
+test("Master Admin membership does not grant master metadata writes", async () => {
   globalThis.fetch = async (url, options) => {
     const request = { url: String(url), options };
     requests.push(request);
     if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
-    if (request.url.includes("/rest/v1/master_template_admins?")) return response([]);
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) return response(false);
+    if (request.url.includes("/rest/v1/master_template_admins?")) {
+      return response([{ user_id: userId }]);
+    }
+    if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "GET") {
+      return response([]);
+    }
     return response([]);
   };
 
   await OnlineApi.signIn("tester@example.test", "password");
-  await assert.rejects(OnlineApi.listMasterTemplates(), error => error.status === 403);
+  assert.deepEqual(await OnlineApi.listMasterTemplates(), []);
+  await assert.rejects(
+    OnlineApi.listMasterTemplatesForSuperAdmin(),
+    error => error.status === 403
+  );
   await assert.rejects(
     OnlineApi.saveMasterTemplateMetadata({
       code: "SURVEI-UJI",
@@ -472,5 +509,350 @@ test("non-admin master metadata operations are rejected before table writes", as
     }),
     error => error.status === 403
   );
-  assert.equal(requests.some(request => request.url.includes("/rest/v1/master_templates?")), false);
+  assert.equal(requests.some(request =>
+    request.url.includes("/rest/v1/master_templates?") && request.options.method !== "GET"
+  ), false);
+});
+
+test("banner catalog reads authenticated metadata and validates category filters", async () => {
+  const banner = {
+    id: "66666666-6666-4666-8666-666666666666",
+    name: "Banner uji",
+    category: "business",
+    description: "Untuk pengujian.",
+    image_path: `user/${userId}/66666666-6666-4666-8666-666666666666.png`,
+    image_url: "https://project.supabase.co/storage/v1/object/public/survey-banners/" +
+      `user/${userId}/66666666-6666-4666-8666-666666666666.png`,
+    source: "user_upload",
+    owner_id: userId,
+    is_active: true,
+    created_at: "2026-01-01T00:00:00Z",
+    updated_at: "2026-01-01T00:00:00Z"
+  };
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    if (String(url).includes("/rest/v1/survey_banners?")) return response([banner]);
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  assert.deepEqual(await OnlineApi.listSurveyBanners("business"), [banner]);
+  assert.deepEqual(await OnlineApi.getSurveyBanner(banner.id), banner);
+  const request = requests.find(item => item.url.includes("/rest/v1/survey_banners?"));
+  const query = new URL(request.url).searchParams;
+  assert.equal(query.get("category"), "eq.business");
+  assert.equal(query.get("is_active"), "eq.true");
+  assert.equal(request.options.headers["Accept-Profile"], "survei");
+  assert.equal(request.options.headers.Authorization, "Bearer test-access-token");
+  await assert.rejects(OnlineApi.listSurveyBanners("invalid"), /kategori banner yang valid/);
+});
+
+test("banner catalog remains optional for local-only draft sessions", async () => {
+  assert.deepEqual(await OnlineApi.listSurveyBanners(), []);
+  assert.deepEqual(await OnlineApi.listPublishedSurveyBanners(), []);
+  assert.equal(requests.length, 0);
+});
+
+test("Builder banner catalog filters for active built-in assets", async () => {
+  const banner = {
+    id: "66666666-6666-4666-8666-666666666666",
+    name: "Banner master",
+    category: "business",
+    description: "Banner aktif.",
+    image_path: "builtin/66666666-6666-4666-8666-666666666666.png",
+    image_url: "https://project.supabase.co/storage/v1/object/public/survey-banners/" +
+      "builtin/66666666-6666-4666-8666-666666666666.png",
+    source: "builtin",
+    owner_id: null,
+    is_active: true,
+    created_at: "2026-01-01T00:00:00Z",
+    updated_at: "2026-01-01T00:00:00Z"
+  };
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    if (String(url).includes("/rest/v1/survey_banners?")) return response([banner]);
+    return response(null);
+  };
+  await OnlineApi.signIn("tester@example.test", "password");
+
+  assert.deepEqual(await OnlineApi.listPublishedSurveyBanners(), [banner]);
+  const query = new URL(requests.find(request =>
+    request.url.includes("/rest/v1/survey_banners?")
+  ).url).searchParams;
+  assert.equal(query.get("source"), "eq.builtin");
+  assert.equal(query.get("is_active"), "eq.true");
+});
+
+test("banner upload stores image bytes and matching metadata using the current session", async () => {
+  let inserted;
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/storage/v1/object/survey-banners/")) return response({});
+    if (request.url.includes("/rest/v1/survey_banners?") && request.options.method === "POST") {
+      inserted = JSON.parse(request.options.body);
+      return response([{
+        ...inserted,
+        created_at: "2026-01-01T00:00:00Z",
+        updated_at: "2026-01-01T00:00:00Z"
+      }]);
+    }
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const file = new Blob([Uint8Array.of(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)], {
+    type: "image/png"
+  });
+  Object.defineProperty(file, "name", { value: "banner.png" });
+  const uploaded = await OnlineApi.uploadSurveyBanner(file, {
+    name: "Banner uji",
+    category: "business",
+    description: "Deskripsi"
+  });
+  const storageRequest = requests.find(request => request.url.includes("/storage/v1/object/survey-banners/"));
+  const metadataRequest = requests.find(request =>
+    request.url.includes("/rest/v1/survey_banners?") && request.options.method === "POST"
+  );
+  assert.equal(storageRequest.options.method, "POST");
+  assert.equal(storageRequest.options.body, file);
+  assert.equal(storageRequest.options.headers["Content-Type"], "image/png");
+  assert.equal(storageRequest.options.headers.Authorization, "Bearer test-access-token");
+  assert.equal(inserted.owner_id, userId);
+  assert.equal(inserted.source, "user_upload");
+  assert.match(inserted.image_path, new RegExp(`^user/${userId}/`));
+  assert.equal(inserted.image_url,
+    `https://project.supabase.co/storage/v1/object/public/survey-banners/${inserted.image_path}`);
+  assert.equal(metadataRequest.options.headers["Content-Profile"], "survei");
+  assert.equal(uploaded.id, inserted.id);
+});
+
+test("banner metadata failure does not issue a physical Storage delete", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/storage/v1/object/survey-banners/")) return response({});
+    if (request.url.includes("/rest/v1/survey_banners?") && request.options.method === "POST") {
+      return response({ message: "metadata insert failed" }, 500);
+    }
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const file = new Blob([Uint8Array.of(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)], {
+    type: "image/png"
+  });
+  Object.defineProperty(file, "name", { value: "banner.png" });
+  await assert.rejects(
+    OnlineApi.uploadSurveyBanner(file, {
+      name: "Banner uji",
+      category: "business"
+    }),
+    /File sudah terunggah dan tetap berada di Storage/
+  );
+  assert.equal(requests.some(request =>
+    request.url.includes("/storage/v1/object/survey-banners") && request.options.method === "DELETE"
+  ), false);
+});
+
+test("banner deletion deactivates catalog metadata and preserves referenced Storage objects", async () => {
+  const banner = {
+    id: "77777777-7777-4777-8777-777777777777",
+    name: "Banner tersimpan",
+    category: "business",
+    description: "",
+    image_path: `user/${userId}/77777777-7777-4777-8777-777777777777.png`,
+    image_url: "https://project.supabase.co/storage/v1/object/public/survey-banners/" +
+      `user/${userId}/77777777-7777-4777-8777-777777777777.png`,
+    source: "user_upload",
+    owner_id: userId,
+    is_active: true,
+    created_at: "2026-01-01T00:00:00Z",
+    updated_at: "2026-01-01T00:00:00Z"
+  };
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/survey_banners?") && request.options.method === "GET") {
+      return response([banner]);
+    }
+    if (request.url.includes("/rest/v1/survey_banners?") && request.options.method === "PATCH") {
+      return response([{ ...banner, is_active: false }]);
+    }
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const result = await OnlineApi.deleteSurveyBanner(banner.id);
+  assert.equal(result.is_active, false);
+  assert.equal(result.storageDeleted, false);
+  assert.equal(requests.some(request => request.url.includes("/storage/v1/object/survey-banners")), false);
+  const update = requests.find(request => request.options.method === "PATCH");
+  assert.deepEqual(JSON.parse(update.options.body), { is_active: false });
+});
+
+test("Master Admin membership does not grant built-in banner management", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) return response(false);
+    if (request.url.includes("/rest/v1/master_template_admins?")) {
+      return response([{ user_id: userId }]);
+    }
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  assert.equal(await OnlineApi.isMasterTemplateAdmin(), true);
+  assert.equal(await OnlineApi.isSuperAdmin(), false);
+  await assert.rejects(OnlineApi.listAllSurveyBannersForSuperAdmin(), error => error.status === 403);
+  await assert.rejects(OnlineApi.updateSurveyBanner(
+    "99999999-9999-4999-8999-999999999999",
+    { name: "Tidak boleh", category: "business", description: "" }
+  ), error => error.status === 403);
+  await assert.rejects(
+    OnlineApi.setSurveyBannerActive("99999999-9999-4999-8999-999999999999", false),
+    error => error.status === 403
+  );
+  const file = new Blob([Uint8Array.of(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)], {
+    type: "image/png"
+  });
+  Object.defineProperty(file, "name", { value: "banner.png" });
+  await assert.rejects(
+    OnlineApi.uploadSurveyBanner(file, {
+      name: "Banner bawaan",
+      category: "universal",
+      source: "builtin"
+    }),
+    error => error.status === 403
+  );
+  assert.equal(requests.some(request => request.url.includes("/storage/v1/object/")), false);
+  assert.equal(requests.some(request => request.url.includes("/rest/v1/survey_banners?")), false);
+});
+
+test("Super Admin manages built-in banners without Master Admin membership", async () => {
+  let inserted;
+  const banner = {
+    id: "99999999-9999-4999-8999-999999999999",
+    name: "Banner lama",
+    category: "universal",
+    description: "Lama",
+    image_path: "builtin/99999999-9999-4999-8999-999999999999.png",
+    image_url: "https://project.supabase.co/storage/v1/object/public/survey-banners/" +
+      "builtin/99999999-9999-4999-8999-999999999999.png",
+    source: "builtin",
+    owner_id: null,
+    is_active: true,
+    created_at: "2026-01-01T00:00:00Z",
+    updated_at: "2026-01-01T00:00:00Z"
+  };
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) {
+      return response(sessionResponse(superAdminId));
+    }
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) return response(true);
+    if (request.url.includes("/storage/v1/object/survey-banners/")) return response({});
+    if (request.url.includes("/rest/v1/survey_banners?") && request.options.method === "GET") {
+      return response([banner]);
+    }
+    if (request.url.includes("/rest/v1/survey_banners?") && request.options.method === "POST") {
+      inserted = JSON.parse(request.options.body);
+      return response([{
+        ...inserted,
+        created_at: "2026-01-01T00:00:00Z",
+        updated_at: "2026-01-01T00:00:00Z"
+      }]);
+    }
+    if (request.url.includes("/rest/v1/survey_banners?") && request.options.method === "PATCH") {
+      return response([{ ...banner, ...JSON.parse(request.options.body) }]);
+    }
+    return response(null);
+  };
+  await OnlineApi.signIn("owner@example.test", "password");
+
+  assert.equal((await OnlineApi.listAllSurveyBannersForSuperAdmin())[0].id, banner.id);
+  assert.equal((await OnlineApi.updateSurveyBanner(banner.id, {
+    name: "Banner baru",
+    category: "business",
+    description: "Deskripsi baru"
+  })).name, "Banner baru");
+  assert.equal((await OnlineApi.setSurveyBannerActive(banner.id, false)).is_active, false);
+  const file = new Blob([Uint8Array.of(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)], {
+    type: "image/png"
+  });
+  Object.defineProperty(file, "name", { value: "banner-master.png" });
+  const uploaded = await OnlineApi.uploadSurveyBanner(file, {
+    name: "Banner master baru",
+    category: "universal",
+    description: "Bawaan aplikasi",
+    source: "builtin"
+  });
+  assert.equal(uploaded.source, "builtin");
+  assert.equal(inserted.owner_id, null);
+  assert.match(inserted.image_path, /^builtin\//);
+  assert.equal(requests.some(request =>
+    request.url.includes("/rest/v1/master_template_admins?")
+  ), false);
+  const superAdminCheck = requests.find(request =>
+    request.url.endsWith("/rpc/is_survey_super_admin")
+  );
+  assert.equal(superAdminCheck.options.headers["Accept-Profile"], "survei");
+  assert.equal(superAdminCheck.options.headers["Content-Profile"], "survei");
+  const patches = requests.filter(request =>
+    request.url.includes("/rest/v1/survey_banners?") && request.options.method === "PATCH"
+  );
+  assert.deepEqual(JSON.parse(patches[0].options.body), {
+    name: "Banner baru",
+    category: "business",
+    description: "Deskripsi baru"
+  });
+  assert.deepEqual(JSON.parse(patches[1].options.body), { is_active: false });
+});
+
+test("banner owner isolation prevents delete attempts for another user's row", async () => {
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/survey_banners?")) return response([]);
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  await assert.rejects(
+    OnlineApi.deleteSurveyBanner("88888888-8888-4888-8888-888888888888"),
+    /tidak ditemukan atau akses ditolak/
+  );
+  assert.equal(requests.some(request =>
+    request.url.includes("/rest/v1/survey_banners?") && request.options.method === "PATCH"
+  ), false);
+  assert.equal(requests.some(request => request.url.includes("/storage/v1/object/")), false);
+});
+
+test("banner upload rejects file contents that do not match the declared image type", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    return response(null);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const file = new Blob(["not-an-image"], { type: "image/png" });
+  Object.defineProperty(file, "name", { value: "invalid.png" });
+  await assert.rejects(
+    OnlineApi.uploadSurveyBanner(file, {
+      name: "Tidak valid",
+      category: "universal"
+    }),
+    /Isi file tidak sesuai/
+  );
+  assert.equal(requests.some(request => request.url.includes("/storage/v1/object/")), false);
 });
