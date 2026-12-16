@@ -52,6 +52,7 @@
   let publicSurveyHandle = null;
   let publicSurveySlug = "";
   let publicMountToken = 0;
+  let pendingMasterConfig = null;
 
   function clearPublicSurvey() {
     publicMountToken += 1;
@@ -62,6 +63,22 @@
     publicSurveySlug = "";
     publicSurveyRoot.replaceChildren();
     publicSurveyRoot.hidden = true;
+  }
+
+  function consumePendingMaster() {
+    if (!builderHandle || !pendingMasterConfig) return;
+    const config = pendingMasterConfig;
+    pendingMasterConfig = null;
+    try {
+      builderHandle.createProjectFromMaster(config);
+    } catch (error) {
+      console.error("Master gagal digunakan.", error);
+      const status = document.createElement("p");
+      status.className = "note";
+      status.setAttribute("role", "alert");
+      status.textContent = "Master gagal digunakan: " + error.message;
+      createPage.prepend(status);
+    }
   }
 
   function loadProjects() {
@@ -205,6 +222,7 @@
       .then((builder) => builder.mount(createPage))
       .then((handle) => {
         builderHandle = handle;
+        consumePendingMaster();
         if (!builderCleanupRegistered) {
           window.addEventListener("pagehide", () => builderHandle?.destroy(), {once:true});
           builderCleanupRegistered = true;
@@ -366,11 +384,12 @@
 
     shell.classList.toggle("is-focus", isFocus);
     $("#app-header").classList.toggle("header--focus", isFocus);
+    $("#app-header").classList.toggle("header--create", isCreate);
     $("#header-brand").hidden = isFocus;
     $("#header-back").hidden = !isFocus;
     $("#header-title").hidden = !isFocus;
     $("#header-title").textContent = page ? page.title : "";
-    openButton.hidden = isDashboard;
+    openButton.hidden = isDashboard || isCreate;
 
     if (page) {
       $("#page-title").textContent = page.title;
@@ -401,6 +420,14 @@
     history.pushState({ ...(history.state || {}), survei: navIndex }, "", "#/" + target);
     render(true);
   }
+
+  window.addEventListener("survei:use-master", event => {
+    const config = event.detail && event.detail.config;
+    if (!config) return;
+    pendingMasterConfig = config;
+    navigate("buat");
+    consumePendingMaster();
+  });
 
   function handleRouteClick(event) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||

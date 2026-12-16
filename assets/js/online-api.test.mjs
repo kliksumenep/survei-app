@@ -385,6 +385,71 @@ test("master metadata list and writes require an admin and use explicit schema h
   assert.equal(requests.some(request => request.url.includes("/rest/v1/master_template_versions")), false);
 });
 
+test("public master catalog reads only published metadata from survei", async () => {
+  const template = {
+    id: masterTemplateId,
+    code: "MITRA-AUTO",
+    name: "Mitra Auto",
+    status: "published",
+    current_version_id: versionId
+  };
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    return response([template]);
+  };
+
+  assert.deepEqual(await OnlineApi.listPublishedMasterTemplates(), [template]);
+  const request = requests[0];
+  const query = new URL(request.url).searchParams;
+  assert.equal(query.get("status"), "eq.published");
+  assert.equal(query.get("select").includes("current_version_id"), true);
+  assert.equal(request.options.headers["Accept-Profile"], "survei");
+  assert.equal(request.options.headers.Authorization, undefined);
+});
+
+test("active Master version is fetched by both IDs and requires schemaVersion 2", async () => {
+  const config = {
+    schemaVersion: 2,
+    surveyId,
+    survey: { title: "Master Uji" },
+    questions: [{ questionId: "q-1", title: "Pertanyaan uji" }]
+  };
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    return response([{ id: versionId, template_id: masterTemplateId, config }]);
+  };
+
+  assert.deepEqual(
+    await OnlineApi.getMasterTemplateVersion(masterTemplateId, versionId),
+    config
+  );
+  const request = requests[0];
+  const query = new URL(request.url).searchParams;
+  assert.equal(query.get("id"), `eq.${versionId}`);
+  assert.equal(query.get("template_id"), `eq.${masterTemplateId}`);
+  assert.equal(request.options.headers["Accept-Profile"], "survei");
+
+  globalThis.fetch = async () => response([{
+    id: versionId,
+    template_id: masterTemplateId,
+    config: { schemaVersion: 1, questions: [] }
+  }]);
+  await assert.rejects(OnlineApi.getMasterTemplateVersion(masterTemplateId, versionId), /schemaVersion 2/);
+
+  globalThis.fetch = async () => response([{
+    id: versionId,
+    template_id: masterTemplateId,
+    config: {
+      schemaVersion: 2,
+      questions: [{ questionId: "same" }, { questionId: "same" }]
+    }
+  }]);
+  await assert.rejects(OnlineApi.getMasterTemplateVersion(masterTemplateId, versionId), /duplikat/);
+
+  globalThis.fetch = async () => response([]);
+  await assert.rejects(OnlineApi.getMasterTemplateVersion(masterTemplateId, versionId), /tidak ditemukan/);
+});
+
 test("non-admin master metadata operations are rejected before table writes", async () => {
   globalThis.fetch = async (url, options) => {
     const request = { url: String(url), options };

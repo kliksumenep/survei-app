@@ -391,6 +391,45 @@ export const OnlineApi = Object.freeze({
     }, session);
   },
 
+  async listPublishedMasterTemplates() {
+    const session = await currentSession();
+    return selectRows("master_templates", {
+      select: "id,code,name,category,description,complexity,thumbnail_url,status,current_version_id,created_at,updated_at",
+      status: "eq.published",
+      order: "category.asc,name.asc"
+    }, session);
+  },
+
+  async getMasterTemplateVersion(templateId, versionId) {
+    const templateUuid = requireUuid(templateId, "ID master");
+    const versionUuid = requireUuid(versionId, "ID versi master");
+    const session = await currentSession();
+    const rows = await selectRows("master_template_versions", {
+      select: "id,template_id,version_number,config",
+      id: `eq.${versionUuid}`,
+      template_id: `eq.${templateUuid}`,
+      limit: "1"
+    }, session);
+    if (rows.length !== 1) throw new Error("Versi aktif Master tidak ditemukan atau tidak dapat dibaca.");
+    const version = rows[0];
+    if (version.id !== versionUuid || version.template_id !== templateUuid) {
+      throw new Error("Versi aktif tidak cocok dengan Master yang diminta.");
+    }
+    if (!version.config || typeof version.config !== "object" || Array.isArray(version.config) ||
+        version.config.schemaVersion !== 2 || !Array.isArray(version.config.questions)) {
+      throw new Error("Config versi Master tidak valid atau bukan schemaVersion 2.");
+    }
+    const questionIds = new Set();
+    for (const question of version.config.questions) {
+      if (!question || typeof question.questionId !== "string" || !question.questionId.trim() ||
+          questionIds.has(question.questionId)) {
+        throw new Error("Config versi Master memiliki questionId kosong atau duplikat.");
+      }
+      questionIds.add(question.questionId);
+    }
+    return version.config;
+  },
+
   async saveMasterTemplateMetadata(metadata, templateId) {
     const session = await requireMasterTemplateAdminSession();
     const payload = masterTemplateMetadata(metadata);

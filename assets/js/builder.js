@@ -4,14 +4,15 @@ import { OnlineApi } from "./online-api.js";
 const BUILDER_MARKUP = `<div id="adminMode">
     <header class="app-header">
       <div class="header-inner">
-        <a class="builder-back" href="#/survei-saya"><i class="bi bi-arrow-left icon" aria-hidden="true"></i> Survei Saya</a>
+        <a class="builder-back" href="#/survei-saya"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>Kembali</span></a>
         <div class="header-survey">
-          <input id="headerSurveyTitle" type="text" aria-label="Judul survei" placeholder="Beri judul survei">
+          <label class="header-survey-label" for="headerSurveyTitle">Judul Survei</label>
+          <textarea id="headerSurveyTitle" rows="2" aria-label="Judul survei" placeholder="Beri judul survei"></textarea>
           <span id="statusPill" class="status-pill" role="status" aria-live="polite">Belum disimpan</span>
         </div>
         <div class="header-actions">
           <button id="previewBtn" class="btn secondary header-icon-button" type="button" title="Lihat pratinjau"><i class="bi bi-eye" aria-hidden="true"></i><span>Preview</span></button>
-          <button id="publishBtn" class="btn accent" type="button"><i class="bi bi-send" aria-hidden="true"></i><span>Terbitkan</span></button>
+          <button id="publishBtn" class="btn accent" type="button"><span>Terbitkan</span></button>
           <div class="more-actions">
             <button id="moreActionsBtn" class="btn secondary header-icon-button more-actions-trigger" type="button" aria-label="Tindakan lainnya" title="Tindakan lainnya" aria-expanded="false" aria-controls="moreActionsMenu"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
             <div id="moreActionsMenu" class="more-actions-menu" hidden>
@@ -30,8 +31,8 @@ const BUILDER_MARKUP = `<div id="adminMode">
 
     <main>
       <div class="workspace-title">
-        <label class="help" for="surveySelect">Survei yang sedang dikerjakan</label>
-        <select id="surveySelect" class="survey-select" aria-label="Pilih survei"></select>
+        <label class="help" for="surveySelect">Pindah survei</label>
+        <select id="surveySelect" class="survey-select" aria-label="Pindah survei"></select>
       </div>
 
       <nav class="tabs" aria-label="Menu builder">
@@ -81,10 +82,7 @@ const BUILDER_MARKUP = `<div id="adminMode">
   <div id="previewMode" class="hidden">
     <header class="preview-header">
       <div class="preview-header-inner">
-        <div class="brand-mark" aria-label="Logo Survei App">SA</div>
-        <div class="brand-copy"><strong>Survei App</strong><small>Dari Ide, Jadi Temuan.</small></div>
-        <span class="preview-header-title">Mode preview responden</span>
-        <button id="exitPreviewBtn" class="btn secondary small" type="button">Kembali ke admin</button>
+        <button id="exitPreviewBtn" class="btn secondary small" type="button"><i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali ke editor</button>
       </div>
     </header>
     <div id="respondentPreview" class="preview-wrap"></div>
@@ -161,6 +159,10 @@ export async function mount(root) {
     const instance = createInstance(root);
     let destroyed = false;
     return {
+      createProjectFromMaster(source) {
+        if (destroyed) throw new Error("Builder sudah ditutup.");
+        return instance.createProjectFromMaster(source);
+      },
       destroy() {
         if (destroyed) return;
         destroyed = true;
@@ -781,11 +783,13 @@ function createInstance(root) {
           : /online/i.test(message)
             ? "Tersimpan online"
             : /lokal/i.test(message)
-              ? "Tersimpan lokal"
+              ? "Tersimpan di perangkat ini"
               : message;
       status.textContent = label;
       status.dataset.state = isError ? "error" : label;
-      status.title = message;
+      status.title = /lokal/i.test(message)
+        ? "Draft tersimpan di perangkat ini."
+        : message;
       status.setAttribute("aria-label", "Status penyimpanan: " + label);
       status.classList.toggle("is-error", Boolean(isError));
     }
@@ -1057,18 +1061,20 @@ function createInstance(root) {
         list.innerHTML = '<div class="empty-state"><strong>Mulai dengan satu pertanyaan</strong><span>Contoh: Apa yang ingin Anda ketahui dari responden?</span></div>';
         return;
       }
-      list.innerHTML = model().questions.map((question,index) => `
-        <article class="question-row ${question.questionId === selectedQuestionId ? "selected" : ""}" draggable="true" data-question-id="${escapeHTML(question.questionId)}">
+      list.innerHTML = model().questions.map((question,index) => {
+        const isSelected = question.questionId === selectedQuestionId;
+        return `
+        <article class="question-row ${isSelected ? "selected" : ""}" draggable="true" data-question-id="${escapeHTML(question.questionId)}">
           <div class="question-row-main">
             <div class="question-row-heading">
               <span class="drag-handle" aria-label="Geser pertanyaan" title="Geser untuk mengurutkan"><i class="bi bi-grip-vertical" aria-hidden="true"></i></span>
-              <button class="question-row-select" type="button" data-action="edit" data-id="${escapeHTML(question.questionId)}" aria-expanded="${question.questionId === selectedQuestionId}">
+              <button class="question-row-select" type="button" data-action="edit" data-id="${escapeHTML(question.questionId)}" aria-expanded="${isSelected}">
                 <strong>${index + 1}. ${escapeHTML(question.title || "Pertanyaan tanpa judul")}</strong>
                 <small>${escapeHTML(TYPE_NAMES[question.type] || question.type)} · ${question.required ? "Wajib dijawab" : "Opsional"}</small>
               </button>
             </div>
             <div class="question-row-actions" aria-label="Tindakan pertanyaan">
-              <button class="icon-button" type="button" data-action="edit" data-id="${escapeHTML(question.questionId)}" title="Edit pertanyaan" aria-label="Edit pertanyaan ${index + 1}"><i class="bi bi-pencil" aria-hidden="true"></i><span class="question-action-label">Edit</span></button>
+              <button class="icon-button" type="button" data-action="${isSelected ? "close-edit" : "edit"}" data-id="${escapeHTML(question.questionId)}" title="${isSelected ? "Selesai mengedit" : "Edit pertanyaan"}" aria-label="${isSelected ? "Selesai mengedit pertanyaan" : "Edit pertanyaan " + (index + 1)}"><i class="bi ${isSelected ? "bi-check-lg" : "bi-pencil"}" aria-hidden="true"></i><span class="question-action-label">${isSelected ? "Selesai" : "Edit"}</span></button>
               <button class="icon-button" type="button" data-action="duplicate" data-id="${escapeHTML(question.questionId)}" title="Duplikat" aria-label="Duplikat pertanyaan ${index + 1}"><i class="bi bi-copy" aria-hidden="true"></i><span class="question-action-label">Salin</span></button>
               <button class="icon-button" type="button" data-action="move-up" data-id="${escapeHTML(question.questionId)}" title="Naikkan" aria-label="Naikkan pertanyaan ${index + 1}" ${index === 0 ? "disabled" : ""}><i class="bi bi-arrow-up" aria-hidden="true"></i><span class="question-action-label">Naik</span></button>
               <button class="icon-button" type="button" data-action="move-down" data-id="${escapeHTML(question.questionId)}" title="Turunkan" aria-label="Turunkan pertanyaan ${index + 1}" ${index === model().questions.length - 1 ? "disabled" : ""}><i class="bi bi-arrow-down" aria-hidden="true"></i><span class="question-action-label">Turun</span></button>
@@ -1077,7 +1083,8 @@ function createInstance(root) {
             <div class="question-row-editor" data-question-editor="${escapeHTML(question.questionId)}" ${question.questionId === selectedQuestionId ? "" : "hidden"}></div>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function textField(label, value, field, options) {
@@ -1086,7 +1093,8 @@ function createInstance(root) {
       const required = opts.required ? " required" : "";
       const help = opts.help ? `<small>${escapeHTML(opts.help)}</small>` : "";
       if (opts.textarea) {
-        return `<div class="field ${opts.span ? "span-2" : ""}"><label for="${id}">${escapeHTML(label)}</label><textarea id="${id}" data-q-field="${field}"${required}>${escapeHTML(value)}</textarea>${help}</div>`;
+        const rows = opts.rows ? ` rows="${opts.rows}"` : "";
+        return `<div class="field ${opts.span ? "span-2" : ""}"><label for="${id}">${escapeHTML(label)}</label><textarea id="${id}" data-q-field="${field}"${rows}${required}>${escapeHTML(value)}</textarea>${help}</div>`;
       }
       return `<div class="field ${opts.span ? "span-2" : ""}"><label for="${id}">${escapeHTML(label)}</label><input id="${id}" type="${opts.type || "text"}" value="${escapeHTML(value)}" data-q-field="${field}"${required}>${help}</div>`;
     }
@@ -1171,10 +1179,9 @@ function createInstance(root) {
       editor.innerHTML = `
         <div class="editor-heading">
           <div><h3>Edit pertanyaan ${model().questions.indexOf(question) + 1}</h3><p>Perubahan tersimpan otomatis sebagai draft lokal.</p></div>
-          <button class="btn secondary small" type="button" data-action="close-edit">Selesai</button>
         </div>
         ${textField("Teks pertanyaan",question.title,"title",{textarea:true,required:true})}
-        ${textField("Deskripsi / petunjuk",question.description,"description",{textarea:true})}
+        ${textField("Deskripsi / petunjuk",question.description,"description",{textarea:true,rows:1})}
         <div class="form-grid">
           <div class="field"><label for="question-type">Jenis pertanyaan</label><select id="question-type" data-q-field="type">${QUESTION_TYPES.map(item => `<option value="${item[0]}" ${question.type === item[0] ? "selected" : ""}>${escapeHTML(item[1])}</option>`).join("")}</select></div>
           <div class="field"><span class="field-label">Status jawaban</span><label class="toggle-line" style="margin:4px 0 0"><input type="checkbox" data-q-field="required" ${question.required ? "checked" : ""}><span>Pertanyaan wajib dijawab</span></label></div>
@@ -1274,6 +1281,7 @@ function createInstance(root) {
 
     function renderSurveySelector() {
       const select = $("surveySelect");
+      root.querySelector(".workspace-title").hidden = appState.surveys.length < 2;
       select.innerHTML = appState.surveys.map(item => {
         const title = item.draft.survey.title || "Survei tanpa judul";
         return `<option value="${escapeHTML(item.surveyId)}" ${item.surveyId === appState.activeSurveyId ? "selected" : ""}>${escapeHTML(title)}</option>`;
@@ -1292,7 +1300,7 @@ function createInstance(root) {
       window.clearTimeout(saveTimer);
       saveTimer = 0;
       appState.activeSurveyId = surveyId;
-      selectedQuestionId = model().questions[0]?.questionId || "";
+      selectedQuestionId = "";
       renderAdmin();
       renderTabs("questions");
       persistState(false);
@@ -1309,6 +1317,61 @@ function createInstance(root) {
       renderTabs("questions");
       persistState(false);
       showToast("Survei baru dibuat dengan ID permanen yang unik.");
+    }
+
+    function createProjectFromMaster(source) {
+      if (!isRecord(source)) throw new Error("Data Master harus berupa objek.");
+      const imported = clone(source);
+      if (Number(imported.schemaVersion) === 1) {
+        imported.survey = isRecord(imported.survey) ? imported.survey : {};
+        ["organizerName", "organizerCategory", "responsibleName", "responsibleRole", "whatsapp", "email", "location"]
+          .forEach(key => {
+            if (imported.survey[key] === undefined && imported[key] !== undefined) {
+              imported.survey[key] = imported[key];
+            }
+          });
+      }
+      if (Array.isArray(imported.questions)) {
+        imported.questions = imported.questions.map(question => isRecord(question)
+          ? {...question,description:question.description || question.part || ""}
+          : question);
+      }
+      const draft = normalizeConfig(imported);
+      const usedSurveyIds = new Set(appState.surveys.map(record => record.surveyId));
+      const usedQuestionIds = new Set();
+      appState.surveys.forEach(record => {
+        record.draft.questions.forEach(question => usedQuestionIds.add(question.questionId));
+        record.publishedVersions.forEach(version => {
+          version.config.questions.forEach(question => usedQuestionIds.add(question.questionId));
+        });
+      });
+      const nextUniqueId = usedIds => {
+        let id = makeId();
+        while (usedIds.has(id)) id = makeId();
+        usedIds.add(id);
+        return id;
+      };
+
+      draft.surveyId = nextUniqueId(usedSurveyIds);
+      draft.slug = "";
+      draft.publication = {latestPublishedVersionId:"",latestPublishedAt:""};
+      draft.questions.forEach(question => {
+        question.questionId = nextUniqueId(usedQuestionIds);
+      });
+
+      if (saveTimer) {
+        window.clearTimeout(saveTimer);
+        saveTimer = 0;
+        persistState(false);
+      }
+      const record = {surveyId:draft.surveyId,draft,publishedVersions:[]};
+      appState.surveys.push(record);
+      appState.activeSurveyId = record.surveyId;
+      selectedQuestionId = "";
+      renderAdmin();
+      renderTabs("questions");
+      if (persistState(false)) showToast("Master berhasil digunakan. Salinan tersimpan sebagai draft dan siap diedit.");
+      return record.surveyId;
     }
 
     function defaultForType(type) {
@@ -1830,7 +1893,7 @@ function createInstance(root) {
           });
         }
         appState.activeSurveyId = imported.surveyId;
-        selectedQuestionId = model().questions[0]?.questionId || "";
+        selectedQuestionId = "";
         renderAdmin();
         renderTabs("settings");
         persistState(false);
@@ -2126,6 +2189,9 @@ function createInstance(root) {
       model().survey.title = event.target.value;
       scheduleSave();
     });
+    listen($("headerSurveyTitle"),"keydown",event => {
+      if (event.key === "Enter") event.preventDefault();
+    });
     listen($("moreActionsBtn"),"click",() => {
       const menu = $("moreActionsMenu");
       const opening = menu.hidden;
@@ -2277,7 +2343,7 @@ function createInstance(root) {
         }
         if (!window.confirm("Muat draft lokal? Perubahan yang belum tersimpan akan diganti.")) return;
         appState = normalizeState(JSON.parse(raw));
-        selectedQuestionId = model().questions[0]?.questionId || "";
+        selectedQuestionId = "";
         renderAdmin();
         renderTabs("questions");
         persistState(false);
@@ -2289,13 +2355,14 @@ function createInstance(root) {
     listen($("exportBtn"),"click",exportConfig);
     listen($("importFile"),"change",event => importConfig(event.target.files && event.target.files[0]));
 
-    selectedQuestionId = model().questions[0]?.questionId || "";
+    selectedQuestionId = "";
     renderAdmin();
     if (needsStatePersist) persistState(false);
     else if (hasStoredState) setSaveMessage("Tersimpan lokal");
     else setSaveMessage("Belum disimpan");
 
     return {
+      createProjectFromMaster,
       destroy() {
         window.clearTimeout(toastTimer);
         if (saveTimer) {
