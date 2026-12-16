@@ -187,14 +187,13 @@ test("accepts valid submitted answers without mutating snapshot or answers", () 
   assert.deepEqual(answers, answersBefore);
 });
 
-test("displays Indonesian dates while keeping answers in ISO format", () => {
+test("uses native date and time controls while keeping answer values and review readable", () => {
   const config = readFixture("config-v2-mitra-auto.json");
   const question = clone(config.questions.find(item => item.type === "datetimeupload"));
   question.required = false;
-  question.typeSettings.datetimeupload.includeTime = false;
   question.typeSettings.datetimeupload.allowUpload = false;
-  question.typeSettings.datetimeupload.dateMin = "";
-  question.typeSettings.datetimeupload.dateMax = "";
+  question.typeSettings.datetimeupload.dateMin = "2026-01-01";
+  question.typeSettings.datetimeupload.dateMax = "2026-12-31";
   config.questions = [question];
 
   const root = createRoot();
@@ -207,20 +206,63 @@ test("displays Indonesian dates while keeping answers in ISO format", () => {
   app = root.children[1];
 
   const date = app.querySelector('input[name="date-0"]');
-  assert.equal(date.placeholder, "DD/MM/YYYY");
-  date.value = "15/12/2026";
+  const time = app.querySelector('input[name="time-0"]');
+  assert.equal(date.type, "date");
+  assert.equal(date.attributes.lang, "id");
+  assert.equal(date.min, "2026-01-01");
+  assert.equal(date.max, "2026-12-31");
+  assert.equal(time.type, "time");
+  date.value = "2026-12-15";
+  time.value = "09:30";
   app.dispatch("input", date);
-  assert.equal(handle.getAnswers()[question.questionId].date, "2026-12-15");
+  app.dispatch("input", time);
+  assert.deepEqual(handle.getAnswers()[question.questionId], {
+    date: "2026-12-15",
+    time: "09:30",
+    file: ""
+  });
   assert.equal(handle.validate().valid, true);
 
   app.dispatch("click", app.querySelector('[data-action="review"]'));
   app = root.children[1];
   const review = app.querySelector(".srr-review-item");
-  assert.match(review.children.find(child => child.tagName === "p").textContent, /Tanggal: 15\/12\/2026/);
+  const reviewText = review.children.find(child => child.tagName === "p").textContent;
+  assert.match(reviewText, /Tanggal: 15\/12\/2026/);
+  assert.match(reviewText, /Waktu: 09:30/);
   handle.destroy();
 });
 
-test("validates Indonesian dates and local file selection", () => {
+test("shared Master renderer highlights five stars and cumulative score three", () => {
+  const config = readFixture("config-v2-mitra-auto.json");
+  const question = clone(config.questions.find(item => item.type === "stars"));
+  question.required = false;
+  config.questions = [question];
+
+  const root = createRoot();
+  const handle = SurveiRenderer.mount(root, config);
+  let app = root.children[1];
+  const consent = app.querySelector('[data-action="consent"]');
+  consent.checked = true;
+  app.dispatch("change", consent);
+  app.dispatch("click", app.querySelector('[data-action="begin"]'));
+  app = root.children[1];
+
+  const inputs = app.querySelectorAll('input[name="answer-0"]');
+  const stars = app.querySelectorAll(".srr-choice");
+  assert.equal(inputs.length, 5);
+  inputs[4].checked = true;
+  app.dispatch("input", inputs[4]);
+  assert.deepEqual(stars.map(star => star.dataset.selected), ["true", "true", "true", "true", "true"]);
+
+  inputs[4].checked = false;
+  inputs[2].checked = true;
+  app.dispatch("input", inputs[2]);
+  assert.deepEqual(stars.map(star => star.dataset.selected), ["true", "true", "true", "false", "false"]);
+  assert.equal(handle.getAnswers()[question.questionId], "3");
+  handle.destroy();
+});
+
+test("validates ISO dates and local file selection", () => {
   const config = readFixture("config-v2-mitra-auto.json");
   const question = clone(config.questions.find(item => item.type === "datetimeupload"));
   question.required = false;
@@ -239,7 +281,8 @@ test("validates Indonesian dates and local file selection", () => {
   app = root.children[1];
 
   const date = app.querySelector('input[name="date-0"]');
-  date.value = "31/02/2026";
+  assert.equal(date.type, "date");
+  date.value = "2026-02-31";
   app.dispatch("input", date);
   assert.equal(handle.validate().valid, false);
   assert.equal(handle.validate().errors[0].code, "invalid_date");

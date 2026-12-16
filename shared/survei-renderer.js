@@ -68,7 +68,7 @@
   };
 
   const STYLE = `
-    .srr-survey{--srr-ink:#183247;--srr-muted:#617386;--srr-border:#d8e1e9;--srr-brand:#146c94;--srr-soft:#f4f8fb;max-width:820px;margin:0 auto;padding:16px;color:var(--srr-ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .srr-survey{--srr-ink:#183247;--srr-muted:#617386;--srr-border:#d8e1e9;--srr-brand:#146c94;--srr-soft:#f4f8fb;max-width:820px;margin:0 auto;padding:16px;color:var(--srr-ink);font-family:inherit;font-size:16px;line-height:1.5}
     .srr-survey *{box-sizing:border-box}
     .srr-card,.srr-question,.srr-review-item{background:#fff;border:1px solid var(--srr-border);border-radius:12px;padding:18px;margin:0 0 14px}
     .srr-card h1,.srr-card h2,.srr-question h3{margin:0 0 8px;line-height:1.3}
@@ -80,12 +80,17 @@
     .srr-options{display:grid;gap:8px;margin-top:12px}
     .srr-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;background:var(--srr-soft);border-radius:8px;cursor:pointer}
     .srr-choice input{margin-top:4px;accent-color:var(--srr-brand)}
-    .srr-control,.srr-ranking select{width:100%;min-height:42px;padding:8px 10px;border:1px solid #aebdca;border-radius:7px;background:#fff;color:inherit;font:inherit}
+    .srr-control,.srr-ranking select{width:100%;min-height:44px;padding:8px 10px;border:1px solid #aebdca;border-radius:7px;background:#fff;color:inherit;font:inherit}
     .srr-field{display:grid;gap:5px;margin-top:10px}
     .srr-scale-labels{display:flex;justify-content:space-between;color:var(--srr-muted);font-size:.82rem}
-    .srr-stars{display:flex;flex-wrap:wrap;gap:8px}
-    .srr-stars .srr-choice{padding:7px 10px}
-    .srr-stars .srr-choice span{font-size:1.35rem;color:#a15c00}
+    .srr-stars{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px}
+    .srr-stars .srr-choice{position:relative;display:grid;flex:0 0 44px;place-items:center;min-height:44px;padding:0;background:transparent}
+    .srr-stars .srr-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+    .srr-stars .srr-choice span{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;font-size:1.7rem;line-height:1;color:#8795a4;transition:background .15s,color .15s}
+    .srr-stars .srr-choice:hover span,.srr-stars .srr-choice[data-selected="true"] span{background:#eaf7fa;color:#16a6c5}
+    .srr-stars .srr-choice input:focus-visible+span{outline:2px solid #152d50;outline-offset:1px}
+    .srr-datetime{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 12px;margin-top:12px}
+    .srr-datetime .srr-field{min-width:0;margin-top:0}
     .srr-matrix-scroll{overflow-x:auto;margin-top:10px}
     .srr-matrix{border-collapse:collapse;min-width:100%;font-size:.9rem}
     .srr-matrix th,.srr-matrix td{padding:9px;border:1px solid var(--srr-border);text-align:center}
@@ -94,7 +99,7 @@
     .srr-ranking{display:grid;gap:9px;margin-top:10px}
     .srr-ranking-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.45fr);align-items:center;gap:10px}
     .srr-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-    .srr-button{min-height:42px;padding:9px 15px;border:0;border-radius:8px;background:var(--srr-brand);color:#fff;font:inherit;font-weight:650;cursor:pointer}
+    .srr-button{min-height:44px;padding:9px 15px;border:0;border-radius:8px;background:var(--srr-brand);color:#fff;font:inherit;font-weight:650;cursor:pointer}
     .srr-button:disabled{opacity:.55;cursor:not-allowed}
     .srr-button-secondary{background:#e8eef3;color:var(--srr-ink)}
     .srr-progress-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 4px;font-size:.9rem}
@@ -102,12 +107,12 @@
     .srr-error{color:#b42318;margin:8px 0 0}
     .srr-error:empty{display:none}
     .srr-review-item p{margin:7px 0;white-space:pre-line}
-    .srr-review-item button{padding:5px 9px}
+    .srr-review-item button{min-height:44px;padding:5px 9px;font:inherit}
     .srr-file-note{font-size:.9rem;color:var(--srr-muted)}
     .srr-file-picker{display:inline-flex;position:relative;align-items:center}
     .srr-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .srr-file-input:focus-visible+.srr-file-picker__button{outline:3px solid #146c94;outline-offset:2px}
-    .srr-file-picker__button{display:inline-flex;min-height:42px;align-items:center;padding:8px 14px;border:1px solid #aebdca;border-radius:7px;background:#fff;color:var(--srr-ink);font-weight:650;cursor:pointer}
+    .srr-file-picker__button{display:inline-flex;min-height:44px;align-items:center;padding:8px 14px;border:1px solid #aebdca;border-radius:7px;background:#fff;color:var(--srr-ink);font:inherit;font-weight:650;cursor:pointer}
     .srr-file-name{overflow-wrap:anywhere;color:var(--srr-muted)}
     .srr-consent{display:flex;align-items:flex-start;gap:9px;margin-top:18px}
     .srr-consent input{margin-top:5px}
@@ -613,7 +618,7 @@
         }
         if (settings.includeDate && hasText(date)) {
           if (!isValidDate(date)) {
-            errors.push(errorFor(question, "invalid_date", "Masukkan tanggal dengan format DD/MM/YYYY yang valid."));
+            errors.push(errorFor(question, "invalid_date", "Pilih tanggal yang valid."));
           } else {
             if (settings.dateMin && date < settings.dateMin) {
               errors.push(errorFor(question, "date_before_min", "Tanggal lebih awal dari batas minimum."));
@@ -725,6 +730,8 @@
       holder.classList.add("srr-stars");
       for (let score = 1; score <= settings.count; score += 1) {
         const label = makeElement(doc, "label", "srr-choice");
+        label.dataset.starScore = String(score);
+        label.dataset.selected = String(score <= Number(answer || 0));
         const input = doc.createElement("input");
         input.type = "radio";
         input.name = name;
@@ -852,14 +859,13 @@
         const label = makeElement(doc, "label", "srr-field", "Tanggal kegiatan (Tanggal/Bulan/Tahun)");
         const input = doc.createElement("input");
         input.className = "srr-control";
-        input.type = "text";
+        input.type = "date";
         input.name = "date-" + index;
-        input.value = typeof current.date === "string" ? dateToDisplay(current.date) : "";
-        input.placeholder = "DD/MM/YYYY";
-        input.setAttribute("inputmode", "numeric");
+        input.value = typeof current.date === "string" ? current.date : "";
+        if (settings.dateMin) input.min = settings.dateMin;
+        if (settings.dateMax) input.max = settings.dateMax;
         input.setAttribute("lang", "id");
-        input.setAttribute("maxlength", "10");
-        input.setAttribute("aria-label", "Tanggal kegiatan, format tanggal/bulan/tahun");
+        input.setAttribute("aria-label", "Tanggal kegiatan");
         input.dataset.questionIndex = String(index);
         if (question.required) input.setAttribute("aria-required", "true");
         label.appendChild(input);
@@ -979,6 +985,16 @@
       const results = adapted.questions.map(question => validateQuestion(question, currentAnswer(question)));
       const errors = results.flatMap(result => result.errors);
       return { valid: errors.length === 0, errors, results };
+    }
+
+    function updateStarSelection(article, index) {
+      let selectedScore = 0;
+      article.querySelectorAll('input[name="answer-' + index + '"]').forEach(input => {
+        if (input.checked) selectedScore = Number(input.value);
+      });
+      article.querySelectorAll(".srr-choice").forEach(label => {
+        label.dataset.selected = String(Number(label.dataset.starScore) <= selectedScore);
+      });
     }
 
     function getProgress() {
@@ -1237,6 +1253,7 @@
       const question = adapted.questions[index];
       const article = target.closest(".srr-question");
       if (!question || !article) return;
+      if (question.type === "stars") updateStarSelection(article,index);
       if (question.type === "datetimeupload" && target.type === "file") {
         const file = target.files && target.files[0];
         const errorNode = article.querySelector(".srr-file-error");

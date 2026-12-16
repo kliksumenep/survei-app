@@ -1003,6 +1003,7 @@ main.container.without-bottom-nav { padding-bottom: var(--space-4); }
   border-bottom: 1px solid var(--color-border);
 }
 .examples-preview-dialog__header h2 { min-width: 0; font-size: var(--font-card); overflow-wrap: anywhere; }
+.examples-preview-dialog__header .dashboard-button { min-height: 44px; padding: 8px 12px; font-size: 14px; }
 .examples-preview-dialog iframe { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: #fff; }
 .examples-preview-renderer { flex: 1 1 auto; min-height: 0; overflow: auto; background: #fff; }
 .examples-preview-error { flex: 0 0 auto; padding: var(--space-3); color: #8c241d; }
@@ -1031,7 +1032,7 @@ main.container.without-bottom-nav { padding-bottom: var(--space-4); }
   .dashboard-actions > *, .examples-actions > *, .account-card .account-actions > * { flex: 1 1 100%; }
   .examples-preview-dialog { width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100vh - 16px); border-radius: var(--radius-button); }
   .examples-preview-dialog__header { padding: var(--space-2); }
-  .examples-preview-dialog__header .dashboard-button { flex: 0 0 auto; min-height: 40px; padding: var(--space-1) var(--space-2); }
+  .examples-preview-dialog__header .dashboard-button { flex: 0 0 auto; min-height: 44px; padding: var(--space-1) var(--space-2); }
   .account-form--organization { grid-template-columns: minmax(0, 1fr); }
   .account-form--organization .account-button { width: 100%; }
 }
