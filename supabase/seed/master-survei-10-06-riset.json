@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-riset-v1",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Program dan Pengalaman Peserta",
+    "description": "Tujuan: menyediakan instrumen riset profesional untuk mengevaluasi relevansi, mutu pelaksanaan, hasil yang dirasakan, dan prioritas perbaikan program.",
+    "surveyInfo": "Sasaran: peserta atau penerima layanan/program yang telah mengikuti kegiatan. Template ini perlu disesuaikan dengan pertanyaan penelitian, populasi, metode sampling, dan rencana analisis. Partisipasi sukarela; jangan mencantumkan identitas atau data sensitif yang tidak diperlukan.",
+    "criteria": ["Pernah mengikuti atau menerima program/layanan yang dievaluasi.", "Menjawab berdasarkan pengalaman langsung."],
+    "consent": "Saya telah membaca tujuan evaluasi dan bersedia berpartisipasi secara sukarela. Saya dapat melewati pertanyaan opsional atau berhenti sebelum mengirim jawaban."
+  },
+  "organizer": {
+    "name": "Tim Riset dan Evaluasi (Contoh)",
+    "category": "Riset program dan evaluasi layanan",
+    "responsible": { "name": "Koordinator Riset (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-06-q01", "type": "yesno", "title": "Apakah Anda mengikuti atau menerima program yang sedang dievaluasi?", "description": "Pertanyaan penyaring; sesuaikan periode dan definisi program sebelum pelaksanaan.", "required": true, "typeSettings": { "yesno": { "options": ["Ya", "Tidak"] } } },
+    { "questionId": "m10-06-q02", "type": "select", "title": "Dalam peran apa Anda mengikuti program?", "description": "Pilih peran yang paling sesuai tanpa menuliskan nama organisasi atau identitas.", "required": true, "typeSettings": { "select": { "options": ["Peserta langsung", "Penerima manfaat", "Pendamping", "Relawan/pelaksana", "Lainnya"] } } },
+    { "questionId": "m10-06-q03", "type": "radio", "title": "Seberapa sering Anda terlibat dalam kegiatan program?", "description": "Pilih perkiraan yang paling sesuai.", "required": true, "typeSettings": { "radio": { "options": ["Satu kali", "Beberapa kali", "Rutin", "Tidak ingat"] } } },
+    { "questionId": "m10-06-q04", "type": "scale", "title": "Seberapa relevan materi atau kegiatan dengan kebutuhan Anda?", "description": "Nilai manfaat dan kesesuaian kegiatan.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak relevan", "2 · Tidak relevan", "3 · Cukup relevan", "4 · Relevan", "5 · Sangat relevan"], "min": 1, "max": 5, "minLabel": "Sangat tidak relevan", "maxLabel": "Sangat relevan" } } },
+    { "questionId": "m10-06-q05", "type": "matrix", "title": "Bagaimana penilaian Anda terhadap pelaksanaan program?", "description": "Nilai aspek yang Anda alami; gunakan kategori yang sama.", "required": true, "typeSettings": { "matrix": { "rows": ["Informasi sebelum kegiatan", "Kejelasan tujuan dan instruksi", "Kesempatan untuk berpartisipasi", "Kesesuaian waktu dan tempat"], "cols": ["Sangat buruk", "Buruk", "Cukup", "Baik", "Sangat baik"] } } },
+    { "questionId": "m10-06-q06", "type": "choice_ae", "title": "Perubahan apa yang paling Anda rasakan setelah mengikuti program?", "description": "Pilih satu hasil yang paling utama; sesuaikan pilihan dengan program yang dinilai.", "required": true, "typeSettings": { "choice_ae": { "options": ["A · Pengetahuan atau pemahaman bertambah", "B · Keterampilan meningkat", "C · Akses terhadap layanan membaik", "D · Kepercayaan diri/partisipasi meningkat", "E · Belum merasakan perubahan"] } } },
+    { "questionId": "m10-06-q07", "type": "scale", "title": "Seberapa yakin Anda bahwa perubahan tersebut berkaitan dengan program?", "description": "Pilih netral/ragu bila faktor lain juga berpengaruh.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak yakin", "2 · Tidak yakin", "3 · Ragu-ragu", "4 · Yakin", "5 · Sangat yakin"], "min": 1, "max": 5, "minLabel": "Sangat tidak yakin", "maxLabel": "Sangat yakin" } } },
+    { "questionId": "m10-06-q08", "type": "ranking", "title": "Urutkan aspek yang paling perlu diprioritaskan untuk perbaikan.", "description": "Letakkan kebutuhan paling penting di urutan pertama.", "required": true, "typeSettings": { "ranking": { "options": ["Informasi dan sosialisasi", "Akses dan jadwal kegiatan", "Mutu materi/layanan", "Pendampingan setelah kegiatan"] } } },
+    { "questionId": "m10-06-q09", "type": "input", "title": "Apa saran utama Anda untuk program berikutnya?", "description": "Terima kasih atas masukan Anda; jangan tulis identitas pribadi atau informasi pihak lain.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Masukkan saran singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Evaluasi Program dan Pengalaman Peserta", "description": "Template evaluasi program untuk riset profesional.", "image": "" }
+}

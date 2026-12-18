@@ -30,18 +30,30 @@
 .master-generator__details[data-status="review"] { color: #8a5a00; }
 .master-generator__details[data-status="published"] { color: #137547; }
 .master-generator__details[data-status="archived"] { color: #64748b; }
+.master-generator__version-summary { font-size: 13px !important; font-weight: 700; }
+.master-generator__card-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.master-generator__card-actions .master-generator__button { min-height: 38px; padding: 7px 10px; font-size: 13px; }
 .master-generator__form { display: grid; gap: 16px; margin-bottom: 20px; }
 .master-generator__form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
 .master-generator__field { display: grid; gap: 6px; color: #34475b; font-size: 14px; font-weight: 700; }
 .master-generator__field textarea { resize: vertical; }
 .master-generator__field input,.master-generator__field select,.master-generator__field textarea { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #182230; font: inherit; font-size: 15px; }
 .master-generator__field textarea { min-height: 104px; }
+.master-generator__config-field textarea { min-height: 420px; tab-size: 2; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; line-height: 1.5; }
+.master-generator__version-tools { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
 .master-generator__help { margin: 0; color: #64748b; font-size: 14px; line-height: 1.5; }
 .master-generator__actions { justify-content: flex-start; }
 .master-generator__actions .master-generator__button { min-width: 130px; }
+.master-generator__preview-dialog { width: min(94vw, 980px); max-width: none; max-height: 92vh; padding: 18px; border: 1px solid #dfe6ee; border-radius: 14px; background: #f7f9fc; color: #152d50; box-shadow: 0 20px 70px rgba(15,35,60,.28); }
+.master-generator__preview-dialog::backdrop { background: rgba(15,35,60,.55); }
+.master-generator__preview-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.master-generator__preview-header h2 { margin: 0; font-size: 19px; }
+.master-generator__preview-content { max-height: calc(92vh - 90px); overflow: auto; }
 @media(max-width:600px) {
   .master-generator__heading h1 { font-size: 24px; }
   .master-generator__card { align-items: flex-start; flex-direction: column; }
   .master-generator__form-grid { grid-template-columns: 1fr; }
   .master-generator__toolbar { justify-content: flex-start; }
+  .master-generator__card-actions { justify-content: flex-start; }
+  .master-generator__config-field textarea { min-height: 300px; }
 }

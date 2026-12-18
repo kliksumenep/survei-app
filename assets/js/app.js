@@ -40,6 +40,9 @@
   let builderMountPromise = null;
   let builderHandle = null;
   let builderCleanupRegistered = false;
+  let builderRequested = false;
+  let createCatalogMountPromise = null;
+  let createCatalogHandle = null;
   let projectsMountPromise = null;
   let projectsHandle = null;
   let dashboardMountPromise = null;
@@ -81,6 +84,50 @@
       status.textContent = "Master gagal digunakan: " + error.message;
       createPage.prepend(status);
     }
+  }
+
+  function disposeCreateCatalog() {
+    if (createCatalogHandle) {
+      createCatalogHandle.destroy();
+      createCatalogHandle = null;
+    }
+    createCatalogMountPromise = null;
+  }
+
+  function resetBuilder() {
+    if (builderHandle) {
+      builderHandle.destroy();
+      builderHandle = null;
+    }
+    builderMountPromise = null;
+    createPage.replaceChildren();
+  }
+
+  function loadCreateCatalog() {
+    if (builderMountPromise && !builderHandle) {
+      void builderMountPromise.then(() => {
+        if (!builderRequested) {
+          resetBuilder();
+          loadCreateCatalog();
+        }
+      });
+      return;
+    }
+    if (builderHandle) resetBuilder();
+    if (createCatalogHandle || createCatalogMountPromise) return;
+    createPage.replaceChildren();
+    createCatalogMountPromise = import("./examples.js")
+      .then(module => module.mountExamples(createPage, { createMode: true }))
+      .then(handle => { createCatalogHandle = handle; })
+      .catch(error => {
+        console.error("Katalog template gagal dimuat.", error);
+        createCatalogMountPromise = null;
+        const status = document.createElement("p");
+        status.className = "dashboard-notice is-error";
+        status.setAttribute("role", "alert");
+        status.textContent = "Katalog template gagal dimuat: " + error.message;
+        createPage.replaceChildren(status);
+      });
   }
 
   function loadProjects() {
@@ -216,6 +263,7 @@
 
   function loadBuilder() {
     if (builderMountPromise) return;
+    disposeCreateCatalog();
     const loading = document.createElement("p");
     loading.className = "note";
     loading.textContent = "Memuat Builder…";
@@ -397,7 +445,10 @@
     accountPage.hidden = !isAccount;
     masterAdminPage.hidden = !isMasterAdmin;
     if (isDashboard) loadDashboard();
-    if (isCreate) loadBuilder();
+    if (isCreate) {
+      if (builderRequested) loadBuilder();
+      else loadCreateCatalog();
+    }
     if (isProjects) loadProjects();
     if (isExamples) loadExamples();
     if (isAccount) loadAccount();
@@ -432,10 +483,18 @@
     if (moveFocus) $("#konten").focus({ preventScroll: true });
   }
 
-  function navigate(path) {
+  function navigate(path, options) {
     const target = canonicalPath(path);
+    if (target === "buat" && !(options && options.openBuilder)) {
+      builderRequested = false;
+      pendingMasterConfig = null;
+    }
     const current = resolveCurrentRoute();
     if (current.path === target) {
+      if (target === "buat") {
+        if (builderRequested) loadBuilder();
+        else loadCreateCatalog();
+      }
       setDrawer(false);
       return;
     }
@@ -449,8 +508,33 @@
     const config = event.detail && event.detail.config;
     if (!config) return;
     pendingMasterConfig = config;
-    navigate("buat");
+    builderRequested = true;
+    navigate("buat", { openBuilder: true });
+    loadBuilder();
     consumePendingMaster();
+  });
+  window.addEventListener("survei:continue-local", event => {
+    const surveyId = event.detail && event.detail.surveyId;
+    if (typeof surveyId !== "string" || !surveyId) return;
+    try {
+      resetBuilder();
+      const state = JSON.parse(localStorage.getItem("survei-app-builder:v1") || "null");
+      if (!state || !Array.isArray(state.surveys) ||
+          !state.surveys.some(survey => survey.surveyId === surveyId)) {
+        throw new Error("Draft lokal tidak ditemukan. Muat ulang Beranda lalu coba lagi.");
+      }
+      state.activeSurveyId = surveyId;
+      localStorage.setItem("survei-app-builder:v1", JSON.stringify(state));
+      builderRequested = true;
+      navigate("buat", { openBuilder: true });
+      loadBuilder();
+    } catch (error) {
+      const status = document.createElement("p");
+      status.className = "dashboard-notice is-error";
+      status.setAttribute("role", "alert");
+      status.textContent = "Draft tidak dapat dilanjutkan: " + error.message;
+      dashboardView.prepend(status);
+    }
   });
   window.addEventListener("survei:auth-changed", () => {
     void refreshMasterAdminNavigation();

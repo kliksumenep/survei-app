@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-pendidikan-v1",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Kepuasan Siswa dan Orang Tua terhadap Layanan Sekolah",
+    "description": "Tujuan: menghimpun pengalaman tentang pembelajaran, komunikasi sekolah, fasilitas, keamanan, dan dukungan kepada siswa.",
+    "surveyInfo": "Sasaran: siswa atau orang tua/wali sesuai kelompok yang ditetapkan sekolah. Bila responden adalah anak, sekolah harus memastikan persetujuan orang tua/wali dan perlindungan yang sesuai sebelum survei dibagikan. Jangan menuliskan nama siswa, nomor induk, alamat, atau informasi sensitif.",
+    "criteria": ["Memiliki pengalaman langsung sebagai siswa atau orang tua/wali di sekolah yang dievaluasi.", "Untuk responden anak, ikuti prosedur persetujuan dan perlindungan anak yang berlaku."],
+    "consent": "Saya memahami tujuan survei dan bersedia memberikan umpan balik secara sukarela. Jika pengisian melibatkan anak, persetujuan wali dan aturan perlindungan anak harus dipenuhi sebelum pengumpulan data."
+  },
+  "organizer": {
+    "name": "Tim Evaluasi Layanan Sekolah (Contoh)",
+    "category": "Evaluasi pembelajaran dan layanan pendidikan",
+    "responsible": { "name": "Koordinator Sekolah (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-07-q01", "type": "select", "title": "Anda mengisi survei sebagai siapa?", "description": "Pilih satu; jangan menuliskan nama siswa.", "required": true, "typeSettings": { "select": { "options": ["Siswa", "Orang tua/wali", "Pendamping yang berwenang"] } } },
+    { "questionId": "m10-07-q02", "type": "radio", "title": "Jenjang pendidikan yang menjadi acuan jawaban Anda?", "description": "Pilih kategori jenjang, bukan kelas atau rombongan belajar spesifik.", "required": true, "typeSettings": { "radio": { "options": ["PAUD/TK", "SD/MI", "SMP/MTs", "SMA/SMK/MA", "Lainnya"] } } },
+    { "questionId": "m10-07-q03", "type": "scale", "title": "Seberapa jelas informasi tentang kegiatan dan pembelajaran?", "description": "Nilai komunikasi yang Anda terima selama periode evaluasi.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak jelas", "2 · Tidak jelas", "3 · Cukup jelas", "4 · Jelas", "5 · Sangat jelas"], "min": 1, "max": 5, "minLabel": "Sangat tidak jelas", "maxLabel": "Sangat jelas" } } },
+    { "questionId": "m10-07-q04", "type": "matrix", "title": "Seberapa baik pengalaman pada aspek sekolah berikut?", "description": "Pilih satu jawaban pada setiap baris.", "required": true, "typeSettings": { "matrix": { "rows": ["Dukungan terhadap proses belajar", "Komunikasi sekolah dengan siswa/orang tua", "Ketersediaan fasilitas belajar", "Kenyamanan dan rasa aman di lingkungan sekolah"], "cols": ["Sangat kurang", "Kurang", "Cukup", "Baik", "Sangat baik"] } } },
+    { "questionId": "m10-07-q05", "type": "checkbox", "title": "Informasi apa yang ingin lebih sering disampaikan sekolah?", "description": "Pilih semua yang sesuai.", "required": false, "typeSettings": { "checkbox": { "options": ["Agenda dan kalender akademik", "Perkembangan pembelajaran", "Kegiatan siswa", "Layanan konseling/dukungan", "Perubahan kebijakan", "Informasi fasilitas", "Lainnya"] } } },
+    { "questionId": "m10-07-q06", "type": "scale", "title": "Seberapa mudah memperoleh bantuan saat ada pertanyaan atau kendala?", "description": "Nilai akses terhadap kanal bantuan sekolah.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat sulit", "2 · Sulit", "3 · Cukup mudah", "4 · Mudah", "5 · Sangat mudah"], "min": 1, "max": 5, "minLabel": "Sangat sulit", "maxLabel": "Sangat mudah" } } },
+    { "questionId": "m10-07-q07", "type": "stars", "title": "Bagaimana penilaian Anda terhadap layanan sekolah secara keseluruhan?", "description": "Penilaian umum berdasarkan pengalaman yang relevan.", "required": true, "typeSettings": { "stars": { "count": 5 } } },
+    { "questionId": "m10-07-q08", "type": "input", "title": "Apa satu saran yang paling penting untuk meningkatkan layanan sekolah?", "description": "Jangan menyebut nama siswa, guru, atau informasi pribadi.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis saran secara singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Kepuasan terhadap Layanan Sekolah", "description": "Survei contoh pengalaman pendidikan.", "image": "" }
+}

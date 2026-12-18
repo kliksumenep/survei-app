@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-bisnis-v1",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Kepuasan Pelanggan dan Kualitas Layanan",
+    "description": "Tujuan: mengevaluasi pengalaman pelanggan terhadap produk/layanan, mutu, nilai, kepuasan, serta niat menggunakan kembali.",
+    "surveyInfo": "Sasaran: pelanggan yang pernah menggunakan produk atau layanan dalam enam bulan terakhir. Pengisian sukarela. Jangan masukkan nomor transaksi, informasi pembayaran, atau identitas pribadi. Gunakan hasil untuk meningkatkan produk dan layanan.",
+    "criteria": ["Pernah membeli atau menggunakan produk/layanan dalam enam bulan terakhir.", "Menjawab berdasarkan pengalaman sendiri."],
+    "consent": "Saya bersedia memberikan umpan balik secara sukarela untuk evaluasi produk atau layanan."
+  },
+  "organizer": {
+    "name": "Tim Pengalaman Pelanggan (Contoh)",
+    "category": "Evaluasi produk dan layanan",
+    "responsible": { "name": "Pengelola Survei (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-03-q01", "type": "yesno", "title": "Apakah Anda menggunakan produk atau layanan ini dalam enam bulan terakhir?", "description": "Pertanyaan penyaring.", "required": true, "typeSettings": { "yesno": { "options": ["Ya", "Tidak"] } } },
+    { "questionId": "m10-03-q02", "type": "select", "title": "Kategori produk atau layanan apa yang Anda gunakan?", "description": "Pilih kategori yang paling sesuai.", "required": true, "typeSettings": { "select": { "options": ["Produk fisik", "Layanan langsung", "Layanan digital", "Paket/berlangganan", "Lainnya"] } } },
+    { "questionId": "m10-03-q03", "type": "radio", "title": "Bagaimana Anda paling sering membeli atau mengaksesnya?", "description": "Pilih kanal utama.", "required": true, "typeSettings": { "radio": { "options": ["Toko/lokasi langsung", "Situs resmi", "Aplikasi", "Marketplace", "Mitra/reseller", "Lainnya"] } } },
+    { "questionId": "m10-03-q04", "type": "checkbox", "title": "Aspek apa yang paling memengaruhi pilihan Anda?", "description": "Pilih maksimal beberapa aspek yang relevan.", "required": false, "typeSettings": { "checkbox": { "options": ["Kualitas", "Harga", "Kemudahan akses", "Kecepatan layanan", "Reputasi", "Layanan purnajual", "Rekomendasi"] } } },
+    { "questionId": "m10-03-q05", "type": "scale", "title": "Bagaimana penilaian Anda terhadap kualitas produk/layanan?", "description": "Nilai berdasarkan pengalaman terakhir.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat buruk", "2 · Buruk", "3 · Cukup", "4 · Baik", "5 · Sangat baik"], "min": 1, "max": 5, "minLabel": "Sangat buruk", "maxLabel": "Sangat baik" } } },
+    { "questionId": "m10-03-q06", "type": "scale", "title": "Seberapa sepadan manfaat yang diterima dengan biaya yang dikeluarkan?", "description": "Pertimbangkan nilai keseluruhan, bukan hanya harga.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak sepadan", "2 · Tidak sepadan", "3 · Cukup sepadan", "4 · Sepadan", "5 · Sangat sepadan"], "min": 1, "max": 5, "minLabel": "Sangat tidak sepadan", "maxLabel": "Sangat sepadan" } } },
+    { "questionId": "m10-03-q07", "type": "stars", "title": "Seberapa puas Anda secara keseluruhan?", "description": "Penilaian umum terhadap pengalaman Anda.", "required": true, "typeSettings": { "stars": { "count": 5 } } },
+    { "questionId": "m10-03-q08", "type": "toggle", "title": "Apakah Anda berniat menggunakan atau membeli kembali?", "description": "Pilih persetujuan bila kemungkinan besar Anda akan kembali.", "required": true, "typeSettings": { "toggle": { "label": "Ya, saya berniat menggunakan kembali" } } },
+    { "questionId": "m10-03-q09", "type": "input", "title": "Apa satu hal yang sebaiknya ditingkatkan?", "description": "Jawaban singkat; hindari data pribadi atau data transaksi.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis saran Anda", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Kepuasan Pelanggan dan Kualitas Layanan", "description": "Survei contoh pengalaman pelanggan.", "image": "" }
+}

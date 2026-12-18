@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-kesehatan-v1",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Pengalaman dan Kepuasan Pasien terhadap Layanan Kesehatan",
+    "description": "Tujuan: memahami pengalaman pasien pada proses layanan, komunikasi, kenyamanan, dan fasilitas untuk perbaikan mutu.",
+    "surveyInfo": "Sasaran: pasien atau pendamping yang telah menyelesaikan kunjungan layanan. Survei ini bukan sarana konsultasi medis. Jangan mengisi diagnosis, nomor rekam medis, nama tenaga kesehatan, atau rincian medis sensitif. Jawaban sukarela dan sebaiknya dianalisis secara agregat.",
+    "criteria": ["Pernah mengakses layanan kesehatan yang dievaluasi.", "Menjawab berdasarkan pengalaman pada kunjungan yang telah selesai."],
+    "consent": "Saya memahami bahwa survei ini hanya mengevaluasi pengalaman layanan, bukan kondisi medis. Saya bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Tim Peningkatan Mutu Layanan (Contoh)",
+    "category": "Evaluasi pengalaman layanan kesehatan",
+    "responsible": { "name": "Koordinator Mutu (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-04-q01", "type": "select", "title": "Jenis layanan apa yang Anda akses?", "description": "Pilih kategori umum saja; jangan tulis diagnosis atau rincian medis.", "required": true, "typeSettings": { "select": { "options": ["Rawat jalan", "Pemeriksaan penunjang", "Farmasi", "Layanan gigi", "Konsultasi umum", "Layanan lainnya"] } } },
+    { "questionId": "m10-04-q02", "type": "radio", "title": "Apakah Anda menjawab sebagai pasien atau pendamping?", "description": "Pilih satu.", "required": true, "typeSettings": { "radio": { "options": ["Pasien", "Pendamping pasien"] } } },
+    { "questionId": "m10-04-q03", "type": "scale", "title": "Seberapa mudah proses pendaftaran dan alur layanan dipahami?", "description": "Nilai kejelasan informasi dan langkah yang perlu dilakukan.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat sulit", "2 · Sulit", "3 · Cukup mudah", "4 · Mudah", "5 · Sangat mudah"], "min": 1, "max": 5, "minLabel": "Sangat sulit", "maxLabel": "Sangat mudah" } } },
+    { "questionId": "m10-04-q04", "type": "select", "title": "Berapa lama kira-kira waktu tunggu sebelum dilayani?", "description": "Pilih rentang perkiraan; tidak perlu mencatat jam atau tanggal kunjungan.", "required": false, "typeSettings": { "select": { "options": ["Kurang dari 15 menit", "15–30 menit", "31–60 menit", "Lebih dari 60 menit", "Tidak ingat"] } } },
+    { "questionId": "m10-04-q05", "type": "scale", "title": "Seberapa baik petugas menjelaskan informasi yang Anda perlukan?", "description": "Jangan menilai atau menyebut individu tertentu.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat kurang", "2 · Kurang", "3 · Cukup", "4 · Baik", "5 · Sangat baik"], "min": 1, "max": 5, "minLabel": "Sangat kurang", "maxLabel": "Sangat baik" } } },
+    { "questionId": "m10-04-q06", "type": "matrix", "title": "Bagaimana penilaian Anda terhadap fasilitas layanan?", "description": "Nilai setiap aspek yang Anda alami.", "required": true, "typeSettings": { "matrix": { "rows": ["Kebersihan area layanan", "Kenyamanan ruang tunggu", "Kemudahan menemukan lokasi layanan"], "cols": ["Sangat buruk", "Buruk", "Cukup", "Baik", "Sangat baik"] } } },
+    { "questionId": "m10-04-q07", "type": "stars", "title": "Seberapa puas Anda terhadap pengalaman layanan secara keseluruhan?", "description": "Nilai proses layanan, bukan hasil klinis.", "required": true, "typeSettings": { "stars": { "count": 5 } } },
+    { "questionId": "m10-04-q08", "type": "input", "title": "Apa perbaikan layanan yang paling Anda harapkan?", "description": "Jangan sertakan informasi medis, identitas, atau nama petugas.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis masukan singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Pengalaman dan Kepuasan Pasien", "description": "Survei contoh pengalaman layanan kesehatan.", "image": "" }
+}

@@ -16,6 +16,39 @@ const masterTemplateId = "55555555-5555-4555-8555-555555555555";
 let storage;
 let requests;
 
+function masterConfig() {
+  return {
+    schemaVersion: 2,
+    surveyId: "master-survey",
+    slug: "",
+    survey: {
+      category: "academic",
+      title: "Master Uji",
+      description: "Deskripsi.",
+      surveyInfo: "Informasi responden.",
+      criteria: [],
+      consent: "Saya bersedia."
+    },
+    organizer: {
+      name: "Tim Uji",
+      category: "Uji",
+      responsible: { name: "Admin Uji", role: "Pengelola" },
+      contacts: { whatsapp: "", email: "", location: "" }
+    },
+    assets: { bannerImage: "", organizerLogo: "" },
+    questions: [{
+      questionId: "master-question-1",
+      type: "radio",
+      title: "Pertanyaan uji",
+      description: "",
+      required: true,
+      typeSettings: { radio: { options: ["Ya", "Tidak"] } }
+    }],
+    publication: { latestPublishedVersionId: "", latestPublishedAt: "" },
+    openGraph: { title: "", description: "", image: "" }
+  };
+}
+
 function response(payload, status = 200, headers = {}) {
   return {
     ok: status >= 200 && status < 300,
@@ -412,6 +445,155 @@ test("master metadata list and writes require Super Admin and use explicit schem
   assert.equal(requests.some(request => request.url.includes("/rest/v1/master_template_versions")), false);
 });
 
+test("Super Admin master list includes active version and question count", async () => {
+  const config = masterConfig();
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse(superAdminId));
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) return response(true);
+    if (request.url.includes("/rest/v1/master_templates?")) {
+      return response([{
+        id: masterTemplateId,
+        code: "M-TEST",
+        status: "draft",
+        current_version_id: versionId
+      }]);
+    }
+    if (request.url.includes("/rest/v1/master_template_versions?")) {
+      return response([{
+        id: versionId,
+        template_id: masterTemplateId,
+        version_number: 3,
+        config
+      }]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("owner@example.test", "password");
+  const [template] = await OnlineApi.listMasterTemplatesWithVersionSummaryForSuperAdmin();
+  assert.equal(template.current_version_number, 3);
+  assert.equal(template.question_count, 1);
+  const versionRequest = requests.find(request =>
+    request.url.includes("/rest/v1/master_template_versions?")
+  );
+  assert.equal(new URL(versionRequest.url).searchParams.get("id"), `in.(${versionId})`);
+  assert.equal(versionRequest.options.headers["Accept-Profile"], "survei");
+});
+
+test("saving a Master rejects invalid Builder v2 config before database writes", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    return response([]);
+  };
+
+  await assert.rejects(
+    OnlineApi.saveMasterTemplateVersion(masterTemplateId, {
+      schemaVersion: 2,
+      questions: [{ questionId: "question-1" }]
+    }),
+    /Config|config|survei|Survei/
+  );
+  assert.equal(requests.length, 0);
+});
+
+test("saving a Master config appends a version and updates only draft current_version_id", async () => {
+  const config = masterConfig();
+  const savedVersionId = "66666666-6666-4666-8666-666666666666";
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse(superAdminId));
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) return response(true);
+    if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "GET") {
+      return response([{ id: masterTemplateId, status: "draft", current_version_id: null }]);
+    }
+    if (request.url.includes("/rest/v1/master_template_versions?") && request.options.method === "GET") {
+      return response([{ version_number: 1 }]);
+    }
+    if (request.url.includes("/rest/v1/master_template_versions?") && request.options.method === "POST") {
+      return response([{
+        id: savedVersionId,
+        template_id: masterTemplateId,
+        version_number: 2,
+        config
+      }]);
+    }
+    if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "PATCH") {
+      return response([{
+        id: masterTemplateId,
+        status: "draft",
+        current_version_id: savedVersionId
+      }]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("owner@example.test", "password");
+  const version = await OnlineApi.saveMasterTemplateVersion(
+    masterTemplateId,
+    config,
+    "Pembaruan indikator."
+  );
+  assert.equal(version.version_number, 2);
+  const insert = requests.find(request =>
+    request.url.includes("/rest/v1/master_template_versions?") && request.options.method === "POST"
+  );
+  assert.equal(insert.options.headers["Content-Profile"], "survei");
+  assert.equal(insert.options.headers.Prefer, "return=representation");
+  assert.deepEqual(JSON.parse(insert.options.body), {
+    template_id: masterTemplateId,
+    version_number: 2,
+    config,
+    change_notes: "Pembaruan indikator.",
+    created_by: superAdminId
+  });
+  const pointerUpdate = requests.find(request =>
+    request.url.includes("/rest/v1/master_templates?") && request.options.method === "PATCH"
+  );
+  assert.equal(JSON.parse(pointerUpdate.options.body).current_version_id, savedVersionId);
+  assert.equal(new URL(pointerUpdate.url).searchParams.get("status"), "eq.draft");
+});
+
+test("publishing selects an existing config version and archiving keeps status soft", async () => {
+  const config = masterConfig();
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse(superAdminId));
+    if (request.url.endsWith("/rpc/is_survey_super_admin")) return response(true);
+    if (request.url.includes("/rest/v1/master_template_versions?")) {
+      return response([{
+        id: versionId,
+        template_id: masterTemplateId,
+        version_number: 4,
+        config
+      }]);
+    }
+    if (request.url.includes("/rest/v1/master_templates?") && request.options.method === "PATCH") {
+      const body = JSON.parse(request.options.body);
+      return response([{
+        id: masterTemplateId,
+        status: body.status,
+        current_version_id: body.current_version_id || versionId
+      }]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("owner@example.test", "password");
+  const published = await OnlineApi.publishMasterTemplate(masterTemplateId, versionId);
+  assert.equal(published.status, "published");
+  assert.equal(published.current_version_id, versionId);
+  const archived = await OnlineApi.archiveMasterTemplate(masterTemplateId);
+  assert.equal(archived.status, "archived");
+  assert.equal(requests.filter(request =>
+    request.url.includes("/rest/v1/master_templates?") && request.options.method === "PATCH"
+  ).length, 2);
+  assert.equal(requests.some(request => request.options.method === "DELETE"), false);
+});
+
 test("public master catalog reads only published metadata from survei", async () => {
   const template = {
     id: masterTemplateId,
@@ -509,8 +691,23 @@ test("Master Admin membership does not grant master metadata writes", async () =
     }),
     error => error.status === 403
   );
+  await assert.rejects(
+    OnlineApi.saveMasterTemplateVersion(masterTemplateId, masterConfig()),
+    error => error.status === 403
+  );
+  await assert.rejects(
+    OnlineApi.publishMasterTemplate(masterTemplateId, versionId),
+    error => error.status === 403
+  );
+  await assert.rejects(
+    OnlineApi.archiveMasterTemplate(masterTemplateId),
+    error => error.status === 403
+  );
   assert.equal(requests.some(request =>
     request.url.includes("/rest/v1/master_templates?") && request.options.method !== "GET"
+  ), false);
+  assert.equal(requests.some(request =>
+    request.url.includes("/rest/v1/master_template_versions?") && request.options.method !== "GET"
   ), false);
 });
 

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-pemerintah-v1",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Kepuasan Masyarakat terhadap Layanan Publik",
+    "description": "Tujuan: mengetahui pengalaman masyarakat saat mengakses layanan, kejelasan proses, waktu penyelesaian, dan peluang perbaikan.",
+    "surveyInfo": "Sasaran: masyarakat yang baru-baru ini menggunakan layanan publik yang menjadi cakupan survei. Pengisian sukarela. Jangan masukkan NIK, nomor berkas, alamat lengkap, atau nama petugas. Hasil sebaiknya diringkas secara agregat untuk perbaikan layanan.",
+    "criteria": ["Pernah mengakses layanan yang sedang dievaluasi dalam 12 bulan terakhir.", "Dapat menjawab berdasarkan pengalaman pribadi sebagai pengguna layanan."],
+    "consent": "Saya memahami tujuan survei dan bersedia memberikan umpan balik secara sukarela. Saya tidak akan mencantumkan data identitas pribadi."
+  },
+  "organizer": {
+    "name": "Tim Evaluasi Layanan Publik (Contoh)",
+    "category": "Evaluasi pelayanan masyarakat",
+    "responsible": { "name": "Koordinator Evaluasi (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-02-q01", "type": "select", "title": "Jenis layanan apa yang Anda akses?", "description": "Pilih kategori layanan; jangan tulis nomor permohonan.", "required": true, "typeSettings": { "select": { "options": ["Administrasi kependudukan", "Perizinan", "Kesehatan", "Pendidikan", "Bantuan/program sosial", "Layanan lainnya"] } } },
+    { "questionId": "m10-02-q02", "type": "radio", "title": "Bagaimana Anda mengakses layanan tersebut?", "description": "Pilih kanal utama yang digunakan.", "required": true, "typeSettings": { "radio": { "options": ["Loket langsung", "Situs atau aplikasi", "Telepon/pusat bantuan", "Kanal lain"] } } },
+    { "questionId": "m10-02-q03", "type": "scale", "title": "Seberapa mudah menemukan informasi persyaratan layanan?", "description": "Nilai dari pengalaman Anda.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat sulit", "2 · Sulit", "3 · Cukup mudah", "4 · Mudah", "5 · Sangat mudah"], "min": 1, "max": 5, "minLabel": "Sangat sulit", "maxLabel": "Sangat mudah" } } },
+    { "questionId": "m10-02-q04", "type": "scale", "title": "Seberapa jelas prosedur dan tahapan layanan?", "description": "Pertimbangkan kejelasan petunjuk sebelum dan selama proses.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak jelas", "2 · Tidak jelas", "3 · Cukup jelas", "4 · Jelas", "5 · Sangat jelas"], "min": 1, "max": 5, "minLabel": "Sangat tidak jelas", "maxLabel": "Sangat jelas" } } },
+    { "questionId": "m10-02-q05", "type": "scale", "title": "Bagaimana penilaian Anda terhadap waktu penyelesaian?", "description": "Bandingkan dengan estimasi waktu yang diinformasikan, bila ada.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak sesuai", "2 · Tidak sesuai", "3 · Cukup sesuai", "4 · Sesuai", "5 · Sangat sesuai"], "min": 1, "max": 5, "minLabel": "Sangat tidak sesuai", "maxLabel": "Sangat sesuai" } } },
+    { "questionId": "m10-02-q06", "type": "matrix", "title": "Bagaimana pengalaman Anda terhadap aspek layanan berikut?", "description": "Pilih satu penilaian pada setiap baris.", "required": true, "typeSettings": { "matrix": { "rows": ["Keramahan dan sikap petugas", "Kompetensi dalam menjelaskan layanan", "Kenyamanan dan aksesibilitas sarana"], "cols": ["Sangat buruk", "Buruk", "Cukup", "Baik", "Sangat baik"] } } },
+    { "questionId": "m10-02-q07", "type": "stars", "title": "Seberapa puas Anda secara keseluruhan terhadap layanan ini?", "description": "Nilai pengalaman layanan secara umum.", "required": true, "typeSettings": { "stars": { "count": 5 } } },
+    { "questionId": "m10-02-q08", "type": "input", "title": "Apa perbaikan paling penting yang Anda sarankan?", "description": "Jangan sertakan identitas pribadi atau nomor dokumen.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis saran singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Kepuasan Masyarakat terhadap Layanan Publik", "description": "Survei contoh evaluasi layanan publik.", "image": "" }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-organisasi-v1",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Kebutuhan dan Kepuasan Anggota Organisasi",
+    "description": "Tujuan: mengidentifikasi manfaat keanggotaan, kualitas komunikasi dan layanan, partisipasi, serta prioritas pengembangan organisasi.",
+    "surveyInfo": "Sasaran: anggota aktif atau anggota yang pernah berinteraksi dengan organisasi dalam 12 bulan terakhir. Partisipasi sukarela. Hindari nama, nomor keanggotaan, atau informasi yang dapat mengidentifikasi anggota lain.",
+    "criteria": ["Anggota atau pernah berinteraksi dengan organisasi dalam 12 bulan terakhir.", "Dapat menilai layanan atau kegiatan yang pernah diikuti."],
+    "consent": "Saya memahami bahwa survei digunakan untuk evaluasi organisasi dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Tim Pengembangan Organisasi (Contoh)",
+    "category": "Evaluasi layanan dan kebutuhan anggota",
+    "responsible": { "name": "Koordinator Organisasi (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-08-q01", "type": "select", "title": "Jenis keanggotaan yang paling sesuai dengan Anda?", "description": "Pilih kategori umum; jangan memasukkan nomor anggota.", "required": true, "typeSettings": { "select": { "options": ["Anggota individu", "Perwakilan lembaga", "Relawan", "Pengurus", "Lainnya"] } } },
+    { "questionId": "m10-08-q02", "type": "radio", "title": "Seberapa sering Anda mengikuti kegiatan organisasi dalam 12 bulan terakhir?", "description": "Pilih perkiraan.", "required": true, "typeSettings": { "radio": { "options": ["Tidak pernah", "1–2 kali", "3–5 kali", "Lebih dari 5 kali"] } } },
+    { "questionId": "m10-08-q03", "type": "checkbox", "title": "Kanal komunikasi organisasi apa yang Anda gunakan?", "description": "Pilih semua kanal yang relevan.", "required": false, "typeSettings": { "checkbox": { "options": ["Email", "Situs atau portal", "Grup pesan", "Pertemuan langsung", "Media sosial", "Kontak sekretariat", "Lainnya"] } } },
+    { "questionId": "m10-08-q04", "type": "scale", "title": "Seberapa bermanfaat keanggotaan bagi kebutuhan profesional atau komunitas Anda?", "description": "Nilai manfaat yang benar-benar Anda rasakan.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak bermanfaat", "2 · Tidak bermanfaat", "3 · Cukup bermanfaat", "4 · Bermanfaat", "5 · Sangat bermanfaat"], "min": 1, "max": 5, "minLabel": "Sangat tidak bermanfaat", "maxLabel": "Sangat bermanfaat" } } },
+    { "questionId": "m10-08-q05", "type": "matrix", "title": "Bagaimana penilaian Anda terhadap layanan organisasi?", "description": "Nilai hanya layanan yang pernah Anda gunakan.", "required": true, "typeSettings": { "matrix": { "rows": ["Kejelasan informasi untuk anggota", "Kemudahan menghubungi pengelola", "Mutu kegiatan dan jejaring", "Tindak lanjut atas masukan anggota"], "cols": ["Sangat buruk", "Buruk", "Cukup", "Baik", "Sangat baik"] } } },
+    { "questionId": "m10-08-q06", "type": "ranking", "title": "Urutkan prioritas pengembangan yang paling penting bagi anggota.", "description": "Letakkan kebutuhan terpenting pada urutan pertama.", "required": true, "typeSettings": { "ranking": { "options": ["Pelatihan dan pengembangan kapasitas", "Informasi dan advokasi", "Jejaring dan kolaborasi", "Layanan administrasi anggota", "Kegiatan komunitas"] } } },
+    { "questionId": "m10-08-q07", "type": "toggle", "title": "Apakah Anda berminat terlibat dalam kegiatan organisasi mendatang?", "description": "Pilih ya bila bersedia menerima informasi kegiatan; pastikan pengelola menyediakan kanal persetujuan kontak terpisah.", "required": false, "typeSettings": { "toggle": { "label": "Ya, saya berminat" } } },
+    { "questionId": "m10-08-q08", "type": "input", "title": "Apa satu perubahan yang akan membuat organisasi lebih bermanfaat bagi anggota?", "description": "Jangan tulis identitas atau informasi pribadi pihak lain.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis masukan singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Kebutuhan dan Kepuasan Anggota Organisasi", "description": "Survei contoh untuk pengembangan organisasi.", "image": "" }
+}

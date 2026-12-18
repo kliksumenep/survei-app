@@ -570,7 +570,7 @@ function createInstance(root) {
     }
 
     function freshState() {
-      const config = createInitialSurveyConfig();
+      const config = createEmptySurveyConfig();
       return {
         schemaVersion:SCHEMA_VERSION,
         activeSurveyId:config.surveyId,
@@ -1407,6 +1407,31 @@ function createInstance(root) {
           : question);
       }
       const draft = normalizeConfig(imported);
+      const initialDraft = appState.surveys[0];
+      const replaceInitialDraft = !hasStoredState &&
+        appState.surveys.length === 1 &&
+        initialDraft.draft.survey.title === "" &&
+        initialDraft.draft.survey.description === "" &&
+        initialDraft.draft.survey.surveyInfo === "" &&
+        initialDraft.draft.survey.criteria.length === 0 &&
+        initialDraft.draft.survey.consent === "" &&
+        initialDraft.draft.organizer.name === "Penyelenggara survei" &&
+        initialDraft.draft.organizer.category === "" &&
+        initialDraft.draft.organizer.responsible.name === "Penanggung jawab" &&
+        initialDraft.draft.organizer.responsible.role === "Penanggung jawab survei" &&
+        initialDraft.draft.organizer.contacts.whatsapp === "" &&
+        initialDraft.draft.organizer.contacts.email === "" &&
+        initialDraft.draft.organizer.contacts.location === "" &&
+        !initialDraft.draft.assets.bannerImage &&
+        !initialDraft.draft.assets.organizerLogo &&
+        !initialDraft.draft.slug &&
+        initialDraft.draft.questions.length === 0 &&
+        !initialDraft.draft.publication.latestPublishedVersionId &&
+        !initialDraft.draft.openGraph.title &&
+        !initialDraft.draft.openGraph.description &&
+        !initialDraft.draft.openGraph.image &&
+        initialDraft.publishedVersions.length === 0;
+      if (replaceInitialDraft) appState.surveys = [];
       const usedSurveyIds = new Set(appState.surveys.map(record => record.surveyId));
       const usedQuestionIds = new Set();
       appState.surveys.forEach(record => {

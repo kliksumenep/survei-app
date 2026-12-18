@@ -1,3 +1,5 @@
+import "../../shared/survei-renderer.js";
+
 const SESSION_KEY = "survei-app:supabase-session:v1";
 const SCHEMA = "survei";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -335,6 +337,29 @@ function masterTemplateMetadata(metadata) {
   };
 }
 
+function validateMasterTemplateConfig(config, requireQuestions) {
+  if (!config || typeof config !== "object" || Array.isArray(config) ||
+      config.schemaVersion !== 2 || !Array.isArray(config.questions) ||
+      (requireQuestions && config.questions.length === 0)) {
+    throw new Error("Config Master harus berupa Builder schemaVersion 2 dengan daftar pertanyaan.");
+  }
+  const questionIds = new Set();
+  for (const question of config.questions) {
+    if (!question || typeof question.questionId !== "string" || !question.questionId.trim() ||
+        questionIds.has(question.questionId)) {
+      throw new Error("Config Master memiliki questionId kosong atau duplikat.");
+    }
+    questionIds.add(question.questionId);
+  }
+  if (requireQuestions) {
+    if (!globalThis.SurveiRenderer || typeof globalThis.SurveiRenderer.validate !== "function") {
+      throw new Error("Validator Builder v2 tidak tersedia.");
+    }
+    globalThis.SurveiRenderer.validate(config);
+  }
+  return config;
+}
+
 function surveyBannerPublicUrl(imagePath) {
   const { url } = settings();
   const encodedPath = imagePath.split("/").map(segment => encodeURIComponent(segment)).join("/");
@@ -540,6 +565,46 @@ export const OnlineApi = Object.freeze({
       select: "id,code,name,category,description,complexity,thumbnail_url,status,current_version_id,created_at,updated_at",
       order: "category.asc,name.asc"
     }, session);
+  },
+
+  async listMasterTemplatesWithVersionSummaryForSuperAdmin() {
+    const session = await requireSuperAdminSession();
+    const templates = await selectRows("master_templates", {
+      select: "id,code,name,category,description,complexity,thumbnail_url,status,current_version_id,created_at,updated_at",
+      order: "category.asc,name.asc"
+    }, session);
+    const versionIds = templates
+      .map(template => template.current_version_id)
+      .filter(Boolean)
+      .map(id => requireUuid(id, "ID versi aktif"));
+    if (!versionIds.length) {
+      return templates.map(template => ({
+        ...template,
+        current_version_number: null,
+        question_count: null
+      }));
+    }
+
+    const versions = await selectRows("master_template_versions", {
+      select: "id,template_id,version_number,config",
+      id: `in.(${versionIds.join(",")})`
+    }, session);
+    const versionsById = new Map(versions.map(version => [version.id, version]));
+    return templates.map(template => {
+      if (!template.current_version_id) {
+        return { ...template, current_version_number: null, question_count: null };
+      }
+      const version = versionsById.get(template.current_version_id);
+      if (!version || version.template_id !== template.id) {
+        throw new Error(`Versi aktif Master ${template.code} tidak ditemukan atau tidak cocok.`);
+      }
+      const config = validateMasterTemplateConfig(version.config, false);
+      return {
+        ...template,
+        current_version_number: version.version_number,
+        question_count: config.questions.length
+      };
+    });
   },
 
   async listPublishedMasterTemplates() {
@@ -778,6 +843,142 @@ export const OnlineApi = Object.freeze({
       questionIds.add(question.questionId);
     }
     return version.config;
+  },
+
+  async listMasterTemplateVersionsForSuperAdmin(templateId) {
+    const templateUuid = requireUuid(templateId, "ID master");
+    const session = await requireSuperAdminSession();
+    const versions = await selectRows("master_template_versions", {
+      select: "id,template_id,version_number,change_notes,created_at",
+      template_id: `eq.${templateUuid}`,
+      order: "version_number.desc"
+    }, session);
+    return versions.map(version => {
+      if (version.template_id !== templateUuid ||
+          !Number.isInteger(version.version_number) || version.version_number < 1) {
+        throw new Error("Riwayat versi Master tidak valid.");
+      }
+      requireUuid(version.id, "ID versi master");
+      return version;
+    });
+  },
+
+  async saveMasterTemplateVersion(templateId, config, changeNotes) {
+    const templateUuid = requireUuid(templateId, "ID master");
+    const masterConfig = validateMasterTemplateConfig(config, true);
+    const session = await requireSuperAdminSession();
+    const masters = await selectRows("master_templates", {
+      select: "id,status,current_version_id",
+      id: `eq.${templateUuid}`,
+      limit: "1"
+    }, session);
+    if (masters.length !== 1 || masters[0].id !== templateUuid) {
+      throw new Error("Master yang akan disimpan tidak ditemukan atau tidak dapat diakses.");
+    }
+
+    const previousVersions = await selectRows("master_template_versions", {
+      select: "version_number",
+      template_id: `eq.${templateUuid}`,
+      order: "version_number.desc",
+      limit: "1"
+    }, session);
+    const latestVersion = previousVersions[0]?.version_number || 0;
+    if (!Number.isInteger(latestVersion) || latestVersion < 0) {
+      throw new Error("Nomor versi Master yang tersimpan tidak valid.");
+    }
+    const note = changeNotes == null ? "" : changeNotes;
+    if (typeof note !== "string") throw new Error("Catatan versi harus berupa teks.");
+    const rows = await send(restPath("master_template_versions"), {
+      method: "POST",
+      profile: SCHEMA,
+      prefer: "return=representation",
+      body: {
+        template_id: templateUuid,
+        version_number: latestVersion + 1,
+        config: masterConfig,
+        change_notes: note.trim(),
+        created_by: session.user.id
+      },
+      session
+    });
+    if (!Array.isArray(rows) || rows.length !== 1 ||
+        rows[0].template_id !== templateUuid ||
+        rows[0].version_number !== latestVersion + 1) {
+      throw new Error("Server tidak mengembalikan versi Master yang tersimpan.");
+    }
+    const versionId = requireUuid(rows[0].id, "ID versi master");
+
+    if (["draft", "review"].includes(masters[0].status)) {
+      const updated = await send(restPath("master_templates", {
+        id: `eq.${templateUuid}`,
+        status: `eq.${masters[0].status}`
+      }), {
+        method: "PATCH",
+        profile: SCHEMA,
+        prefer: "return=representation",
+        body: {
+          current_version_id: versionId,
+          updated_by: session.user.id,
+          updated_at: new Date().toISOString()
+        },
+        session
+      });
+      if (!Array.isArray(updated) || updated.length !== 1) {
+        throw new Error("Versi tersimpan, tetapi belum berhasil ditetapkan sebagai versi master draft.");
+      }
+    }
+    return rows[0];
+  },
+
+  async publishMasterTemplate(templateId, versionId) {
+    const templateUuid = requireUuid(templateId, "ID master");
+    const versionUuid = requireUuid(versionId, "ID versi master");
+    const session = await requireSuperAdminSession();
+    const config = await OnlineApi.getMasterTemplateVersion(templateUuid, versionUuid);
+    validateMasterTemplateConfig(config, true);
+    const rows = await send(restPath("master_templates", {
+      id: `eq.${templateUuid}`
+    }), {
+      method: "PATCH",
+      profile: SCHEMA,
+      prefer: "return=representation",
+      body: {
+        status: "published",
+        current_version_id: versionUuid,
+        updated_by: session.user.id,
+        updated_at: new Date().toISOString()
+      },
+      session
+    });
+    if (!Array.isArray(rows) || rows.length !== 1 ||
+        rows[0].id !== templateUuid || rows[0].current_version_id !== versionUuid ||
+        rows[0].status !== "published") {
+      throw new Error("Master tidak berhasil diterbitkan dengan versi yang dipilih.");
+    }
+    return rows[0];
+  },
+
+  async archiveMasterTemplate(templateId) {
+    const templateUuid = requireUuid(templateId, "ID master");
+    const session = await requireSuperAdminSession();
+    const rows = await send(restPath("master_templates", {
+      id: `eq.${templateUuid}`
+    }), {
+      method: "PATCH",
+      profile: SCHEMA,
+      prefer: "return=representation",
+      body: {
+        status: "archived",
+        updated_by: session.user.id,
+        updated_at: new Date().toISOString()
+      },
+      session
+    });
+    if (!Array.isArray(rows) || rows.length !== 1 ||
+        rows[0].id !== templateUuid || rows[0].status !== "archived") {
+      throw new Error("Master tidak berhasil diarsipkan.");
+    }
+    return rows[0];
   },
 
   async saveMasterTemplateMetadata(metadata, templateId) {

@@ -19,23 +19,10 @@ const VISUAL_ASSETS = [
   { id: "supporting-images", label: "Gambar pendukung", description: "Aset gambar untuk halaman dan konten." }
 ];
 
-const MASTER_CATEGORIES = [
-  "Perguruan Tinggi & Penelitian Akademik",
-  "Instansi Pemerintah & Layanan Publik",
-  "Perusahaan & Dunia Usaha",
-  "Rumah Sakit, Klinik & Lembaga Kesehatan",
-  "SDM & Ketenagakerjaan",
-  "Lembaga Riset & Konsultan Survei",
-  "Sekolah & Lembaga Pendidikan",
-  "Organisasi & Kelembagaan",
-  "LSM, Yayasan & Pemberdayaan Masyarakat",
-  "Pariwisata, Event & Perhotelan"
-];
-
 const MODULE_DESCRIPTIONS = {
   dashboard: "Ringkasan kondisi konten dan layanan Survei App.",
   "visual-assets": "Kelola aset visual aplikasi dalam satu ruang.",
-  questionnaires: "Atur kategori dan master kuesioner aplikasi.",
+  questionnaires: "Kelola versi, preview, publikasi, dan arsip master kuesioner.",
   identity: "Identitas merek dan tampilan global aplikasi.",
   support: "Kanal bantuan dan materi layanan pengguna.",
   seo: "Metadata halaman dan tampilan berbagi.",
@@ -109,7 +96,6 @@ export async function mountControlCenter(root) {
   let activeModule = "dashboard";
   let activeAsset = "banners";
   let mobileNavOpen = false;
-  let showExistingMasterManager = false;
   let bannerGalleryHandle = null;
   let generatorHandle = null;
   let summary = { templates: null, banners: null, errors: [] };
@@ -257,6 +243,9 @@ export async function mountControlCenter(root) {
     const banners = summary.banners;
     const published = templates ? templates.filter(template => template.status === "published").length : null;
     const drafts = templates ? templates.filter(template => template.status === "draft").length : null;
+    const categoryCount = templates
+      ? new Set(templates.map(template => template.category).filter(Boolean)).size
+      : null;
     const metrics = node("div", "cc-metrics");
     metrics.append(
       renderMetric(
@@ -267,8 +256,8 @@ export async function mountControlCenter(root) {
       ),
       renderMetric(
         "Kategori",
-        String(MASTER_CATEGORIES.length),
-        "Kerangka kategori, belum disimpan",
+        categoryCount === null ? "—" : String(categoryCount),
+        categoryCount === null ? "Data belum tersedia" : "Kategori dengan Master tersimpan",
         "bi-collection"
       ),
       renderMetric(
@@ -387,38 +376,9 @@ export async function mountControlCenter(root) {
   function renderQuestionnaires() {
     const content = node("div", "cc-module-content");
     content.appendChild(renderModuleHeader("Master Kuesioner", MODULE_DESCRIPTIONS.questionnaires));
-    const note = node("section", "cc-placeholder-banner");
-    note.append(
-      statusBadge("Kerangka kategori", "cc-badge--inactive"),
-      node("p", "", "Daftar kategori ini belum disimpan sebagai konfigurasi. Tidak ada kuesioner yang dibuat otomatis.")
-    );
-    content.appendChild(note);
-    const categories = node("div", "cc-category-grid");
-    MASTER_CATEGORIES.forEach((category, index) => {
-      const card = node("article", "cc-category-card");
-      card.append(
-        node("span", "cc-category-card__number", String(index + 1).padStart(2, "0")),
-        node("h3", "", category),
-        statusBadge("Kerangka UI", "cc-badge--inactive")
-      );
-      categories.appendChild(card);
-    });
-    content.appendChild(categories);
-
-    const existing = node("section", "cc-existing-masters");
-    existing.append(
-      node("h2", "", "Master yang sudah tersedia"),
-      node("p", "", "Pengelolaan metadata lama tetap tersedia untuk katalog yang sudah didukung.")
-    );
-    if (showExistingMasterManager) {
-      existing.appendChild(makeButton("Tutup pengelola metadata", "cc-button cc-button--secondary", "cc-close-master-manager"));
-      const generatorRoot = node("div", "master-admin__generator");
-      generatorRoot.dataset.masterGeneratorRoot = "true";
-      existing.appendChild(generatorRoot);
-    } else {
-      existing.appendChild(makeButton("Buka pengelola metadata", "cc-button cc-button--secondary", "cc-open-master-manager"));
-    }
-    content.appendChild(existing);
+    const generatorRoot = node("div", "master-admin__generator");
+    generatorRoot.dataset.masterGeneratorRoot = "true";
+    content.appendChild(generatorRoot);
     return content;
   }
 
@@ -452,7 +412,7 @@ export async function mountControlCenter(root) {
   }
 
   function mountExtensions() {
-    if (activeModule !== "questionnaires" || !showExistingMasterManager) return;
+    if (activeModule !== "questionnaires") return;
     const generatorRoot = root.querySelector("[data-master-generator-root]");
     if (!generatorRoot) return;
     void import("./master-generator.js")
@@ -543,7 +503,6 @@ export async function mountControlCenter(root) {
     if (moduleButton && root.contains(moduleButton) && !moduleButton.disabled) {
       activeModule = moduleButton.dataset.ccModule;
       mobileNavOpen = false;
-      if (activeModule !== "questionnaires") showExistingMasterManager = false;
       void refresh();
       return;
     }
@@ -555,16 +514,6 @@ export async function mountControlCenter(root) {
     }
     if (target.closest("[data-cc-nav-toggle]")) {
       mobileNavOpen = !mobileNavOpen;
-      render();
-      return;
-    }
-    if (target.closest("[data-cc-open-master-manager]")) {
-      showExistingMasterManager = true;
-      render();
-      return;
-    }
-    if (target.closest("[data-cc-close-master-manager]")) {
-      showExistingMasterManager = false;
       render();
       return;
     }

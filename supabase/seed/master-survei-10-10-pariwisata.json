@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-pariwisata-v1",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Pengalaman dan Kepuasan Wisatawan atau Peserta Event",
+    "description": "Tujuan: menilai akses, informasi, fasilitas, layanan, nilai pengalaman, dan kemungkinan kunjungan atau partisipasi kembali.",
+    "surveyInfo": "Sasaran: wisatawan, tamu, atau peserta yang telah menyelesaikan kunjungan/event. Pengisian sukarela. Jangan menyertakan nomor tiket, data pembayaran, atau identitas pribadi. Jika jawaban digunakan untuk promosi lanjutan, mintalah persetujuan kontak melalui proses terpisah.",
+    "criteria": ["Pernah mengunjungi destinasi, menginap, atau mengikuti event yang dievaluasi.", "Mengisi setelah pengalaman kunjungan atau acara selesai."],
+    "consent": "Saya memahami tujuan evaluasi pengalaman dan bersedia memberikan umpan balik secara sukarela."
+  },
+  "organizer": {
+    "name": "Tim Pengalaman Pengunjung (Contoh)",
+    "category": "Evaluasi pariwisata, event, dan layanan tamu",
+    "responsible": { "name": "Koordinator Pengalaman (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-10-q01", "type": "select", "title": "Pengalaman apa yang Anda evaluasi?", "description": "Pilih kategori umum; jangan masukkan nomor tiket atau reservasi.", "required": true, "typeSettings": { "select": { "options": ["Destinasi wisata", "Hotel/penginapan", "Restoran", "Konser/pertunjukan", "Pameran/konferensi", "Event olahraga", "Lainnya"] } } },
+    { "questionId": "m10-10-q02", "type": "datetimeupload", "title": "Kapan kunjungan atau event berlangsung?", "description": "Tanggal bersifat opsional. Tidak perlu mengunggah tiket atau dokumen identitas.", "required": false, "typeSettings": { "datetimeupload": { "includeDate": true, "includeTime": false, "allowUpload": false, "dateMin": "", "dateMax": "" } } },
+    { "questionId": "m10-10-q03", "type": "radio", "title": "Apa tujuan utama kunjungan atau partisipasi Anda?", "description": "Pilih satu tujuan utama.", "required": true, "typeSettings": { "radio": { "options": ["Liburan/rekreasi", "Menghadiri acara", "Pekerjaan atau bisnis", "Mengunjungi keluarga/teman", "Pendidikan atau budaya", "Lainnya"] } } },
+    { "questionId": "m10-10-q04", "type": "scale", "title": "Seberapa mudah memperoleh informasi dan menemukan akses ke lokasi?", "description": "Nilai informasi sebelum dan selama kunjungan.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat sulit", "2 · Sulit", "3 · Cukup mudah", "4 · Mudah", "5 · Sangat mudah"], "min": 1, "max": 5, "minLabel": "Sangat sulit", "maxLabel": "Sangat mudah" } } },
+    { "questionId": "m10-10-q05", "type": "matrix", "title": "Bagaimana penilaian Anda terhadap aspek pengalaman berikut?", "description": "Nilai aspek yang Anda alami.", "required": true, "typeSettings": { "matrix": { "rows": ["Keramahan dan kesiapan petugas", "Kebersihan area", "Kenyamanan dan fasilitas", "Kesesuaian informasi dengan kondisi nyata"], "cols": ["Sangat buruk", "Buruk", "Cukup", "Baik", "Sangat baik"] } } },
+    { "questionId": "m10-10-q06", "type": "stars", "title": "Seberapa puas Anda secara keseluruhan dengan pengalaman ini?", "description": "Penilaian umum terhadap kunjungan atau acara.", "required": true, "typeSettings": { "stars": { "count": 5 } } },
+    { "questionId": "m10-10-q07", "type": "scale", "title": "Seberapa sepadan pengalaman yang Anda terima dengan biaya dan waktu yang dikeluarkan?", "description": "Pertimbangkan nilai pengalaman secara keseluruhan.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak sepadan", "2 · Tidak sepadan", "3 · Cukup sepadan", "4 · Sepadan", "5 · Sangat sepadan"], "min": 1, "max": 5, "minLabel": "Sangat tidak sepadan", "maxLabel": "Sangat sepadan" } } },
+    { "questionId": "m10-10-q08", "type": "toggle", "title": "Apakah Anda berminat berkunjung atau mengikuti kegiatan serupa kembali?", "description": "Jawab berdasarkan kemungkinan Anda sendiri.", "required": true, "typeSettings": { "toggle": { "label": "Ya, saya berminat kembali" } } },
+    { "questionId": "m10-10-q09", "type": "choice_ae", "title": "Apa yang paling menentukan rekomendasi Anda kepada orang lain?", "description": "Pilih faktor utama.", "required": true, "typeSettings": { "choice_ae": { "options": ["A · Mutu atraksi atau isi acara", "B · Pelayanan petugas", "C · Kemudahan akses", "D · Fasilitas dan kebersihan", "E · Nilai terhadap biaya"] } } },
+    { "questionId": "m10-10-q10", "type": "input", "title": "Apa saran utama untuk meningkatkan pengalaman pengunjung?", "description": "Terima kasih telah berbagi; jangan tuliskan nomor tiket atau identitas.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis saran singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Pengalaman dan Kepuasan Pengunjung", "description": "Survei contoh evaluasi wisata dan event.", "image": "" }
+}

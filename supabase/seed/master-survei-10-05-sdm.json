@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-sdm-v1",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Kepuasan dan Keterlibatan Karyawan",
+    "description": "Tujuan: memahami faktor lingkungan kerja, komunikasi, dukungan, pengembangan, dan keseimbangan kerja yang dapat ditingkatkan.",
+    "surveyInfo": "Sasaran: karyawan atau pekerja dalam unit yang menjadi cakupan evaluasi. Partisipasi sukarela. Jangan mencantumkan nama, jabatan spesifik yang mudah mengidentifikasi, nama rekan, atau rincian kasus personal. Pengelola perlu menjelaskan siapa yang dapat mengakses data dan melaporkan hasil secara agregat; survei ini tidak menjanjikan anonimitas teknis.",
+    "criteria": ["Bekerja atau berkontribusi pada organisasi yang dievaluasi.", "Memiliki pengalaman kerja pada periode evaluasi."],
+    "consent": "Saya memahami tujuan evaluasi ini dan memilih untuk berpartisipasi secara sukarela. Saya tidak akan mengisi identitas pribadi atau informasi pihak lain."
+  },
+  "organizer": {
+    "name": "Tim Pengembangan SDM (Contoh)",
+    "category": "Evaluasi pengalaman kerja",
+    "responsible": { "name": "Koordinator SDM (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-05-q01", "type": "select", "title": "Berapa lama Anda bekerja di organisasi ini?", "description": "Pilih rentang; jangan tuliskan tanggal mulai atau identitas.", "required": true, "typeSettings": { "select": { "options": ["Kurang dari 6 bulan", "6–12 bulan", "1–3 tahun", "Lebih dari 3 tahun", "Memilih tidak menjawab"] } } },
+    { "questionId": "m10-05-q02", "type": "matrix", "title": "Seberapa setuju Anda dengan pernyataan tentang lingkungan kerja?", "description": "Jawab berdasarkan pengalaman umum; hindari menyebut individu.", "required": true, "typeSettings": { "matrix": { "rows": ["Saya memahami prioritas dan harapan kerja", "Saya memperoleh sumber daya untuk menjalankan pekerjaan", "Komunikasi yang diperlukan tersedia tepat waktu", "Saya dapat menyampaikan masukan dengan aman"], "cols": ["Sangat tidak setuju", "Tidak setuju", "Netral", "Setuju", "Sangat setuju"] } } },
+    { "questionId": "m10-05-q03", "type": "scale", "title": "Seberapa memadai dukungan yang Anda terima untuk menyelesaikan pekerjaan?", "description": "Pertimbangkan alat, informasi, dan koordinasi yang relevan.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak memadai", "2 · Tidak memadai", "3 · Cukup", "4 · Memadai", "5 · Sangat memadai"], "min": 1, "max": 5, "minLabel": "Sangat tidak memadai", "maxLabel": "Sangat memadai" } } },
+    { "questionId": "m10-05-q04", "type": "scale", "title": "Bagaimana keseimbangan beban kerja dan waktu yang tersedia?", "description": "Jawab untuk kondisi kerja secara umum.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak seimbang", "2 · Tidak seimbang", "3 · Cukup seimbang", "4 · Seimbang", "5 · Sangat seimbang"], "min": 1, "max": 5, "minLabel": "Sangat tidak seimbang", "maxLabel": "Sangat seimbang" } } },
+    { "questionId": "m10-05-q05", "type": "checkbox", "title": "Dukungan pengembangan apa yang paling bermanfaat bagi Anda?", "description": "Pilih semua yang sesuai.", "required": false, "typeSettings": { "checkbox": { "options": ["Pelatihan keterampilan", "Pendampingan/mentoring", "Kejelasan jalur karier", "Umpan balik kerja", "Perbaikan proses dan alat", "Fleksibilitas kerja", "Lainnya"] } } },
+    { "questionId": "m10-05-q06", "type": "scale", "title": "Seberapa besar peluang Anda menggunakan keterampilan dan berkembang?", "description": "Nilai dukungan pengembangan yang tersedia.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat kecil", "2 · Kecil", "3 · Cukup", "4 · Besar", "5 · Sangat besar"], "min": 1, "max": 5, "minLabel": "Sangat kecil", "maxLabel": "Sangat besar" } } },
+    { "questionId": "m10-05-q07", "type": "toggle", "title": "Apakah Anda mengetahui kanal untuk meminta dukungan atau menyampaikan kendala kerja?", "description": "Pilih ya bila kanal dan cara mengaksesnya cukup jelas.", "required": true, "typeSettings": { "toggle": { "label": "Ya, saya mengetahui kanal dukungan" } } },
+    { "questionId": "m10-05-q08", "type": "input", "title": "Perubahan apa yang paling membantu meningkatkan pengalaman kerja?", "description": "Jangan masukkan nama, kasus personal, atau informasi rahasia organisasi.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis saran secara singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Kepuasan dan Keterlibatan Karyawan", "description": "Survei contoh pengalaman kerja dan dukungan SDM.", "image": "" }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-akademik-v1",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Pengalaman Pembelajaran Mahasiswa pada Semester Berjalan",
+    "description": "Tujuan: memetakan pengalaman belajar, dukungan pembelajaran, dan persepsi mahasiswa terhadap proses perkuliahan. Gunakan hasil secara agregat untuk evaluasi dan perbaikan.",
+    "surveyInfo": "Sasaran: mahasiswa aktif yang mengikuti perkuliahan pada semester berjalan. Pengisian bersifat sukarela. Jangan menuliskan nama, NIM, atau informasi pribadi pada jawaban terbuka. Instrumen ini contoh awal; sesuaikan dengan konstruk, populasi, dan prosedur etik penelitian Anda sebelum digunakan sebagai instrumen penelitian.",
+    "criteria": ["Mahasiswa aktif pada program studi atau mata kuliah yang menjadi cakupan survei.", "Memiliki pengalaman mengikuti pembelajaran pada semester berjalan."],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela. Saya memahami bahwa saya dapat tidak melanjutkan pengisian."
+  },
+  "organizer": {
+    "name": "Tim Peneliti Akademik (Contoh)",
+    "category": "Penelitian dan evaluasi pembelajaran",
+    "responsible": { "name": "Koordinator Penelitian (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-01-q01", "type": "yesno", "title": "Apakah Anda mengikuti pembelajaran pada semester berjalan?", "description": "Pertanyaan penyaring. Jika tidak, survei ini mungkin tidak sesuai dengan pengalaman Anda.", "required": true, "typeSettings": { "yesno": { "options": ["Ya", "Tidak"] } } },
+    { "questionId": "m10-01-q02", "type": "select", "title": "Jenjang pendidikan yang sedang Anda tempuh?", "description": "Pilih satu kategori; jangan menuliskan nama institusi atau identitas pribadi.", "required": true, "typeSettings": { "select": { "options": ["Diploma", "Sarjana (S1)", "Magister (S2)", "Doktor (S3)", "Lainnya"] } } },
+    { "questionId": "m10-01-q03", "type": "radio", "title": "Moda pembelajaran yang paling sering Anda ikuti semester ini?", "description": "Pilih moda yang paling menggambarkan pengalaman Anda.", "required": true, "typeSettings": { "radio": { "options": ["Tatap muka", "Daring", "Blended/hybrid", "Praktikum atau studio", "Lainnya"] } } },
+    { "questionId": "m10-01-q04", "type": "checkbox", "title": "Sumber belajar apa yang paling sering membantu Anda?", "description": "Pilih semua yang sesuai.", "required": false, "typeSettings": { "checkbox": { "options": ["Penjelasan dosen", "Bahan bacaan atau modul", "Diskusi kelas", "Praktikum/proyek", "Platform pembelajaran", "Belajar bersama teman", "Lainnya"] } } },
+    { "questionId": "m10-01-q05", "type": "scale", "title": "Seberapa jelas tujuan dan capaian pembelajaran disampaikan?", "description": "Nilai pengalaman Anda selama semester ini.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat tidak jelas", "2 · Tidak jelas", "3 · Cukup jelas", "4 · Jelas", "5 · Sangat jelas"], "min": 1, "max": 5, "minLabel": "Sangat tidak jelas", "maxLabel": "Sangat jelas" } } },
+    { "questionId": "m10-01-q06", "type": "matrix", "title": "Seberapa setuju Anda dengan pernyataan berikut?", "description": "Gunakan skala yang sama untuk setiap aspek.", "required": true, "typeSettings": { "matrix": { "rows": ["Materi relevan dengan capaian pembelajaran", "Umpan balik membantu saya memperbaiki pemahaman", "Kesempatan bertanya dan berdiskusi tersedia"], "cols": ["Sangat tidak setuju", "Tidak setuju", "Netral", "Setuju", "Sangat setuju"] } } },
+    { "questionId": "m10-01-q07", "type": "stars", "title": "Bagaimana penilaian keseluruhan Anda terhadap pengalaman belajar semester ini?", "description": "Penilaian umum, bukan penilaian terhadap individu pengajar.", "required": true, "typeSettings": { "stars": { "count": 5 } } },
+    { "questionId": "m10-01-q08", "type": "input", "title": "Apa satu perubahan yang paling membantu meningkatkan pembelajaran?", "description": "Jawaban singkat; jangan mencantumkan nama atau informasi pribadi.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis saran secara singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Pengalaman Pembelajaran Mahasiswa", "description": "Survei contoh untuk evaluasi pengalaman pembelajaran.", "image": "" }
+}

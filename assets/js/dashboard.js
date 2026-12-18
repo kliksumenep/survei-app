@@ -42,19 +42,17 @@ export async function mountDashboard(root) {
   let destroyed = false;
 
   function renderError(error) {
-    root.replaceChildren();
-    const panel = node("section", "dashboard-greeting");
-    panel.append(
-      node("p", "dashboard-eyebrow", "Beranda"),
-      node("h1", "dashboard-title", "Selamat datang kembali!"),
-      node("p", "dashboard-intro", "Mau membuat survei apa hari ini?")
-    );
-    const message = node("p", "dashboard-notice is-error", error.message);
+    const local = localDrafts();
+    render(null, [], local.surveys, 0, local);
+    const message = node("section", "dashboard-notice is-error",
+      `Survei online belum dapat dimuat. Draft lokal tetap tersedia. ${error.message}`);
     message.setAttribute("role", "alert");
     const retry = node("button", "dashboard-button secondary", "Coba muat lagi");
     retry.type = "button";
     retry.addEventListener("click", () => void refresh());
-    root.append(panel, message, retry);
+    message.appendChild(retry);
+    const heading = root.querySelector(".dashboard-greeting");
+    heading?.after(message);
   }
 
   function render(user, organizations, surveys, responses, local) {
@@ -64,11 +62,7 @@ export async function mountDashboard(root) {
     const title = node("h1", "dashboard-title", "Selamat datang kembali!");
     const name = node("p", "dashboard-name", user?.name || user?.email || "Survei App");
     const intro = node("p", "dashboard-intro", "Mau membuat survei apa hari ini?");
-    const actions = node("div", "dashboard-actions");
-    const createSurvey = link("Buat Survei Baru", "#/buat", "dashboard-button");
-    createSurvey.innerHTML = '<i class="bi bi-plus-circle" aria-hidden="true"></i><span>Buat Survei Baru</span>';
-    actions.append(createSurvey, link("Lihat survei saya", "#/survei-saya", "dashboard-button secondary"));
-    heading.append(greeting, title, name, intro, actions);
+    heading.append(greeting, title, name, intro);
     root.appendChild(heading);
 
     if (!user) {
@@ -86,20 +80,6 @@ export async function mountDashboard(root) {
     const draftCount = surveys.filter(item => item.status !== "published" &&
       item.status !== "completed" && item.status !== "finished").length;
     const publishedCount = surveys.filter(item => item.status === "published").length;
-    const summary = node("section", "dashboard-summary");
-    summary.setAttribute("aria-label", "Ringkasan survei");
-    [
-      [String(surveys.length), "Survei"],
-      [String(draftCount), "Draft"],
-      [String(publishedCount), "Terbit"],
-      [String(responses), "Respons"]
-    ].forEach(([value, label]) => {
-      const card = node("article", "dashboard-stat");
-      card.append(node("strong", "", value), node("span", "", label));
-      summary.appendChild(card);
-    });
-    root.appendChild(summary);
-
     const listSection = node("section", "dashboard-surveys");
     const listHeading = node("div", "dashboard-section-heading");
     listHeading.append(
@@ -122,6 +102,18 @@ export async function mountDashboard(root) {
         details.append(status);
         details.append(node("span", "dashboard-response-count",
           survey.local ? "Belum diterbitkan" : `${survey.responseCount} respons`));
+        const action = survey.local && survey.status !== "published"
+          ? node("button", "dashboard-button secondary dashboard-survey__action", "Lanjutkan")
+          : link("Kelola survei", "#/survei-saya", "dashboard-button secondary dashboard-survey__action");
+        if (survey.local && survey.status !== "published") {
+          action.type = "button";
+          action.addEventListener("click", () => {
+            window.dispatchEvent(new CustomEvent("survei:continue-local", {
+              detail: { surveyId: survey.id }
+            }));
+          });
+        }
+        details.append(action);
         card.append(copy, details);
         list.appendChild(card);
       });
@@ -132,6 +124,29 @@ export async function mountDashboard(root) {
       listSection.appendChild(link("Lihat contoh survei", "#/contoh-survei", "dashboard-text-link"));
     }
     root.appendChild(listSection);
+
+    const createSection = node("section", "dashboard-create");
+    createSection.append(
+      node("h2", "", "Siap membuat survei berikutnya?"),
+      node("p", "", "Pilih contoh siap pakai, lalu sesuaikan dengan kebutuhan Anda.")
+    );
+    const createSurvey = link("+ Buat Survei Baru", "#/buat", "dashboard-button");
+    createSection.appendChild(createSurvey);
+    root.appendChild(createSection);
+
+    const summary = node("section", "dashboard-summary");
+    summary.setAttribute("aria-label", "Ringkasan survei");
+    [
+      [String(surveys.length), "Survei"],
+      [String(draftCount), "Draft"],
+      [String(publishedCount), "Terbit"],
+      [String(responses), "Respons"]
+    ].forEach(([value, label]) => {
+      const card = node("article", "dashboard-stat");
+      card.append(node("strong", "", value), node("span", "", label));
+      summary.appendChild(card);
+    });
+    root.appendChild(summary);
 
     if (local.error) {
       root.appendChild(node("p", "dashboard-notice is-error", `Draft lokal tidak dapat ditampilkan: ${local.error}`));

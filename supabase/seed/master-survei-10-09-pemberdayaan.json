@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-pemberdayaan-v1",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Pemetaan Kebutuhan dan Potensi Masyarakat",
+    "description": "Tujuan: memetakan prioritas kebutuhan, akses layanan, aset lokal, dan peluang partisipasi sebagai dasar perencanaan program pemberdayaan.",
+    "surveyInfo": "Sasaran: warga dewasa atau perwakilan yang memahami kebutuhan komunitas. Pengisian sukarela. Jangan menuliskan nama, alamat rumah lengkap, nomor identitas, kondisi kesehatan, status hukum, atau informasi sensitif. Hindari pertanyaan yang dapat menimbulkan risiko bagi responden; laporkan temuan secara agregat.",
+    "criteria": ["Berdomisili atau aktif berkontribusi di komunitas yang menjadi cakupan pemetaan.", "Berusia dewasa atau memiliki persetujuan yang sesuai untuk berpartisipasi."],
+    "consent": "Saya memahami tujuan pemetaan dan bersedia berpartisipasi secara sukarela. Saya dapat melewati pertanyaan opsional yang tidak nyaman dijawab."
+  },
+  "organizer": {
+    "name": "Tim Pemberdayaan Masyarakat (Contoh)",
+    "category": "Pemetaan kebutuhan dan potensi komunitas",
+    "responsible": { "name": "Koordinator Program (Contoh)", "role": "Penanggung Jawab Survei" },
+    "contacts": { "whatsapp": "", "email": "", "location": "" }
+  },
+  "assets": { "bannerImage": "", "organizerLogo": "" },
+  "questions": [
+    { "questionId": "m10-09-q01", "type": "yesno", "title": "Apakah Anda tinggal atau aktif berkegiatan di komunitas yang sedang dipetakan?", "description": "Pertanyaan penyaring; jangan masukkan alamat spesifik.", "required": true, "typeSettings": { "yesno": { "options": ["Ya", "Tidak"] } } },
+    { "questionId": "m10-09-q02", "type": "radio", "title": "Peran apa yang paling menggambarkan keterlibatan Anda di komunitas?", "description": "Pilih kategori umum, bukan nama kelompok tertentu.", "required": true, "typeSettings": { "radio": { "options": ["Warga/anggota komunitas", "Relawan", "Pelaku usaha lokal", "Penggerak atau pengelola kegiatan", "Lainnya", "Memilih tidak menjawab"] } } },
+    { "questionId": "m10-09-q03", "type": "checkbox", "title": "Bidang kebutuhan apa yang paling perlu mendapat perhatian?", "description": "Pilih hingga beberapa prioritas; sesuaikan daftar dengan konteks lokal.", "required": true, "typeSettings": { "checkbox": { "options": ["Pendidikan dan keterampilan", "Kesempatan kerja/usaha", "Akses layanan dasar", "Lingkungan dan kebersihan", "Transportasi dan aksesibilitas", "Ruang kegiatan bersama", "Informasi dan literasi digital", "Lainnya"] } } },
+    { "questionId": "m10-09-q04", "type": "checkbox", "title": "Potensi atau aset apa yang sudah dimiliki komunitas?", "description": "Pilih aset yang dapat dikembangkan bersama.", "required": false, "typeSettings": { "checkbox": { "options": ["Keterampilan warga", "Kelompok atau jejaring lokal", "Usaha dan produk lokal", "Ruang atau fasilitas bersama", "Pengetahuan budaya/lokal", "Dukungan relawan", "Belum mengetahui", "Lainnya"] } } },
+    { "questionId": "m10-09-q05", "type": "scale", "title": "Seberapa mudah warga memperoleh informasi tentang layanan atau program yang tersedia?", "description": "Nilai akses informasi secara umum.", "required": true, "typeSettings": { "scale": { "options": ["1 · Sangat sulit", "2 · Sulit", "3 · Cukup mudah", "4 · Mudah", "5 · Sangat mudah"], "min": 1, "max": 5, "minLabel": "Sangat sulit", "maxLabel": "Sangat mudah" } } },
+    { "questionId": "m10-09-q06", "type": "select", "title": "Bentuk dukungan apa yang paling dibutuhkan untuk mengembangkan potensi lokal?", "description": "Pilih satu kebutuhan utama.", "required": true, "typeSettings": { "select": { "options": ["Pelatihan dan pendampingan", "Akses informasi", "Sarana atau ruang kegiatan", "Jejaring dan kemitraan", "Akses pasar atau pembiayaan", "Lainnya"] } } },
+    { "questionId": "m10-09-q07", "type": "ranking", "title": "Urutkan bidang program yang sebaiknya dimulai lebih dahulu.", "description": "Letakkan prioritas paling mendesak di urutan pertama.", "required": true, "typeSettings": { "ranking": { "options": ["Peningkatan keterampilan", "Penguatan usaha/potensi lokal", "Perbaikan akses layanan", "Pengelolaan lingkungan", "Penguatan partisipasi warga"] } } },
+    { "questionId": "m10-09-q08", "type": "input", "title": "Apa usulan program yang paling realistis dan bermanfaat bagi komunitas?", "description": "Jangan menuliskan nama, alamat, atau rincian sensitif warga.", "required": false, "typeSettings": { "input": { "inputType": "text", "placeholder": "Tulis usulan secara singkat", "min": "", "max": "" } } }
+  ],
+  "publication": { "latestPublishedVersionId": "", "latestPublishedAt": "" },
+  "openGraph": { "title": "Pemetaan Kebutuhan dan Potensi Masyarakat", "description": "Survei contoh untuk perencanaan pemberdayaan komunitas.", "image": "" }
+}
