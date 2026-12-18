@@ -845,6 +845,22 @@ export const OnlineApi = Object.freeze({
     return version.config;
   },
 
+  async getMasterTemplateVersionsByIds(versionIds) {
+    if (!Array.isArray(versionIds)) {
+      throw new Error("Daftar ID versi Master tidak valid.");
+    }
+    const ids = Array.from(new Set(
+      versionIds.map(id => requireUuid(id, "ID versi Master"))
+    ));
+    if (!ids.length) return [];
+
+    const session = await currentSession();
+    return selectRows("master_template_versions", {
+      select: "id,template_id,version_number,config",
+      id: `in.(${ids.join(",")})`
+    }, session);
+  },
+
   async listMasterTemplateVersionsForSuperAdmin(templateId) {
     const templateUuid = requireUuid(templateId, "ID master");
     const session = await requireSuperAdminSession();

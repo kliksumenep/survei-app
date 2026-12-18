@@ -24,7 +24,16 @@ const CATEGORY_BY_CODE = [
   [/^M10-DIK|PENDIDIKAN/i, "education"],
   [/^M10-ORG|ORGANISASI/i, "organization"],
   [/^M10-MAS|PEMBERDAYAAN/i, "community"],
-  [/^M10-PAR|PARIWISATA/i, "tourism-event"]
+  [/^M10-PAR|PARIWISATA/i, "tourism-event"],
+  [/^B2-PEM/i, "government-public"],
+  [/^B2-BIS/i, "business"],
+  [/^B2-KES/i, "health"],
+  [/^B2-SDM/i, "human-resources"],
+  [/^B2-RIS/i, "research-consulting"],
+  [/^B2-DIK/i, "education"],
+  [/^B2-ORG/i, "organization"],
+  [/^B2-MAS/i, "community"],
+  [/^B2-PAR/i, "tourism-event"]
 ];
 
 const CATEGORY_FALLBACK = {
@@ -111,6 +120,7 @@ export function mountExamples(root, options = {}) {
   let search = "";
   let loading = true;
   let errorMessage = "";
+  let warningMessage = "";
   let previewHandle = null;
   let destroyed = false;
 
@@ -380,42 +390,52 @@ export function mountExamples(root, options = {}) {
       retry.type = "button";
       retry.addEventListener("click", () => void load(), { signal });
       children.push(error, retry);
-    } else if (selectedId) {
-      const record = records.find(item => item.id === selectedId);
-      if (record) children.push(renderPreview(record));
     } else {
-      children.push(renderSearch());
-      if (loading) {
-        children.push(node("p", "dashboard-loading", "Memuat template dari katalog…"));
-      } else if (search.trim()) {
-        const results = filteredRecords();
-        const resultSection = node("section", "template-search-results");
-        resultSection.appendChild(node("h2", "", `${results.length} hasil pencarian`));
-        if (results.length) {
-          const list = node("div", "template-category__items");
-          results.forEach(record => list.appendChild(renderTemplateCard(record, true)));
-          resultSection.appendChild(list);
-        } else {
-          resultSection.appendChild(node("p", "dashboard-empty", "Tidak ada template yang cocok. Coba kata kunci lain."));
-        }
-        children.push(resultSection);
+      if (warningMessage) {
+        const warning = node("p", "dashboard-notice is-error", warningMessage);
+        warning.setAttribute("role", "alert");
+        const retry = node("button", "dashboard-button secondary", "Coba muat lagi");
+        retry.type = "button";
+        retry.addEventListener("click", () => void load(), { signal });
+        children.push(warning, retry);
+      }
+      if (selectedId) {
+        const record = records.find(item => item.id === selectedId);
+        if (record) children.push(renderPreview(record));
       } else {
-        const featured = featuredRecords();
-        const featuredSection = node("section", "template-featured");
-        const featuredHeading = node("div", "template-featured__heading");
-        featuredHeading.append(
-          node("h2", "", "Template Pilihan"),
-          node("p", "", "Rekomendasi awal dari berbagai kebutuhan survei.")
-        );
-        featuredSection.appendChild(featuredHeading);
-        if (featured.length) {
-          const list = node("div", "template-featured__grid");
-          featured.forEach(record => list.appendChild(renderTemplateCard(record)));
-          featuredSection.appendChild(list);
+        children.push(renderSearch());
+        if (loading) {
+          children.push(node("p", "dashboard-loading", "Memuat template dari katalog…"));
+        } else if (search.trim()) {
+          const results = filteredRecords();
+          const resultSection = node("section", "template-search-results");
+          resultSection.appendChild(node("h2", "", `${results.length} hasil pencarian`));
+          if (results.length) {
+            const list = node("div", "template-category__items");
+            results.forEach(record => list.appendChild(renderTemplateCard(record, true)));
+            resultSection.appendChild(list);
+          } else {
+            resultSection.appendChild(node("p", "dashboard-empty", "Tidak ada template yang cocok. Coba kata kunci lain."));
+          }
+          children.push(resultSection);
         } else {
-          featuredSection.appendChild(node("p", "dashboard-empty", "Belum ada template yang diterbitkan."));
+          const featured = featuredRecords();
+          const featuredSection = node("section", "template-featured");
+          const featuredHeading = node("div", "template-featured__heading");
+          featuredHeading.append(
+            node("h2", "", "Template Pilihan"),
+            node("p", "", "Rekomendasi awal dari berbagai kebutuhan survei.")
+          );
+          featuredSection.appendChild(featuredHeading);
+          if (featured.length) {
+            const list = node("div", "template-featured__grid");
+            featured.forEach(record => list.appendChild(renderTemplateCard(record)));
+            featuredSection.appendChild(list);
+          } else {
+            featuredSection.appendChild(node("p", "dashboard-empty", "Belum ada template yang diterbitkan."));
+          }
+          children.push(featuredSection, renderCategories());
         }
-        children.push(featuredSection, renderCategories());
       }
     }
     root.replaceChildren(...children);
@@ -424,21 +444,54 @@ export function mountExamples(root, options = {}) {
   async function load() {
     loading = true;
     errorMessage = "";
+    warningMessage = "";
     render();
     try {
       if (!OnlineApi.isConfigured()) throw new Error("Katalog template membutuhkan koneksi Supabase.");
       const templates = await OnlineApi.listPublishedMasterTemplates();
-      const published = templates.filter(template =>
-        template.status === "published" && template.current_version_id
-      );
-      records = await Promise.all(published.map(async template => {
-        const config = await OnlineApi.getMasterTemplateVersion(
-          template.id,
-          template.current_version_id
-        );
-        validateConfig(config);
+      const published = templates.filter(template => template.status === "published");
+      const issues = [];
+      const versionIds = [];
+      published.forEach(template => {
+        if (!template.current_version_id) {
+          const error = new Error(`Master ${template.code} tidak memiliki versi aktif.`);
+          error.code = "MASTER_ACTIVE_VERSION_POINTER_MISSING";
+          console.error(`Gagal memuat versi aktif Master ${template.code}:`, error);
+          issues.push({ code: template.code, reason: "versi aktif tidak ditemukan" });
+        } else {
+          versionIds.push(template.current_version_id);
+        }
+      });
+      const versions = await OnlineApi.getMasterTemplateVersionsByIds(versionIds);
+      const versionsById = new Map(versions.map(version => [version.id, version]));
+      records = [];
+      published.forEach(template => {
+        if (!template.current_version_id) return;
+        const version = versionsById.get(template.current_version_id);
+        if (!version) {
+          const error = new Error(`Versi aktif Master ${template.code} tidak ditemukan.`);
+          error.code = "MASTER_ACTIVE_VERSION_MISSING";
+          console.error(`Gagal memuat versi aktif Master ${template.code}:`, error);
+          issues.push({ code: template.code, reason: "versi aktif tidak ditemukan" });
+          return;
+        }
+        if (version.template_id !== template.id) {
+          const error = new Error(`Versi aktif Master ${template.code} tidak cocok dengan Master.`);
+          error.code = "MASTER_ACTIVE_VERSION_MISMATCH";
+          console.error(`Relasi versi aktif Master ${template.code} tidak cocok:`, error);
+          issues.push({ code: template.code, reason: "versi aktif tidak cocok dengan Master" });
+          return;
+        }
+        try {
+          validateConfig(version.config);
+        } catch (error) {
+          console.error(`Config Master ${template.code} tidak valid:`, error);
+          issues.push({ code: template.code, reason: "konfigurasi Builder tidak valid" });
+          return;
+        }
+        const config = version.config;
         const categoryId = categoryIdFor(template);
-        return {
+        records.push({
           id: template.id,
           title: template.name,
           categoryId,
@@ -447,9 +500,19 @@ export function mountExamples(root, options = {}) {
           complexity: complexityName(template.complexity),
           thumbnailUrl: template.thumbnail_url || "",
           config
-        };
-      }));
+        });
+      });
+      if (issues.length) {
+        warningMessage = `${issues.length} Master tidak dapat ditampilkan: ${
+          issues.map(issue => `${issue.code} (${issue.reason})`).join(", ")
+        }.`;
+        if (!records.length) {
+          errorMessage = warningMessage;
+          warningMessage = "";
+        }
+      }
     } catch (error) {
+      console.error("Gagal memuat katalog template:", error);
       errorMessage = OnlineApi.authMessage(error, "general");
       records = [];
     } finally {
