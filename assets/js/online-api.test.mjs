@@ -144,6 +144,55 @@ test("public survey and response use the exposed survei RPC schema", async () =>
   assert.equal(requests[1].options.headers["Content-Profile"], "survei");
 });
 
+test("public submit errors are human-readable and mark uncertain outcomes", async () => {
+  globalThis.fetch = async () => response({
+    code: "P0002",
+    message: "raw database details"
+  }, 404);
+  await assert.rejects(
+    OnlineApi.submitResponse("test-survey", versionId, {}),
+    error => error.message.includes("Survei mungkin telah ditutup") && error.uncertain === false
+  );
+
+  globalThis.fetch = async () => { throw new TypeError("Failed to fetch"); };
+  await assert.rejects(
+    OnlineApi.submitResponse("test-survey", versionId, {}),
+    error => error.message === "Koneksi bermasalah. Periksa internet Anda dan coba kembali." &&
+      error.uncertain === true
+  );
+});
+
+test("workspace organization reads surface network failure instead of hanging", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    throw new TypeError("Failed to fetch");
+  };
+  await OnlineApi.signIn("tester@example.test", "password");
+  await assert.rejects(
+    OnlineApi.listOrganizations(),
+    error => error.message === "Koneksi bermasalah. Periksa internet Anda dan coba kembali."
+  );
+});
+
+test("workspace requests can timeout instead of loading indefinitely", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    await new Promise((resolve, reject) => {
+      options.signal?.addEventListener("abort", () => reject(new Error("aborted")), { once: true });
+    });
+    return response([]);
+  };
+  await OnlineApi.signIn("tester@example.test", "password");
+  await assert.rejects(
+    OnlineApi.listOrganizations().catch(error => {
+      throw error;
+    }),
+    error => error.code === "NETWORK_TIMEOUT" && /batas waktu/.test(error.message)
+  );
+});
+
 test("authenticated project reads and draft writes use survei profile headers", async () => {
   globalThis.fetch = async (url, options) => {
     const request = { url: String(url), options };
@@ -211,6 +260,127 @@ test("publication saves the draft, invokes publish_survey, and reads trigger-gen
   assert.equal(publishCall.options.headers["Accept-Profile"], "survei");
   assert.equal(result.slug, "test-draft-33333333");
   assert.equal(result.versionId, versionId);
+});
+
+test("blocks online publication when WhatsApp follow-up is enabled without server validation", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    return response([]);
+  };
+  await OnlineApi.signIn("tester@example.test", "password");
+  await assert.rejects(
+    OnlineApi.publishSurvey({
+      surveyId,
+      survey: { title: "Test survey", category: "academic" },
+      respondentExperience: { whatsappFollowUp: { enabled: true } }
+    }, organizationId),
+    /Publikasi dengan tindak lanjut WhatsApp belum diaktifkan/
+  );
+  assert.equal(requests.some(request => request.url.includes("/rpc/publish_survey")), false);
+  assert.equal(requests.some(request => request.url.endsWith("/rest/v1/surveys")), false);
+});
+
+test("project summaries compare draft content with the active snapshot", async () => {
+  const secondSurveyId = "66666666-6666-4666-8666-666666666666";
+  const secondVersionId = "77777777-7777-4777-8777-777777777777";
+  const publishedConfig = {
+    schemaVersion: 2,
+    surveyId,
+    slug: "",
+    survey: { title: "Test survey", category: "academic" },
+    questions: [{ questionId: "q1", title: "Question" }],
+    publication: { latestPublishedVersionId: "", latestPublishedAt: "" }
+  };
+  const updatedDraft = structuredClone(publishedConfig);
+  updatedDraft.survey.title = "Updated draft";
+  const secondDraft = {
+    ...structuredClone(publishedConfig),
+    surveyId: secondSurveyId,
+    slug: "second-survey",
+    publication: { latestPublishedVersionId: secondVersionId, latestPublishedAt: "2026-12-17T00:00:00Z" },
+    respondentExperience: {
+      opening: { enabled: true, purpose: "", estimatedMinutes: "", privacy: "" },
+      thankYou: {
+        enabled: true,
+        title: "Terima kasih atas partisipasi Anda!",
+        message: "Jawaban Anda berhasil kami terima. Masukan yang Anda berikan sangat berarti bagi kami dan akan membantu proses evaluasi serta perbaikan ke depannya. Terima kasih telah meluangkan waktu untuk berpartisipasi.",
+        websiteUrl: "",
+        websiteButtonLabel: "Kembali ke website"
+      },
+      whatsappFollowUp: {
+        enabled: false,
+        purpose: "Pesan terima kasih atau informasi tindak lanjut terkait survei ini.",
+        consentText: "Saya bersedia menerima ucapan terima kasih atau informasi tindak lanjut melalui WhatsApp.",
+        message: "Terima kasih telah berpartisipasi. Jawaban Anda sangat membantu kami.",
+        phoneRequired: false
+      }
+    }
+  };
+  const secondSnapshot = {
+    ...structuredClone(secondDraft),
+    slug: "",
+    publication: { latestPublishedVersionId: "", latestPublishedAt: "" }
+  };
+  delete secondSnapshot.respondentExperience;
+
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/surveys?")) {
+      return response([
+        {
+          id: surveyId,
+          title: updatedDraft.survey.title,
+          category: "academic",
+          status: "published",
+          public_slug: "test-survey",
+          updated_at: "2026-12-18T00:00:00Z",
+          latest_published_version_id: versionId,
+          organization_id: organizationId,
+          draft_config: updatedDraft
+        },
+        {
+          id: secondSurveyId,
+          title: secondDraft.survey.title,
+          category: "academic",
+          status: "published",
+          public_slug: "second-survey",
+          updated_at: "2026-12-18T00:00:00Z",
+          latest_published_version_id: secondVersionId,
+          organization_id: organizationId,
+          draft_config: secondDraft
+        }
+      ]);
+    }
+    if (request.url.includes("/rest/v1/survey_versions?")) {
+      return response([
+        {
+          id: versionId,
+          version_number: 3,
+          published_at: "2026-12-15T00:00:00Z",
+          snapshot: publishedConfig
+        },
+        {
+          id: secondVersionId,
+          version_number: 1,
+          published_at: "2026-12-16T00:00:00Z",
+          snapshot: secondSnapshot
+        }
+      ]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const surveys = await OnlineApi.listSurveys(organizationId);
+  assert.equal(surveys[0].hasDraftChanges, true);
+  assert.equal(surveys[0].latestVersionNumber, 3);
+  assert.equal(surveys[1].hasDraftChanges, false);
+  assert.equal(surveys[1].latestVersionNumber, 1);
+  const versionRequest = requests.find(request => request.url.includes("/rest/v1/survey_versions?"));
+  assert.match(versionRequest.url, /id=in/);
 });
 
 test("password recovery callback restores the session for password update", async () => {
@@ -317,6 +487,119 @@ test("response records include the real publication snapshot for question labels
   assert.equal(rows[0].snapshot.questions[0].title, "Apakah survei ini jelas?");
   const versionRequest = requests.find(request => request.url.includes("/rest/v1/survey_versions?"));
   assert.match(versionRequest.url, /snapshot/);
+});
+
+test("paged responses apply date and ID filters and retain each response's publication snapshot", async () => {
+  const responseId = "55555555-5555-4555-8555-555555555555";
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/responses?")) {
+      return response([0, 1, 2].map(index => ({
+        id: responseId,
+        survey_id: surveyId,
+        survey_version_id: versionId,
+        answers: { "question-1": "Ya" },
+        submitted_at: "2026-12-15T10:00:00Z"
+      })));
+    }
+    if (request.url.includes("/rest/v1/survey_versions?")) {
+      return response([{
+        id: versionId,
+        version_number: 4,
+        snapshot: { questions: [{ questionId: "question-1", title: "Label versi empat" }] }
+      }]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const page = await OnlineApi.listResponsesPage(surveyId, {
+    pageSize: 2,
+    offset: 10,
+    fromDate: "2026-12-01",
+    toDate: "2026-12-31",
+    responseId
+  });
+  assert.equal(page.items.length, 2);
+  assert.equal(page.hasMore, true);
+  assert.equal(page.items[0].snapshot.questions[0].title, "Label versi empat");
+  const request = requests.find(item => item.url.includes("/rest/v1/responses?"));
+  const query = new URL(request.url).searchParams;
+  assert.equal(query.get("limit"), "3");
+  assert.equal(query.get("survey_id"), `eq.${surveyId}`);
+  assert.equal(query.get("id"), `eq.${responseId}`);
+  assert.equal(query.get("select"), "id,survey_id,survey_version_id,answers,submitted_at");
+  assert.doesNotMatch(query.get("select"), /verified_identity_hash|access_token_id/);
+  assert.match(query.get("submitted_at"), /^gte\./);
+  assert.match(query.get("and"), /^\(submitted_at\.lt\./);
+  assert.equal(request.options.headers.Range, "10-12");
+  assert.equal(request.options.headers["Accept-Profile"], "survei");
+});
+
+test("paged responses reject invalid ranges and surface server access errors", async () => {
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes("/auth/v1/token?")) return response(sessionResponse());
+    return response({ message: "Access denied" }, 403);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  await assert.rejects(
+    OnlineApi.listResponsesPage(surveyId, { fromDate: "2026-02-30" }),
+    /tanggal kalender yang valid/
+  );
+  await assert.rejects(
+    OnlineApi.listResponsesPage(surveyId, { fromDate: "2026-12-20", toDate: "2026-12-01" }),
+    /Tanggal mulai tidak boleh setelah tanggal akhir/
+  );
+  await assert.rejects(
+    OnlineApi.listResponsesPage(surveyId, { responseId: "not-a-uuid" }),
+    /ID respons harus berupa UUID/
+  );
+  await assert.rejects(
+    OnlineApi.listResponsesPage(surveyId, {}),
+    /Access denied/
+  );
+});
+
+test("full response export walks every server page", async () => {
+  const responseRow = index => ({
+    id: `55555555-5555-4555-8555-${String(index).padStart(12, "0")}`,
+    survey_id: surveyId,
+    survey_version_id: versionId,
+    answers: { "question-1": "Ya" },
+    submitted_at: "2026-12-15T10:00:00Z"
+  });
+  let pageRequest = 0;
+  globalThis.fetch = async (url, options) => {
+    const request = { url: String(url), options };
+    requests.push(request);
+    if (request.url.includes("/auth/v1/token?")) return response(sessionResponse());
+    if (request.url.includes("/rest/v1/responses?")) {
+      pageRequest += 1;
+      return response(pageRequest === 1
+        ? Array.from({ length: 101 }, (_, index) => responseRow(index + 1))
+        : [responseRow(101), responseRow(102)]);
+    }
+    if (request.url.includes("/rest/v1/survey_versions?")) {
+      return response([{
+        id: versionId,
+        version_number: 1,
+        snapshot: { questions: [{ questionId: "question-1", title: "Label" }] }
+      }]);
+    }
+    return response([]);
+  };
+
+  await OnlineApi.signIn("tester@example.test", "password");
+  const all = await OnlineApi.listAllResponses(surveyId, { fromDate: "2026-12-15" });
+  assert.equal(all.length, 102);
+  assert.equal(pageRequest, 2);
+  const pageRequests = requests.filter(item => item.url.includes("/rest/v1/responses?"));
+  assert.equal(new URL(pageRequests[0].url).searchParams.get("limit"), "101");
+  assert.equal(pageRequests[1].options.headers.Range, "100-200");
 });
 
 test("dashboard response counts use an exact server count and retain available account name", async () => {

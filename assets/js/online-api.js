@@ -9,7 +9,10 @@ const LOGIN_FAILED = "Email atau kata sandi tidak sesuai. Periksa kembali dan co
 const EMAIL_REGISTERED = "Email ini sudah terdaftar. Silakan masuk atau gunakan fitur Lupa Kata Sandi.";
 const PASSWORD_INVALID = "Kata sandi belum memenuhi ketentuan keamanan.";
 const NETWORK_ERROR = "Koneksi bermasalah. Periksa internet Anda dan coba kembali.";
+export const ONLINE_REQUEST_TIMEOUT_MS = 8000;
 const SESSION_EXPIRED = "Sesi Anda telah berakhir. Silakan masuk kembali.";
+const WHATSAPP_VALIDATION_REQUIRED =
+  "Publikasi dengan tindak lanjut WhatsApp belum diaktifkan. RPC aktif belum memvalidasi persetujuan dan nomor di server.";
 const SUPER_ADMIN_RPC_UNAVAILABLE =
   "Verifikasi Super Admin tidak tersedia: layanan tidak menemukan RPC is_survey_super_admin pada schema survei. Periksa fungsi RPC dan paparan schema Supabase. Akses Control Center tetap dibatasi.";
 const SURVEY_BANNER_BUCKET = "survey-banners";
@@ -21,6 +24,23 @@ const SURVEY_BANNER_MIME_TYPES = Object.freeze({
   "image/gif": "gif"
 });
 const SURVEY_BANNER_MAX_FILE_SIZE = 5 * 1024 * 1024;
+const DEFAULT_RESPONDENT_EXPERIENCE = {
+  opening: { enabled: true, purpose: "", estimatedMinutes: "", privacy: "" },
+  thankYou: {
+    enabled: true,
+    title: "Terima kasih atas partisipasi Anda!",
+    message: "Jawaban Anda berhasil kami terima. Masukan yang Anda berikan sangat berarti bagi kami dan akan membantu proses evaluasi serta perbaikan ke depannya. Terima kasih telah meluangkan waktu untuk berpartisipasi.",
+    websiteUrl: "",
+    websiteButtonLabel: "Kembali ke website"
+  },
+  whatsappFollowUp: {
+    enabled: false,
+    purpose: "Pesan terima kasih atau informasi tindak lanjut terkait survei ini.",
+    consentText: "Saya bersedia menerima ucapan terima kasih atau informasi tindak lanjut melalui WhatsApp.",
+    message: "Terima kasih telah berpartisipasi. Jawaban Anda sangat membantu kami.",
+    phoneRequired: false
+  }
+};
 const SURVEY_BANNER_SELECT = "id,name,category,description,image_path,image_url,source,owner_id,is_active,created_at,updated_at";
 
 function settings() {
@@ -121,26 +141,55 @@ async function send(path, options) {
   if (request.range) headers.Range = request.range;
   if (request.headers) Object.assign(headers, request.headers);
 
-  const response = await fetch(url + path, {
-    method,
-    headers,
-    body: request.rawBody !== undefined
-      ? request.rawBody
-      : request.body === undefined ? undefined : JSON.stringify(request.body)
-  });
-  const payload = await responseBody(response);
-  if (!response.ok) {
-    const error = new Error(errorMessage(payload, `Permintaan gagal (${response.status}).`));
-    error.status = response.status;
+  const timeoutMs = Number.isFinite(request.timeoutMs) && request.timeoutMs > 0
+    ? request.timeoutMs
+    : ONLINE_REQUEST_TIMEOUT_MS;
+  let timeoutId = null;
+  try {
+    const response = await Promise.race([
+      fetch(url + path, {
+        method,
+        headers,
+        body: request.rawBody !== undefined
+          ? request.rawBody
+          : request.body === undefined ? undefined : JSON.stringify(request.body)
+      }),
+      new Promise((resolve, reject) => {
+        timeoutId = setTimeout(() => {
+          const timeoutError = new Error(
+            `Permintaan melewati batas waktu ${Math.round(timeoutMs / 1000)} detik. Periksa koneksi dan coba lagi.`
+          );
+          timeoutError.code = "NETWORK_TIMEOUT";
+          timeoutError.status = 408;
+          reject(timeoutError);
+        }, timeoutMs);
+      })
+    ]);
+    if (timeoutId) clearTimeout(timeoutId);
+    const payload = await responseBody(response);
+    if (!response.ok) {
+      const error = new Error(errorMessage(payload, `Permintaan gagal (${response.status}).`));
+      error.status = response.status;
+      if (payload && typeof payload === "object" && typeof payload.code === "string") {
+        error.code = payload.code;
+      }
+      throw error;
+    }
+    if (request.includeCount) {
+      const contentRange = response.headers?.get("content-range") || "";
+      const match = contentRange.match(/\/(\d+)$/);
+      if (!match) throw new Error("Server tidak mengirim jumlah respons yang valid.");
+      return { data: payload, count: Number(match[1]) };
+    }
+    return payload;
+  } catch (error) {
+    if (timeoutId) clearTimeout(timeoutId);
+    if (error?.code === "NETWORK_TIMEOUT") throw error;
+    if (error instanceof TypeError || error?.name === "TypeError") {
+      throw new Error(NETWORK_ERROR, { cause: error });
+    }
     throw error;
   }
-  if (request.includeCount) {
-    const contentRange = response.headers?.get("content-range") || "";
-    const match = contentRange.match(/\/(\d+)$/);
-    if (!match) throw new Error("Server tidak mengirim jumlah respons yang valid.");
-    return { data: payload, count: Number(match[1]) };
-  }
-  return payload;
 }
 
 function authPath(path, query) {
@@ -229,6 +278,8 @@ function requireEmail(value) {
 function authErrorMessage(error, flow) {
   const message = error && typeof error.message === "string" ? error.message.toLowerCase() : "";
   if (error?.code === "SUPER_ADMIN_RPC_UNAVAILABLE") return SUPER_ADMIN_RPC_UNAVAILABLE;
+  if (error?.code === "WHATSAPP_VALIDATION_REQUIRED") return WHATSAPP_VALIDATION_REQUIRED;
+  if (error?.code === "NETWORK_TIMEOUT") return error.message;
   if (/failed to fetch|network|load failed|fetch failed|internet/.test(message) ||
       error instanceof TypeError && !error.status) return NETWORK_ERROR;
   if (error && error.status >= 500) return NETWORK_ERROR;
@@ -253,12 +304,86 @@ function authErrorMessage(error, flow) {
   return "Terjadi kendala pada layanan. Coba kembali beberapa saat lagi.";
 }
 
+function publicSurveyErrorMessage(error, phase) {
+  const code = typeof error?.code === "string" ? error.code : "";
+  const status = Number(error?.status) || 0;
+  const message = error && typeof error.message === "string" ? error.message.toLowerCase() : "";
+  if (/failed to fetch|network|load failed|fetch failed|internet/.test(message) ||
+      error instanceof TypeError && !status || status >= 500) return NETWORK_ERROR;
+  if (code === "P0002" || status === 404) {
+    return phase === "submit"
+      ? "Survei mungkin telah ditutup atau diperbarui. Jawaban belum tersimpan; muat ulang tautan survei."
+      : "Survei tidak ditemukan atau belum tersedia untuk diisi.";
+  }
+  if (code === "57014" || status === 429) {
+    return "Terlalu banyak percobaan pengiriman. Tunggu sebentar sebelum mencoba lagi.";
+  }
+  if (code === "55000") return "Survei saat ini tidak dapat menerima jawaban.";
+  if (code === "22023" || status === 422) {
+    return "Jawaban belum dapat disimpan. Periksa kembali isian survei.";
+  }
+  if (phase === "submit" && status >= 400 && status < 500) {
+    return "Jawaban belum dapat dikirim. Periksa kembali isian atau muat ulang tautan survei.";
+  }
+  return phase === "submit"
+    ? "Jawaban belum dapat dikirim."
+    : "Survei belum dapat dimuat. Periksa tautan dan coba muat ulang.";
+}
+
+function publicSubmissionError(error, uncertain) {
+  const result = new Error(publicSurveyErrorMessage(error, "submit"));
+  result.status = error?.status;
+  result.code = error?.code;
+  result.uncertain = uncertain;
+  return result;
+}
+
 async function surveyRowsById(surveyId, session) {
   return selectRows("surveys", {
     select: "id,public_slug,status,latest_published_version_id",
     id: `eq.${surveyId}`,
     limit: "1"
   }, session);
+}
+
+function canonicalSurveyConfig(config) {
+  if (!config || typeof config !== "object" || Array.isArray(config)) return null;
+  const content = { ...config };
+  delete content.slug;
+  delete content.publication;
+  const incomingExperience = content.respondentExperience &&
+    typeof content.respondentExperience === "object" &&
+    !Array.isArray(content.respondentExperience)
+    ? content.respondentExperience
+    : {};
+  const normalizedExperience = { ...incomingExperience };
+  for (const [section, defaults] of Object.entries(DEFAULT_RESPONDENT_EXPERIENCE)) {
+    const incoming = incomingExperience[section] &&
+      typeof incomingExperience[section] === "object" &&
+      !Array.isArray(incomingExperience[section])
+      ? incomingExperience[section]
+      : {};
+    normalizedExperience[section] = { ...defaults, ...incoming };
+  }
+  content.respondentExperience = normalizedExperience;
+
+  function canonicalize(value) {
+    if (Array.isArray(value)) return value.map(canonicalize);
+    if (!value || typeof value !== "object") return value;
+    return Object.fromEntries(
+      Object.keys(value).sort().map(key => [key, canonicalize(value[key])])
+    );
+  }
+
+  return JSON.stringify(canonicalize(content));
+}
+
+function draftDiffersFromSnapshot(draft, snapshot) {
+  const canonicalDraft = canonicalSurveyConfig(draft);
+  const canonicalSnapshot = canonicalSurveyConfig(snapshot);
+  return canonicalDraft === null || canonicalSnapshot === null
+    ? null
+    : canonicalDraft !== canonicalSnapshot;
 }
 
 async function hasMasterTemplateAdminAccess(session) {
@@ -439,6 +564,45 @@ async function surveyBannerFileType(file) {
   return extension;
 }
 
+function responsePageOptions(options) {
+  const source = options || {};
+  const pageSize = source.pageSize === undefined ? 20 : source.pageSize;
+  const offset = source.offset === undefined ? 0 : source.offset;
+  if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 100) {
+    throw new Error("Ukuran halaman respons harus antara 1 dan 100.");
+  }
+  if (!Number.isSafeInteger(offset) || offset < 0) {
+    throw new Error("Posisi halaman respons tidak valid.");
+  }
+  const query = {};
+  const fromDate = typeof source.fromDate === "string" ? source.fromDate.trim() : "";
+  const toDate = typeof source.toDate === "string" ? source.toDate.trim() : "";
+  const parseDate = (value, label) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      throw new Error(`${label} harus menggunakan format tanggal yang valid.`);
+    }
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+      throw new Error(`${label} harus menggunakan tanggal kalender yang valid.`);
+    }
+    return date;
+  };
+  if (fromDate) {
+    query.submitted_at = `gte.${parseDate(fromDate, "Tanggal mulai").toISOString()}`;
+  }
+  if (toDate) {
+    const end = parseDate(toDate, "Tanggal akhir");
+    end.setDate(end.getDate() + 1);
+    query.and = `(submitted_at.lt.${end.toISOString()})`;
+  }
+  if (fromDate && toDate && fromDate > toDate) {
+    throw new Error("Tanggal mulai tidak boleh setelah tanggal akhir.");
+  }
+  if (source.responseId) query.id = `eq.${requireUuid(source.responseId, "ID respons")}`;
+  return { pageSize, offset, query };
+}
+
 export const OnlineApi = Object.freeze({
   isValidEmail(email) {
     return typeof email === "string" && EMAIL_PATTERN.test(email.trim());
@@ -446,6 +610,10 @@ export const OnlineApi = Object.freeze({
 
   authMessage(error, flow) {
     return authErrorMessage(error, flow);
+  },
+
+  publicSurveyErrorMessage(error, phase) {
+    return publicSurveyErrorMessage(error, phase || "load");
   },
 
   isConfigured() {
@@ -1103,6 +1271,11 @@ export const OnlineApi = Object.freeze({
   },
 
   async publishSurvey(config, organizationId) {
+    if (config?.respondentExperience?.whatsappFollowUp?.enabled === true) {
+      const error = new Error(WHATSAPP_VALIDATION_REQUIRED);
+      error.code = "WHATSAPP_VALIDATION_REQUIRED";
+      throw error;
+    }
     const session = await requireSession();
     const surveyId = requireUuid(config?.surveyId, "ID survei");
     await this.saveSurveyDraft(config, organizationId);
@@ -1136,20 +1309,90 @@ export const OnlineApi = Object.freeze({
     const session = await requireSession();
     const orgId = requireUuid(organizationId, "ID organisasi");
     const rows = await selectRows("surveys", {
-      select: "id,title,status,public_slug,updated_at,latest_published_version_id,organization_id",
+      select: "id,title,description,category,status,public_slug,updated_at,latest_published_version_id,organization_id,draft_config",
       organization_id: `eq.${orgId}`,
       order: "updated_at.desc"
     }, session);
-    return rows.map(row => ({
-      id: row.id,
-      title: row.title,
-      status: row.status,
-      slug: row.public_slug,
-      published: row.status === "published",
-      updatedAt: row.updated_at,
-      latestPublishedVersionId: row.latest_published_version_id,
-      organizationId: row.organization_id
-    }));
+
+    const versionIds = Array.from(new Set(rows
+      .map(row => row.latest_published_version_id)
+      .filter(id => typeof id === "string" && UUID_PATTERN.test(id))));
+    const versions = versionIds.length
+      ? await selectRows("survey_versions", {
+        select: "id,version_number,published_at,snapshot",
+        id: `in.(${versionIds.join(",")})`
+      }, session)
+      : [];
+    const versionsById = new Map(versions.map(version => [version.id, version]));
+
+    return rows.map(row => {
+      const version = versionsById.get(row.latest_published_version_id);
+      return {
+        id: row.id,
+        title: row.title,
+        description: row.description,
+        category: row.category,
+        status: row.status,
+        slug: row.public_slug,
+        published: row.status === "published",
+        updatedAt: row.updated_at,
+        latestPublishedVersionId: row.latest_published_version_id,
+        latestVersionNumber: version?.version_number ?? null,
+        publishedAt: version?.published_at ?? null,
+        draftConfig: row.draft_config,
+        hasDraftChanges: row.status === "draft"
+          ? false
+          : version
+            ? draftDiffersFromSnapshot(row.draft_config, version.snapshot)
+            : null,
+        organizationId: row.organization_id
+      };
+    });
+  },
+
+  async getSurveyWorkspace(surveyId) {
+    const session = await requireSession();
+    const id = requireUuid(surveyId, "ID survei");
+    const [survey] = await selectRows("surveys", {
+      select: "id,title,description,category,status,public_slug,updated_at,organization_id,draft_config,latest_published_version_id",
+      id: `eq.${id}`,
+      limit: "1"
+    }, session);
+    if (!survey) throw new Error("Survei tidak ditemukan atau Anda tidak memiliki akses.");
+    const versions = await selectRows("survey_versions", {
+      select: "id,survey_id,version_number,published_at,snapshot",
+      survey_id: `eq.${id}`,
+      order: "version_number.asc"
+    }, session);
+    const latestVersion = versions.find(version =>
+      version.id === survey.latest_published_version_id
+    ) || null;
+
+    return {
+      id: survey.id,
+      title: survey.title,
+      description: survey.description,
+      category: survey.category,
+      status: survey.status,
+      slug: survey.public_slug,
+      updatedAt: survey.updated_at,
+      organizationId: survey.organization_id,
+      draftConfig: survey.draft_config,
+      latestPublishedVersionId: survey.latest_published_version_id,
+      latestVersionNumber: latestVersion?.version_number ?? null,
+      publishedAt: latestVersion?.published_at ?? null,
+      hasDraftChanges: survey.status === "draft"
+        ? false
+        : latestVersion
+          ? draftDiffersFromSnapshot(survey.draft_config, latestVersion.snapshot)
+          : null,
+      versions: versions.map(version => ({
+        id: version.id,
+        versionNumber: version.version_number,
+        publishedAt: version.published_at,
+        snapshot: version.snapshot
+      }))
+    };
   },
 
   async listResponses(surveyId) {
@@ -1178,6 +1421,67 @@ export const OnlineApi = Object.freeze({
     }));
   },
 
+  async listResponsesPage(surveyId, options) {
+    const session = await requireSession();
+    const id = requireUuid(surveyId, "ID survei");
+    const { pageSize, offset, query } = responsePageOptions(options);
+    const responseRows = await send(restPath("responses", {
+      select: "id,survey_id,survey_version_id,answers,submitted_at",
+      survey_id: `eq.${id}`,
+      ...query,
+      order: "submitted_at.desc,id.desc",
+      limit: String(pageSize + 1)
+    }), {
+      profile: SCHEMA,
+      session,
+      range: `${offset}-${offset + pageSize}`
+    });
+    if (!Array.isArray(responseRows)) throw new Error("Respons daftar respons tidak valid.");
+    const hasMore = responseRows.length > pageSize;
+    const responses = responseRows.slice(0, pageSize);
+    const versionIds = Array.from(new Set(responses.map(item =>
+      requireUuid(item.survey_version_id, "ID versi survei")
+    )));
+    if (!versionIds.length) return { items: [], hasMore: false, offset, pageSize };
+    const versions = await selectRows("survey_versions", {
+      select: "id,version_number,snapshot",
+      id: `in.(${versionIds.join(",")})`
+    }, session);
+    const versionById = new Map(versions.map(version => [version.id, version]));
+    return {
+      items: responses.map(response => {
+        const version = versionById.get(response.survey_version_id);
+        return {
+          ...response,
+          version_number: version?.version_number ?? null,
+          snapshot: version?.snapshot ?? null
+        };
+      }),
+      hasMore,
+      offset,
+      pageSize
+    };
+  },
+
+  async listAllResponses(surveyId, filters) {
+    const all = [];
+    let offset = 0;
+    let page;
+    do {
+      page = await OnlineApi.listResponsesPage(surveyId, {
+        ...(filters || {}),
+        offset,
+        pageSize: 100
+      });
+      if (page.hasMore && page.items.length === 0) {
+        throw new Error("Respons halaman berikutnya tidak tersedia. Muat ulang dan coba lagi.");
+      }
+      all.push(...page.items);
+      offset += page.items.length;
+    } while (page.hasMore);
+    return all;
+  },
+
   async countResponses(surveyId) {
     const session = await requireSession();
     const id = requireUuid(surveyId, "ID survei");
@@ -1200,7 +1504,10 @@ export const OnlineApi = Object.freeze({
     const publicSlug = requireText(slug, "Slug survei");
     const result = await rpc("get_public_survey", { p_public_slug: publicSlug });
     if (!result || typeof result !== "object" || !result.snapshot || typeof result.snapshot !== "object") {
-      throw new Error("Survei publik tidak ditemukan atau respons server tidak valid.");
+      const error = new Error("Survei publik tidak ditemukan atau respons server tidak valid.");
+      error.status = 404;
+      error.code = "P0002";
+      throw error;
     }
     return {
       surveyId: result.survey_id,
@@ -1216,11 +1523,24 @@ export const OnlineApi = Object.freeze({
     if (!answers || typeof answers !== "object" || Array.isArray(answers)) {
       throw new Error("Jawaban survei tidak valid.");
     }
-    const responseId = await rpc("submit_public_response", {
-      p_public_slug: requireText(slug, "Slug survei"),
-      p_survey_version_id: requireUuid(versionId, "ID versi survei"),
-      p_answers: answers
-    });
-    return { responseId: requireUuid(responseId, "ID respons"), submitted: true };
+    const publicSlug = requireText(slug, "Slug survei");
+    const publishedVersionId = requireUuid(versionId, "ID versi survei");
+    try {
+      const responseId = await rpc("submit_public_response", {
+        p_public_slug: publicSlug,
+        p_survey_version_id: publishedVersionId,
+        p_answers: answers
+      });
+      try {
+        return { responseId: requireUuid(responseId, "ID respons"), submitted: true };
+      } catch (error) {
+        throw publicSubmissionError(error, true);
+      }
+    } catch (error) {
+      if (error?.uncertain) throw error;
+      const status = Number(error?.status) || 0;
+      const uncertain = status === 0 || status >= 500;
+      throw publicSubmissionError(error, uncertain);
+    }
   }
 });

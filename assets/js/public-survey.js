@@ -26,11 +26,21 @@ export async function mountPublicSurvey(root, slug) {
   root.setAttribute("aria-live", "polite");
   addText(root, "p", "public-survey__loading", "Memuat survei…");
 
-  const published = await OnlineApi.getPublicSurvey(slug);
+  let published;
+  try {
+    published = await OnlineApi.getPublicSurvey(slug);
+  } catch (error) {
+    throw new Error(OnlineApi.publicSurveyErrorMessage(error, "load"));
+  }
   if (!published || !published.config || typeof published.versionId !== "string") {
-    throw new Error("Respons survei publik tidak valid.");
+    throw new Error("Survei belum dapat ditampilkan karena data publikasinya tidak valid.");
   }
   const config = published.config;
+  try {
+    window.SurveiRenderer.validate(config);
+  } catch {
+    throw new Error("Survei belum dapat ditampilkan karena konfigurasi publikasinya belum valid.");
+  }
   const bannerUrl = config.assets.bannerImageUrl || config.assets.bannerImage;
   document.title = `${config.survey.title} — Survei App`;
   setMeta("og:title", config.openGraph.title || config.survey.title);

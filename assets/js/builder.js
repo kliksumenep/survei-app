@@ -164,6 +164,10 @@ export async function mount(root) {
         if (destroyed) throw new Error("Builder sudah ditutup.");
         return instance.createProjectFromMaster(source);
       },
+      openOnlineSurvey(project) {
+        if (destroyed) throw new Error("Builder sudah ditutup.");
+        return instance.openOnlineSurvey(project);
+      },
       destroy() {
         if (destroyed) return;
         destroyed = true;
@@ -241,6 +245,28 @@ function createInstance(root) {
       description: "",
       image: ""
     };
+    const DEFAULT_RESPONDENT_EXPERIENCE = {
+      opening:{
+        enabled:true,
+        purpose:"",
+        estimatedMinutes:"",
+        privacy:""
+      },
+      thankYou:{
+        enabled:true,
+        title:"Terima kasih atas partisipasi Anda!",
+        message:"Jawaban Anda berhasil kami terima. Masukan yang Anda berikan sangat berarti bagi kami dan akan membantu proses evaluasi serta perbaikan ke depannya. Terima kasih telah meluangkan waktu untuk berpartisipasi.",
+        websiteUrl:"",
+        websiteButtonLabel:"Kembali ke website"
+      },
+      whatsappFollowUp:{
+        enabled:false,
+        purpose:"Pesan terima kasih atau informasi tindak lanjut terkait survei ini.",
+        consentText:"Saya bersedia menerima ucapan terima kasih atau informasi tindak lanjut melalui WhatsApp.",
+        message:"Terima kasih telah berpartisipasi. Jawaban Anda sangat membantu kami.",
+        phoneRequired:false
+      }
+    };
     const SURVEY_FIELD_PATHS = {
       category:["survey","category"],
       title:["survey","title"],
@@ -259,7 +285,21 @@ function createInstance(root) {
       organizerLogo:["assets","organizerLogo"],
       openGraphTitle:["openGraph","title"],
       openGraphDescription:["openGraph","description"],
-      openGraphImage:["openGraph","image"]
+      openGraphImage:["openGraph","image"],
+      openingEnabled:["respondentExperience","opening","enabled"],
+      openingPurpose:["respondentExperience","opening","purpose"],
+      openingEstimatedMinutes:["respondentExperience","opening","estimatedMinutes"],
+      openingPrivacy:["respondentExperience","opening","privacy"],
+      thankYouEnabled:["respondentExperience","thankYou","enabled"],
+      thankYouTitle:["respondentExperience","thankYou","title"],
+      thankYouMessage:["respondentExperience","thankYou","message"],
+      thankYouWebsiteUrl:["respondentExperience","thankYou","websiteUrl"],
+      thankYouWebsiteButtonLabel:["respondentExperience","thankYou","websiteButtonLabel"],
+      whatsappFollowUpEnabled:["respondentExperience","whatsappFollowUp","enabled"],
+      whatsappFollowUpPurpose:["respondentExperience","whatsappFollowUp","purpose"],
+      whatsappFollowUpConsentText:["respondentExperience","whatsappFollowUp","consentText"],
+      whatsappFollowUpMessage:["respondentExperience","whatsappFollowUp","message"],
+      whatsappFollowUpPhoneRequired:["respondentExperience","whatsappFollowUp","phoneRequired"]
     };
 
     const MASTER_QUESTIONS = [
@@ -545,6 +585,35 @@ function createInstance(root) {
         latestPublishedVersionId:String(incomingPublication.latestPublishedVersionId || ""),
         latestPublishedAt:String(incomingPublication.latestPublishedAt || "")
       };
+      const incomingExperience = source.respondentExperience === undefined
+        ? {}
+        : source.respondentExperience;
+      if (!isRecord(incomingExperience)) {
+        throw new Error("respondentExperience harus berupa objek.");
+      }
+      const respondentExperience = {};
+      for (const [section, defaults] of Object.entries(DEFAULT_RESPONDENT_EXPERIENCE)) {
+        const incoming = incomingExperience[section] === undefined
+          ? {}
+          : incomingExperience[section];
+        if (!isRecord(incoming)) {
+          throw new Error("respondentExperience." + section + " harus berupa objek.");
+        }
+        respondentExperience[section] = {...clone(defaults), ...incoming};
+        for (const [key, defaultValue] of Object.entries(defaults)) {
+          const value = respondentExperience[section][key];
+          if (typeof defaultValue === "boolean" && typeof value !== "boolean") {
+            throw new Error("respondentExperience." + section + "." + key + " harus berupa boolean.");
+          }
+          if (typeof defaultValue === "string") {
+            respondentExperience[section][key] = String(value ?? "");
+          }
+        }
+      }
+      if (respondentExperience.opening.estimatedMinutes &&
+          !/^[1-9]\d{0,2}$/.test(respondentExperience.opening.estimatedMinutes)) {
+        throw new Error("Estimasi waktu pengisian harus berupa angka menit yang positif.");
+      }
       const questions = source.questions.map(normalizeQuestion);
       const questionIds = new Set();
       for (const question of questions) {
@@ -561,7 +630,8 @@ function createInstance(root) {
         assets,
         questions,
         publication,
-        openGraph
+        openGraph,
+        respondentExperience
       };
     }
 
@@ -1246,6 +1316,39 @@ function createInstance(root) {
         </section>
 
         <section class="settings-card full">
+          <h3>Halaman pembuka</h3>
+          <label class="toggle-line"><input type="checkbox" data-survey-field="openingEnabled" ${config.respondentExperience.opening.enabled ? "checked" : ""}><span>Tampilkan halaman pembuka sebelum pertanyaan</span></label>
+          <p class="help">Jika dinonaktifkan, responden langsung melihat pertanyaan dan pernyataan persetujuan tetap ditampilkan.</p>
+          <div class="field"><label for="opening-purpose">Tujuan survei</label><textarea id="opening-purpose" data-survey-field="openingPurpose">${escapeHTML(config.respondentExperience.opening.purpose)}</textarea></div>
+          <div class="form-grid">
+            <div class="field"><label for="opening-estimated-minutes">Estimasi waktu (menit)</label><input id="opening-estimated-minutes" type="number" min="1" max="999" step="1" data-survey-field="openingEstimatedMinutes" value="${escapeHTML(config.respondentExperience.opening.estimatedMinutes)}"></div>
+            <div class="field span-2"><label for="opening-privacy">Privasi / penggunaan data</label><textarea id="opening-privacy" data-survey-field="openingPrivacy">${escapeHTML(config.respondentExperience.opening.privacy)}</textarea></div>
+          </div>
+        </section>
+
+        <section class="settings-card full">
+          <h3>Halaman setelah pengiriman</h3>
+          <label class="toggle-line"><input type="checkbox" data-survey-field="thankYouEnabled" ${config.respondentExperience.thankYou.enabled ? "checked" : ""}><span>Tampilkan pesan terima kasih khusus</span></label>
+          <p class="help">Konfirmasi bahwa jawaban berhasil diterima akan tetap tampil untuk mencegah responden mengirim ulang.</p>
+          <div class="field"><label for="thank-you-title">Judul ucapan terima kasih</label><input id="thank-you-title" type="text" data-survey-field="thankYouTitle" value="${escapeHTML(config.respondentExperience.thankYou.title)}"></div>
+          <div class="field"><label for="thank-you-message">Pesan penutup</label><textarea id="thank-you-message" data-survey-field="thankYouMessage">${escapeHTML(config.respondentExperience.thankYou.message)}</textarea></div>
+          <div class="form-grid">
+            <div class="field"><label for="thank-you-website-url">Website penyelenggara (opsional)</label><input id="thank-you-website-url" type="url" data-survey-field="thankYouWebsiteUrl" value="${escapeHTML(config.respondentExperience.thankYou.websiteUrl)}"></div>
+            <div class="field"><label for="thank-you-website-label">Label tombol website</label><input id="thank-you-website-label" type="text" data-survey-field="thankYouWebsiteButtonLabel" value="${escapeHTML(config.respondentExperience.thankYou.websiteButtonLabel)}"></div>
+          </div>
+        </section>
+
+        <section class="settings-card full">
+          <h3>Tindak lanjut WhatsApp</h3>
+          <p class="help">Nonaktif secara default. Nomor hanya diminta setelah responden mencentang persetujuan terpisah. Fitur ini tidak mengirim pesan otomatis. Publikasi online akan diblokir sampai RPC aktif memvalidasi persetujuan dan nomor di server.</p>
+          <label class="toggle-line"><input type="checkbox" data-survey-field="whatsappFollowUpEnabled" ${config.respondentExperience.whatsappFollowUp.enabled ? "checked" : ""}><span>Minta persetujuan tindak lanjut WhatsApp</span></label>
+          <div class="field"><label for="whatsapp-follow-up-purpose">Tujuan pengumpulan nomor</label><textarea id="whatsapp-follow-up-purpose" data-survey-field="whatsappFollowUpPurpose">${escapeHTML(config.respondentExperience.whatsappFollowUp.purpose)}</textarea></div>
+          <div class="field"><label for="whatsapp-follow-up-consent">Teks persetujuan WhatsApp</label><textarea id="whatsapp-follow-up-consent" data-survey-field="whatsappFollowUpConsentText">${escapeHTML(config.respondentExperience.whatsappFollowUp.consentText)}</textarea></div>
+          <div class="field"><label for="whatsapp-follow-up-message">Pesan WhatsApp yang direncanakan</label><textarea id="whatsapp-follow-up-message" data-survey-field="whatsappFollowUpMessage">${escapeHTML(config.respondentExperience.whatsappFollowUp.message)}</textarea></div>
+          <label class="toggle-line"><input type="checkbox" data-survey-field="whatsappFollowUpPhoneRequired" ${config.respondentExperience.whatsappFollowUp.phoneRequired ? "checked" : ""}><span>Nomor wajib jika responden menyetujui</span></label>
+        </section>
+
+        <section class="settings-card full">
           <h3>Pengaturan pengumpulan jawaban</h3>
           <p class="help">Jawaban tersimpan dan jumlahnya hanya ditampilkan setelah survei tersimpan online. Pengaturan anonimitas dan batas respons mengikuti layanan online; belum dapat diubah dari sini.</p>
         </section>
@@ -1469,6 +1572,93 @@ function createInstance(root) {
       return record.surveyId;
     }
 
+    async function openOnlineSurvey(project) {
+      if (!isRecord(project) || typeof project.id !== "string" ||
+          project.draftConfig?.surveyId !== project.id ||
+          !Array.isArray(project.versions)) {
+        throw new Error("Data proyek online tidak valid.");
+      }
+
+      const user = await OnlineApi.getUser();
+      if (!user) throw new Error("Masuk untuk mengedit survei online.");
+      const organizations = await OnlineApi.listOrganizations();
+      const organization = organizations.find(item => item.id === project.organizationId);
+      if (!organization) throw new Error("Organisasi proyek tidak tersedia untuk akun ini.");
+
+      const remoteDraft = normalizeConfig(project.draftConfig);
+      remoteDraft.slug = project.slug || remoteDraft.slug || "";
+      remoteDraft.publication = {
+        latestPublishedVersionId:project.latestPublishedVersionId || "",
+        latestPublishedAt:String(project.publishedAt || "")
+      };
+      const remoteVersions = project.versions.map(version => {
+        const config = clone(version.snapshot);
+        config.surveyId = project.id;
+        config.slug = project.slug || config.slug || "";
+        config.publication = {
+          latestPublishedVersionId:version.id,
+          latestPublishedAt:String(version.publishedAt || "")
+        };
+        return normalizeVersion({
+          versionId:version.id,
+          versionNumber:version.versionNumber,
+          publishedAt:version.publishedAt,
+          config
+        },0,project.id);
+      });
+
+      if (saveTimer) {
+        window.clearTimeout(saveTimer);
+        saveTimer = 0;
+        persistState(false);
+      }
+
+      let record = appState.surveys.find(item => item.surveyId === project.id);
+      let localDraftDiffers = false;
+      if (record) {
+        const withoutPublicationMetadata = config => {
+          const content = clone(config);
+          delete content.slug;
+          delete content.publication;
+          const sortKeys = value => {
+            if (Array.isArray(value)) return value.map(sortKeys);
+            if (!isRecord(value)) return value;
+            return Object.fromEntries(
+              Object.keys(value).sort().map(key => [key, sortKeys(value[key])])
+            );
+          };
+          return JSON.stringify(sortKeys(content));
+        };
+        localDraftDiffers = withoutPublicationMetadata(record.draft) !==
+          withoutPublicationMetadata(remoteDraft);
+        record.draft.slug = remoteDraft.slug;
+        record.draft.publication = remoteDraft.publication;
+        record.publishedVersions = remoteVersions;
+      } else {
+        record = {
+          surveyId:project.id,
+          draft:remoteDraft,
+          publishedVersions:remoteVersions
+        };
+        appState.surveys.push(record);
+      }
+
+      onlineUser = user;
+      onlineOrganizations = organizations;
+      activeOrganizationId = project.organizationId;
+      appState.activeSurveyId = project.id;
+      selectedQuestionId = "";
+      renderOnlineAccount();
+      renderAdmin();
+      renderTabs("questions");
+      persistState(false);
+      if (localDraftDiffers) {
+        showToast("Draft lokal berbeda dari draft online. Perubahan lokal dipertahankan; gunakan Simpan Draft Online setelah meninjau.", true);
+      } else {
+        showToast("Proyek online siap diedit. Simpan Draft Online untuk menyimpan perubahan ke organisasi.");
+      }
+    }
+
     function defaultForType(type) {
       const question = createQuestion({type,title:"Pertanyaan baru"});
       return question;
@@ -1592,7 +1782,9 @@ function createInstance(root) {
       path.slice(0,-1).forEach(key => { owner = owner[key]; });
       owner[path[path.length - 1]] = field === "criteria"
         ? target.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
-        : target.value;
+        : target.type === "checkbox"
+          ? target.checked
+          : target.value;
       refreshHeader();
       scheduleSave();
     }
@@ -2468,6 +2660,7 @@ function createInstance(root) {
 
     return {
       createProjectFromMaster,
+      openOnlineSurvey,
       destroy() {
         window.clearTimeout(toastTimer);
         if (saveTimer) {

@@ -47,6 +47,10 @@ test("rejects oversized answer payloads before question validation", () => {
     () => validateAnswers(config, { "fx-akademik-age": "x".repeat(65_537) }),
     error => error instanceof HttpError && error.status === 413 && error.code === "answers_too_large"
   );
+  assert.throws(
+    () => validateAnswers(config, { "fx-akademik-age": "é".repeat(33_000) }),
+    error => error instanceof HttpError && error.status === 413 && error.code === "answers_too_large"
+  );
 });
 
 test("returns explicit HTTP errors for wrong methods and oversized bodies", async () => {

@@ -1,6 +1,9 @@
 README.md
 .env.example
-Dokumen
+Dokumen/*
+!Dokumen/Master-Demo/
+Dokumen/Master-Demo/*
+!Dokumen/Master-Demo/surveiapp_100_responden_sintetis.json
 mockup
 archive
 docs

@@ -67,6 +67,32 @@
     }
   };
 
+  const DEFAULT_RESPONDENT_EXPERIENCE = {
+    opening: {
+      enabled: true,
+      purpose: "",
+      estimatedMinutes: "",
+      privacy: ""
+    },
+    thankYou: {
+      enabled: true,
+      title: "Terima kasih atas partisipasi Anda!",
+      message: "Jawaban Anda berhasil kami terima. Masukan yang Anda berikan sangat berarti bagi kami dan akan membantu proses evaluasi serta perbaikan ke depannya. Terima kasih telah meluangkan waktu untuk berpartisipasi.",
+      websiteUrl: "",
+      websiteButtonLabel: "Kembali ke website"
+    },
+    whatsappFollowUp: {
+      enabled: false,
+      purpose: "Pesan terima kasih atau informasi tindak lanjut terkait survei ini.",
+      consentText: "Saya bersedia menerima ucapan terima kasih atau informasi tindak lanjut melalui WhatsApp.",
+      message: "Terima kasih telah berpartisipasi. Jawaban Anda sangat membantu kami.",
+      phoneRequired: false
+    }
+  };
+
+  const FOLLOW_UP_ANSWER_KEY = "__surveiApp";
+  const SURVEY_CONSENT_ERROR_KEY = "__surveyConsent";
+
   const STYLE = `
     .srr-survey{--srr-ink:#183247;--srr-muted:#617386;--srr-border:#d8e1e9;--srr-brand:#146c94;--srr-soft:#f4f8fb;max-width:820px;margin:0 auto;padding:16px;color:var(--srr-ink);font-family:inherit;font-size:16px;line-height:1.5}
     .srr-survey *{box-sizing:border-box}
@@ -116,6 +142,12 @@
     .srr-file-name{overflow-wrap:anywhere;color:var(--srr-muted)}
     .srr-consent{display:flex;align-items:flex-start;gap:9px;margin-top:18px}
     .srr-consent input{margin-top:5px}
+    .srr-intro-detail{padding:10px 12px;border-left:3px solid #146c94;background:#f4f8fb}
+    .srr-follow-up{margin:16px 0;padding:14px;border:1px solid var(--srr-border);border-radius:10px;background:#fbfcfe}
+    .srr-follow-up h2{margin:0;font-size:1.05rem}
+    .srr-follow-up__phone[hidden]{display:none}
+    .srr-notice{margin:10px 0;padding:12px;border:1px solid #ecd8a7;border-radius:9px;background:#fff9e9;color:#654d16}
+    .srr-actions a{text-align:center;text-decoration:none}
     .srr-success-mark{font-size:2rem;color:#137547}
     @media(max-width:520px){.srr-survey{padding:10px}.srr-card,.srr-question,.srr-review-item{padding:14px}.srr-ranking-row{grid-template-columns:1fr}.srr-actions .srr-button{flex:1 1 100%}}
   `;
@@ -124,6 +156,18 @@
 
   function isRecord(value) {
     return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function safeWebsiteUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+      const url = new URL(value.trim());
+      return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password
+        ? url.href
+        : "";
+    } catch {
+      return "";
+    }
   }
 
   function cloneJson(value) {
@@ -307,6 +351,49 @@
     });
   }
 
+  function respondentExperienceSettings(source) {
+    if (source === undefined) return cloneJson(DEFAULT_RESPONDENT_EXPERIENCE);
+    if (!isRecord(source)) throw makeError("respondentExperience harus berupa objek.");
+
+    const result = {};
+    for (const section of Object.keys(DEFAULT_RESPONDENT_EXPERIENCE)) {
+      const defaults = DEFAULT_RESPONDENT_EXPERIENCE[section];
+      const incoming = source[section] === undefined ? {} : source[section];
+      if (!isRecord(incoming)) {
+        throw makeError("respondentExperience." + section + " harus berupa objek.");
+      }
+      result[section] = { ...defaults, ...incoming };
+      for (const [key, defaultValue] of Object.entries(defaults)) {
+        if (section === "thankYou" && key === "websiteUrl" && result[section][key] === null) {
+          result[section][key] = "";
+        }
+        if (typeof result[section][key] !== typeof defaultValue) {
+          throw makeError("respondentExperience." + section + "." + key + " memiliki tipe yang tidak valid.");
+        }
+      }
+    }
+    const estimate = result.opening.estimatedMinutes;
+    if (estimate !== "" && (!/^\d{1,3}$/.test(estimate) || Number(estimate) < 1)) {
+      throw makeError("Estimasi waktu harus berupa angka menit yang positif.");
+    }
+    const websiteUrl = result.thankYou.websiteUrl.trim();
+    if (websiteUrl) {
+      let website;
+      try {
+        website = new URL(websiteUrl);
+      } catch {
+        throw makeError("Tautan website penyelenggara tidak valid.");
+      }
+      if (!["http:", "https:"].includes(website.protocol) || website.username || website.password) {
+        throw makeError("Tautan website penyelenggara harus menggunakan HTTP atau HTTPS.");
+      }
+      result.thankYou.websiteUrl = website.href;
+    } else {
+      result.thankYou.websiteUrl = "";
+    }
+    return result;
+  }
+
   function adaptV2(config) {
     if (!isRecord(config) || config.schemaVersion !== 2) {
       throw makeError("Konfigurasi v2 harus memiliki schemaVersion 2.");
@@ -335,6 +422,7 @@
     validateStringFields(openGraph, ["title", "description", "image"], "openGraph");
     const publication = requireRecordField(config, "publication", "Konfigurasi v2");
     validateStringFields(publication, ["latestPublishedVersionId", "latestPublishedAt"], "publication");
+    const respondentExperience = respondentExperienceSettings(config.respondentExperience);
     if (!Array.isArray(config.questions)) throw makeError("Konfigurasi v2 harus memiliki daftar questions.");
 
     const ids = new Set();
@@ -364,11 +452,20 @@
       validateQuestionSettings(question);
       return question;
     });
+    if (respondentExperience.whatsappFollowUp.enabled &&
+        questions.some(question => question.questionId === FOLLOW_UP_ANSWER_KEY)) {
+      throw makeError("questionId __surveiApp dipakai untuk metadata tindak lanjut dan tidak boleh menjadi ID pertanyaan.");
+    }
+    if (!respondentExperience.opening.enabled &&
+        questions.some(question => question.questionId === SURVEY_CONSENT_ERROR_KEY)) {
+      throw makeError("questionId __surveyConsent dicadangkan untuk validasi persetujuan responden.");
+    }
 
     return {
       surveyId: config.surveyId,
       survey: config.survey,
       organizer: config.organizer,
+      respondentExperience,
       questions,
       format: "v2"
     };
@@ -444,6 +541,7 @@
         criteria: Array.isArray(legacySurvey.criteria) ? legacySurvey.criteria : [],
         consent: String(legacySurvey.consent || "Saya bersedia berpartisipasi.")
       },
+      respondentExperience: cloneJson(DEFAULT_RESPONDENT_EXPERIENCE),
       organizer: isRecord(config.organizer) ? config.organizer : { name: "" },
       questions,
       format: "legacy"
@@ -513,7 +611,10 @@
     const empty = !hasAnswer(question, value);
     const errors = [];
     if (empty) {
-      if (question.required) errors.push(errorFor(question, "required", "Pertanyaan ini wajib dijawab."));
+      if (question.required) {
+        errors.push(errorFor(question, "required",
+          "Pertanyaan ini belum dijawab. Silakan lengkapi sebelum mengirim survei."));
+      }
       return { questionId: question.questionId, empty: true, valid: errors.length === 0, errors };
     }
 
@@ -644,13 +745,34 @@
     return { questionId: question.questionId, empty: false, valid: errors.length === 0, errors };
   }
 
+  function isValidWhatsAppNumber(value) {
+    if (typeof value !== "string" || !value.trim() ||
+        value.length > 32 ||
+        !/^\+?[\d\s().-]+$/.test(value.trim())) return false;
+    const digits = value.replace(/\D/g, "");
+    return digits.length >= 8 && digits.length <= 15;
+  }
+
   function validateAnswers(config, answers, options) {
     const adapted = adaptConfig(config, options || {});
     if (!isRecord(answers)) throw makeError("Jawaban harus berupa objek questionId-ke-jawaban.");
+    if (new TextEncoder().encode(JSON.stringify(answers)).length > 64 * 1024) {
+      return {
+        valid: false,
+        errors: [{
+          questionId: "__payload",
+          code: "payload_too_large",
+          message: "Jawaban terlalu panjang. Ringkas isian sebelum mengirim survei."
+        }],
+        results: []
+      };
+    }
 
     const questionIds = new Set(adapted.questions.map(question => question.questionId));
+    const followUpEnabled = adapted.respondentExperience.whatsappFollowUp.enabled;
     const errors = Object.keys(answers)
-      .filter(questionId => !questionIds.has(questionId))
+      .filter(questionId => !questionIds.has(questionId) &&
+        !(followUpEnabled && questionId === FOLLOW_UP_ANSWER_KEY))
       .map(questionId => ({
         questionId,
         code: "unknown_question",
@@ -663,6 +785,44 @@
         : emptyAnswer(question)
     ));
     results.forEach(result => errors.push(...result.errors));
+
+    if (followUpEnabled) {
+    const value = answers[FOLLOW_UP_ANSWER_KEY];
+    const followUp = isRecord(value) ? value.whatsappFollowUp : null;
+    if (!isRecord(value) || Object.keys(value).length !== 1 ||
+        !isRecord(followUp) ||
+        Object.keys(followUp).some(key => !["consented", "phone"].includes(key)) ||
+        typeof followUp.consented !== "boolean" ||
+        typeof followUp.phone !== "string") {
+      errors.push({
+        questionId: FOLLOW_UP_ANSWER_KEY,
+        code: "invalid_follow_up",
+        message: "Persetujuan dan nomor WhatsApp tidak valid."
+      });
+    } else if (!followUp.consented && followUp.phone !== "") {
+      errors.push({
+        questionId: FOLLOW_UP_ANSWER_KEY,
+        code: "phone_without_consent",
+        message: "Nomor WhatsApp hanya dapat disimpan jika Anda menyetujui tindak lanjut."
+      });
+    } else if (followUp.consented && followUp.phone &&
+        !isValidWhatsAppNumber(followUp.phone)) {
+      errors.push({
+        questionId: FOLLOW_UP_ANSWER_KEY,
+        code: "invalid_follow_up_phone",
+        message: "Masukkan nomor WhatsApp yang valid."
+      });
+    } else if (followUp.consented &&
+        adapted.respondentExperience.whatsappFollowUp.phoneRequired &&
+        !followUp.phone.trim()) {
+      errors.push({
+        questionId: FOLLOW_UP_ANSWER_KEY,
+        code: "required_follow_up_phone",
+        message: "Nomor WhatsApp diperlukan setelah Anda menyetujui tindak lanjut."
+      });
+    }
+    }
+
     return { valid: errors.length === 0, errors, results };
   }
 
@@ -958,6 +1118,7 @@
         if (question.type === "datetimeupload") question.settings.allowUpload = false;
       });
     }
+    const respondentExperience = adapted.respondentExperience;
     if (mountedRoots.has(root)) mountedRoots.get(root).destroy();
     const doc = root.ownerDocument;
     const style = makeElement(doc, "style");
@@ -967,8 +1128,10 @@
     const answers = Object.create(null);
     adapted.questions.forEach(question => { answers[question.questionId] = emptyAnswer(question); });
 
-    let screen = "intro";
+    let screen = respondentExperience.opening.enabled ? "intro" : "questions";
     let consentChecked = false;
+    let followUpConsentChecked = false;
+    let followUpPhone = "";
     let reviewAttempted = false;
     let editingFromReview = false;
     let submitPending = false;
@@ -982,9 +1145,31 @@
     }
 
     function validateAll() {
-      const results = adapted.questions.map(question => validateQuestion(question, currentAnswer(question)));
-      const errors = results.flatMap(result => result.errors);
+      const result = validateAnswers(config, getAnswerPayload(), settings);
+      if (!respondentExperience.opening.enabled && !consentChecked) {
+        result.errors.push({
+          questionId: SURVEY_CONSENT_ERROR_KEY,
+          code: "survey_consent_required",
+          message: "Mohon setujui pernyataan partisipasi sebelum mengirim jawaban."
+        });
+        result.valid = false;
+      }
+      const results = result.results;
+      const errors = result.errors;
       return { valid: errors.length === 0, errors, results };
+    }
+
+    function getAnswerPayload() {
+      const result = cloneJson(answers);
+      if (respondentExperience.whatsappFollowUp.enabled) {
+        result[FOLLOW_UP_ANSWER_KEY] = {
+          whatsappFollowUp: {
+            consented: followUpConsentChecked,
+            phone: followUpConsentChecked ? followUpPhone.trim() : ""
+          }
+        };
+      }
+      return result;
     }
 
     function updateStarSelection(article, index) {
@@ -1034,7 +1219,19 @@
       section.appendChild(makeElement(doc, "p", "srr-muted", adapted.organizer.name || ""));
       section.appendChild(makeElement(doc, "h1", "", adapted.survey.title || "Survei"));
       if (adapted.survey.description) section.appendChild(makeElement(doc, "p", "srr-muted", adapted.survey.description));
+      if (respondentExperience.opening.purpose) {
+        section.appendChild(makeElement(doc, "p", "srr-intro-detail",
+          "Tujuan survei: " + respondentExperience.opening.purpose));
+      }
+      if (respondentExperience.opening.estimatedMinutes) {
+        section.appendChild(makeElement(doc, "p", "srr-intro-detail",
+          "Estimasi waktu pengisian: " + respondentExperience.opening.estimatedMinutes + " menit."));
+      }
       if (adapted.survey.surveyInfo) section.appendChild(makeElement(doc, "p", "", adapted.survey.surveyInfo));
+      if (respondentExperience.opening.privacy) {
+        section.appendChild(makeElement(doc, "p", "srr-intro-detail",
+          "Privasi dan penggunaan data: " + respondentExperience.opening.privacy));
+      }
       if (adapted.survey.criteria && adapted.survey.criteria.length) {
         section.appendChild(makeElement(doc, "h2", "", "Kriteria responden"));
         const list = doc.createElement("ul");
@@ -1059,10 +1256,73 @@
       app.replaceChildren(section);
     }
 
+    function renderSurveyConsent(section) {
+      const consent = makeElement(doc, "label", "srr-consent");
+      const input = doc.createElement("input");
+      input.type = "checkbox";
+      input.checked = consentChecked;
+      input.dataset.action = "survey-consent";
+      consent.appendChild(input);
+      consent.appendChild(makeElement(doc, "span", "",
+        adapted.survey.consent || "Saya bersedia berpartisipasi."));
+      section.appendChild(consent);
+      const error = makeElement(doc, "p", "srr-error");
+      error.dataset.surveyConsentError = "";
+      error.setAttribute("aria-live", "polite");
+      section.appendChild(error);
+    }
+
+    function renderWhatsAppFollowUp(section) {
+      const followUp = respondentExperience.whatsappFollowUp;
+      if (!followUp.enabled) return;
+      const card = makeElement(doc, "section", "srr-follow-up");
+      card.appendChild(makeElement(doc, "h2", "", "Tindak lanjut melalui WhatsApp (opsional)"));
+      if (followUp.purpose) card.appendChild(makeElement(doc, "p", "srr-muted", followUp.purpose));
+      if (followUp.message) {
+        card.appendChild(makeElement(doc, "p", "srr-muted",
+          "Pesan yang direncanakan (belum dikirim otomatis): " + followUp.message));
+      }
+      const consent = makeElement(doc, "label", "srr-consent");
+      const checkbox = doc.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = followUpConsentChecked;
+      checkbox.dataset.action = "follow-up-consent";
+      consent.appendChild(checkbox);
+      consent.appendChild(makeElement(doc, "span", "",
+        followUp.consentText || DEFAULT_RESPONDENT_EXPERIENCE.whatsappFollowUp.consentText));
+      card.appendChild(consent);
+
+      const phoneField = makeElement(doc, "label", "srr-field srr-follow-up__phone");
+      phoneField.hidden = !followUpConsentChecked;
+      phoneField.appendChild(makeElement(doc, "span", "",
+        followUp.phoneRequired ? "Nomor WhatsApp (wajib setelah menyetujui)" : "Nomor WhatsApp (opsional)"));
+      const phone = doc.createElement("input");
+      phone.type = "tel";
+      phone.className = "srr-control";
+      phone.name = "follow-up-phone";
+      phone.autocomplete = "tel";
+      phone.inputMode = "tel";
+      phone.maxLength = 32;
+      phone.value = followUpPhone;
+      phone.dataset.action = "follow-up-phone";
+      phone.setAttribute("aria-label", "Nomor WhatsApp");
+      phoneField.appendChild(phone);
+      card.appendChild(phoneField);
+      const error = makeElement(doc, "p", "srr-error");
+      error.dataset.followUpError = "";
+      error.setAttribute("aria-live", "polite");
+      card.appendChild(error);
+      section.appendChild(card);
+    }
+
     function renderQuestionScreen() {
       const section = makeElement(doc, "section", "srr-card");
       section.appendChild(makeElement(doc, "p", "srr-muted", "Pengisian kuesioner"));
       section.appendChild(makeElement(doc, "h1", "", adapted.survey.title || "Pertanyaan survei"));
+      if (!respondentExperience.opening.enabled && adapted.survey.description) {
+        section.appendChild(makeElement(doc, "p", "srr-muted", adapted.survey.description));
+      }
+      if (!respondentExperience.opening.enabled) renderSurveyConsent(section);
 
       const progress = getProgress();
       const progressHead = makeElement(doc, "div", "srr-progress-head");
@@ -1104,6 +1364,7 @@
         list.appendChild(article);
       });
       section.appendChild(list);
+      renderWhatsAppFollowUp(section);
 
       const formError = makeElement(doc, "p", "srr-error");
       formError.dataset.formError = "";
@@ -1138,6 +1399,17 @@
         item.appendChild(edit);
         section.appendChild(item);
       });
+      if (respondentExperience.whatsappFollowUp.enabled) {
+        const submittedAnswers = getAnswerPayload();
+        const followUp = isRecord(submittedAnswers[FOLLOW_UP_ANSWER_KEY])
+          ? submittedAnswers[FOLLOW_UP_ANSWER_KEY].whatsappFollowUp
+          : null;
+        const summary = followUp?.consented
+          ? "Menyetujui tindak lanjut WhatsApp" +
+            (followUp.phone ? ` · ${followUp.phone}` : " · nomor tidak diberikan")
+          : "Tidak menyetujui tindak lanjut WhatsApp";
+        section.appendChild(makeElement(doc, "p", "srr-muted", summary));
+      }
       const actions = makeElement(doc, "div", "srr-actions");
       actions.appendChild(makeButton(doc, "Kembali ke pertanyaan", "edit-all", true));
       const submit = makeButton(
@@ -1164,18 +1436,46 @@
     function renderThanks() {
       const section = makeElement(doc, "section", "srr-card");
       section.appendChild(makeElement(doc, "p", "srr-success-mark", "✓"));
-      section.appendChild(makeElement(doc, "h1", "", "Terima kasih!"));
-      section.appendChild(makeElement(
-        doc,
-        "p",
-        "",
-        settings.onSubmit
-          ? "Jawaban Anda berhasil dikirim dan disimpan."
-          : "Simulasi selesai. Jawaban tidak dikirim ke server dan tidak disimpan."
-      ));
+      if (settings.onSubmit) {
+        const thankYou = respondentExperience.thankYou;
+        section.appendChild(makeElement(doc, "h1", "",
+          thankYou.enabled
+            ? thankYou.title || DEFAULT_RESPONDENT_EXPERIENCE.thankYou.title
+            : "Jawaban berhasil diterima"));
+        section.appendChild(makeElement(doc, "p", "",
+          thankYou.enabled
+            ? thankYou.message || "Jawaban Anda berhasil kami terima."
+            : "Jawaban Anda berhasil kami terima."));
+      } else {
+        section.appendChild(makeElement(doc, "h1", "", "Terima kasih!"));
+        section.appendChild(makeElement(doc, "p", "",
+          "Simulasi selesai. Jawaban tidak dikirim ke server dan tidak disimpan."));
+      }
       const actions = makeElement(doc, "div", "srr-actions");
-      actions.appendChild(makeButton(doc, "Mulai ulang", "restart", true));
-      section.appendChild(actions);
+      if (!settings.onSubmit) actions.appendChild(makeButton(doc, "Mulai ulang", "restart", true));
+      const websiteUrl = settings.onSubmit
+        ? safeWebsiteUrl(respondentExperience.thankYou.websiteUrl)
+        : "";
+      if (settings.onSubmit && respondentExperience.thankYou.enabled && websiteUrl) {
+        const link = makeElement(doc, "a", "srr-button",
+          respondentExperience.thankYou.websiteButtonLabel || "Kembali ke website");
+        link.href = websiteUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        actions.appendChild(link);
+      }
+      if (actions.children.length) section.appendChild(actions);
+      app.replaceChildren(section);
+    }
+
+    function renderSubmitUncertain() {
+      const section = makeElement(doc, "section", "srr-card");
+      section.appendChild(makeElement(doc, "p", "srr-success-mark", "…"));
+      section.appendChild(makeElement(doc, "h1", "", "Status pengiriman belum dapat dipastikan"));
+      section.appendChild(makeElement(doc, "p", "",
+        "Koneksi terputus saat mengirim jawaban. Kami belum dapat memastikan apakah jawaban sudah tersimpan."));
+      section.appendChild(makeElement(doc, "p", "srr-notice",
+        "Untuk mencegah jawaban ganda, jangan kirim ulang survei ini. Silakan hubungi penyelenggara untuk memastikan statusnya."));
       app.replaceChildren(section);
     }
 
@@ -1184,6 +1484,7 @@
       if (screen === "intro") renderIntro();
       else if (screen === "questions") renderQuestionScreen();
       else if (screen === "review") renderReview();
+      else if (screen === "uncertain") renderSubmitUncertain();
       else renderThanks();
     }
 
@@ -1238,11 +1539,18 @@
         const node = app.querySelector('[data-question-error="' + index + '"]');
         if (node) node.textContent = errorsByIndex.has(index) ? messageForErrors(errorsByIndex.get(index)) : "";
       });
+      const consentError = result.errors.find(error => error.questionId === SURVEY_CONSENT_ERROR_KEY);
+      const consentNode = app.querySelector("[data-survey-consent-error]");
+      if (consentNode) consentNode.textContent = consentError ? consentError.message : "";
+      const followUpErrors = result.errors.filter(error => error.questionId === FOLLOW_UP_ANSWER_KEY);
+      const followUpNode = app.querySelector("[data-follow-up-error]");
+      if (followUpNode) followUpNode.textContent = messageForErrors(followUpErrors);
       const formError = app.querySelector("[data-form-error]");
       if (formError) {
         formError.textContent = result.valid
           ? ""
-          : "Periksa pertanyaan yang belum lengkap atau tidak valid.";
+          : result.errors.find(error => error.code === "payload_too_large")?.message ||
+            "Periksa pertanyaan yang belum lengkap atau tidak valid.";
       }
     }
 
@@ -1290,9 +1598,13 @@
         const firstError = adapted.questions.findIndex(question =>
           result.errors.some(error => error.questionId === question.questionId)
         );
-        const article = firstError >= 0 ? app.querySelector('[data-question-index="' + firstError + '"]') : null;
-        if (article && typeof article.scrollIntoView === "function") {
-          article.scrollIntoView({ behavior: "smooth", block: "center" });
+        const target = firstError >= 0
+          ? app.querySelector('[data-question-index="' + firstError + '"]')
+          : result.errors.some(error => error.questionId === FOLLOW_UP_ANSWER_KEY)
+            ? app.querySelector(".srr-follow-up")
+            : app.querySelector("[data-survey-consent-error]");
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
         }
         return false;
       }
@@ -1304,8 +1616,10 @@
 
     function restart() {
       adapted.questions.forEach(question => { answers[question.questionId] = emptyAnswer(question); });
-      screen = "intro";
+      screen = respondentExperience.opening.enabled ? "intro" : "questions";
       consentChecked = false;
+      followUpConsentChecked = false;
+      followUpPhone = "";
       reviewAttempted = false;
       editingFromReview = false;
       render();
@@ -1341,7 +1655,7 @@
           submitError = "";
           render();
           Promise.resolve()
-            .then(() => settings.onSubmit(cloneJson(answers)))
+            .then(() => settings.onSubmit(getAnswerPayload()))
             .then(() => {
               if (destroyed) return;
               submitPending = false;
@@ -1354,7 +1668,7 @@
               submitError = error && typeof error.message === "string"
                 ? error.message
                 : "Jawaban gagal dikirim. Silakan coba lagi.";
-              screen = "review";
+              screen = error?.uncertain ? "uncertain" : "review";
               render();
             });
         } else {
@@ -1374,10 +1688,31 @@
     }
 
     function onChange(event) {
-      if (event.target && event.target.dataset && event.target.dataset.action === "consent") {
+      if (event.target && event.target.dataset &&
+          ["consent", "survey-consent"].includes(event.target.dataset.action)) {
         consentChecked = Boolean(event.target.checked);
         const begin = app.querySelector('[data-action="begin"]');
         if (begin) begin.disabled = !consentChecked;
+        if (reviewAttempted) updateValidationMessages(validateAll());
+        return;
+      }
+      if (event.target?.dataset?.action === "follow-up-consent") {
+        followUpConsentChecked = Boolean(event.target.checked);
+        if (!followUpConsentChecked) followUpPhone = "";
+        const phoneField = app.querySelector(".srr-follow-up__phone");
+        if (phoneField) phoneField.hidden = !followUpConsentChecked;
+        const phone = app.querySelector('[data-action="follow-up-phone"]');
+        if (phone) phone.value = followUpPhone;
+        if (reviewAttempted) updateValidationMessages(validateAll());
+        return;
+      }
+      updateQuestionFromEvent(event);
+    }
+
+    function onInput(event) {
+      if (event.target?.dataset?.action === "follow-up-phone") {
+        followUpPhone = event.target.value;
+        if (reviewAttempted) updateValidationMessages(validateAll());
         return;
       }
       updateQuestionFromEvent(event);
@@ -1385,12 +1720,12 @@
 
     root.replaceChildren(style, app);
     app.addEventListener("click", onClick);
-    app.addEventListener("input", updateQuestionFromEvent);
+    app.addEventListener("input", onInput);
     app.addEventListener("change", onChange);
 
     const handle = {
       getAnswers() {
-        return cloneJson(answers);
+        return getAnswerPayload();
       },
       getProgress,
       validate() {
@@ -1404,7 +1739,7 @@
         if (destroyed) return;
         destroyed = true;
         app.removeEventListener("click", onClick);
-        app.removeEventListener("input", updateQuestionFromEvent);
+        app.removeEventListener("input", onInput);
         app.removeEventListener("change", onChange);
         if (mountedRoots.get(root) === handle) {
           root.replaceChildren();

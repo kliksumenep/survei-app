@@ -13,7 +13,9 @@ survei-app/
 │   ├── js/config.js      Konfigurasi Supabase publik, menu, dan rute
 │   ├── js/app.js         Router SPA, drawer, active state, dan lazy views
 │   ├── js/builder.js     Builder survei dan integrasi simpan/publikasi online
-│   ├── js/projects.js    Daftar survei dan tampilan respons
+│   ├── js/projects.js    Daftar survei
+│   ├── js/project-workspace.js Workspace proyek dan manajemen respons
+│   ├── js/response-tools.js Format detail dan ekspor CSV respons
 │   ├── js/public-survey.js Halaman responden pada /s/:slug
 │   ├── js/online-api.js  Auth dan pemanggilan Supabase Auth/PostgREST/RPC
 │   └── images/           logo.svg, hero.svg, og-image.png
@@ -90,9 +92,14 @@ Setelah tersambung, setiap push ke `main` di-deploy ke production.
 ## Status modul dan backend
 
 - Builder tetap mendukung draft lokal tanpa login. Simpan permanen, publikasi, daftar proyek, dan respons memerlukan konfigurasi Supabase dan akun yang sudah menjadi anggota organisasi.
-- Halaman Analisis dan Laporan masih placeholder.
-- Upload berkas responden belum aktif. Simpan dan publikasi online memerlukan login dan keanggotaan organisasi; keduanya belum diuji ulang pada verifikasi terbaru karena sesi akun pengujian tidak tersedia.
-- Pembacaan survei publik dan pengiriman respons berhasil diuji pada survei integrasi khusus. Sumber Edge Functions tersimpan di repository, tetapi browser memakai Supabase Auth/PostgREST/RPC langsung dan tidak memanggil fungsi tersebut.
+- Survei Saya menyediakan workspace proyek untuk Ringkasan, Builder, dan Publikasi. Status perubahan draft dibandingkan dengan snapshot aktif; penutupan/pembukaan kembali belum tersedia melalui kontrak backend aktif.
+- Tab Respons pada workspace memuat jumlah tepat dan data online secara berpaginasi, dengan filter tanggal/ID, detail berdasarkan snapshot versi, dan ekspor CSV. Akses respons tetap dibatasi RLS Supabase untuk role owner, admin, dan analyst; metadata internal follow-up WhatsApp tidak ditampilkan.
+- Tab Analisis dan Laporan masih berstatus belum tersedia. Pengujian Stage 5 memakai mock; koneksi baca respons Supabase nyata belum diuji.
+- Halaman responden menggunakan snapshot publikasi dan renderer bersama. Builder mengatur halaman pembuka/terima kasih; pengiriman menahan jawaban saat gagal dan mencegah retry otomatis ketika status koneksi tidak pasti. Upload berkas masih nonaktif.
+- Permintaan follow-up WhatsApp bersifat opt-in terpisah, nonaktif secara default, dan belum mengirim pesan otomatis. Publikasi online diblokir bila opsi ini aktif sampai RPC server memvalidasi consent dan nomor.
+- RPC produksi `submit_public_response` telah diperiksa secara baca-saja: ia memastikan survei berstatus published, versi masih aktif, dan payload berupa object, tetapi belum memvalidasi ID/tipe/required/opsi jawaban terhadap snapshot atau membatasi ukuran payload. Validasi browser bukan pengganti validasi server.
+- Sumber Edge Functions tersedia di repository, tetapi tidak ada Edge Function yang terpasang pada project Supabase saat diperiksa; browser tetap memakai PostgREST/RPC langsung. Perubahan Supabase belum diterapkan.
+- Pembacaan/pengiriman melalui Supabase nyata tidak dijalankan pada verifikasi Stage 4B. Tes Stage ini memakai unit/mock; pengujian browser terautentikasi belum berhasil diselesaikan.
 - Domain, logo final, dan nomor WhatsApp masih sementara.
 
 ## Keamanan

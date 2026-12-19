@@ -8,9 +8,22 @@ function element(tag, className, text) {
 }
 
 function statusLabel(status) {
-  if (status === "published") return "Terbit";
-  if (status === "completed" || status === "finished") return "Selesai";
+  if (status === "published") return "Aktif";
+  if (status === "closed") return "Ditutup";
+  if (status === "archived") return "Arsip";
   return "Draft";
+}
+
+function workspacePath(surveyId, section) {
+  return `#/survei-saya/${encodeURIComponent(surveyId)}/${section}`;
+}
+
+function dateLabel(value) {
+  if (!value) return "Tanggal pembaruan tidak tersedia";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "Tanggal pembaruan tidak tersedia"
+    : `diperbarui ${date.toLocaleString("id-ID")}`;
 }
 
 export async function mountProjects(root) {
@@ -140,20 +153,57 @@ export async function mountProjects(root) {
         surveys.forEach(survey => {
           const card = element("article", "projects-page__survey");
           const copy = element("div");
+          const meta = [
+            survey.category ? ({
+              academic: "Akademik",
+              business: "Bisnis",
+              organization: "Organisasi"
+            }[survey.category] || survey.category) : "Kategori belum tersedia",
+            statusLabel(survey.status),
+            survey.latestVersionNumber
+              ? `versi ${survey.latestVersionNumber}`
+              : survey.status === "draft"
+                ? "belum pernah dipublikasikan"
+                : "versi publikasi belum tersedia",
+            survey.responseCount === null || survey.responseCount === undefined
+              ? "respons tidak tersedia"
+              : `${survey.responseCount} respons`,
+            dateLabel(survey.updatedAt)
+          ];
+          if (survey.status === "published" && survey.hasDraftChanges === true) {
+            meta.splice(2, 0, "Ada Perubahan Draft");
+          } else if (survey.status === "published" && survey.hasDraftChanges === null) {
+            meta.splice(2, 0, "perubahan draft belum dapat dipastikan");
+          }
           copy.append(
             element("strong", "", survey.title || "Survei tanpa judul"),
-            element("small", "", `${statusLabel(survey.status)} · diperbarui ${new Date(survey.updatedAt).toLocaleString("id-ID")}`)
+            element("small", "", meta.join(" · "))
           );
           card.appendChild(copy);
           const actions = element("div", "projects-page__actions");
           const selectedOrganization = organizations.find(item => item.id === selectedOrganizationId);
-          if (survey.published && survey.slug) {
-            const publicLink = element("a", "projects-page__button secondary", "Buka survei");
+          const openProject = element("a", "projects-page__button", "Buka Proyek");
+          openProject.href = workspacePath(survey.id, "ringkasan");
+          actions.appendChild(openProject);
+          if (selectedOrganization && ["owner", "admin", "editor"].includes(selectedOrganization.role)) {
+            const edit = element("a", "projects-page__button secondary", "Edit");
+            edit.href = workspacePath(survey.id, "builder");
+            actions.appendChild(edit);
+          }
+          if (survey.status === "published" && survey.slug) {
+            const publicLink = element("a", "projects-page__button secondary", "Preview");
             publicLink.href = `/s/${encodeURIComponent(survey.slug)}`;
             publicLink.target = "_blank";
             publicLink.rel = "noopener noreferrer";
             actions.appendChild(publicLink);
+          } else if (selectedOrganization && ["owner", "admin", "editor"].includes(selectedOrganization.role)) {
+            const preview = element("a", "projects-page__button secondary", "Buka Builder untuk Preview");
+            preview.href = workspacePath(survey.id, "builder");
+            actions.appendChild(preview);
           }
+          const publicationLink = element("a", "projects-page__button secondary", "Publikasi");
+          publicationLink.href = workspacePath(survey.id, "publikasi");
+          actions.appendChild(publicationLink);
           if (selectedOrganization && ["owner", "admin", "analyst"].includes(selectedOrganization.role)) {
             const responseButton = element("button", "projects-page__button secondary", responsesFor === survey.id ? "Muat ulang respons" : "Lihat respons");
             responseButton.type = "button";
@@ -202,6 +252,13 @@ export async function mountProjects(root) {
     render();
     try {
       surveys = await OnlineApi.listSurveys(selectedOrganizationId);
+      const organization = organizations.find(item => item.id === selectedOrganizationId);
+      if (organization && ["owner", "admin", "analyst"].includes(organization.role)) {
+        const counts = await Promise.all(surveys.map(survey => OnlineApi.countResponses(survey.id)));
+        surveys = surveys.map((survey, index) => ({ ...survey, responseCount: counts[index] }));
+      } else {
+        surveys = surveys.map(survey => ({ ...survey, responseCount: null }));
+      }
       responsesFor = "";
       responses = [];
     } catch (error) {
@@ -245,6 +302,13 @@ export async function mountProjects(root) {
       surveys = selectedOrganizationId
         ? await OnlineApi.listSurveys(selectedOrganizationId)
         : [];
+      const selectedOrganization = organizations.find(item => item.id === selectedOrganizationId);
+      if (selectedOrganization && ["owner", "admin", "analyst"].includes(selectedOrganization.role)) {
+        const counts = await Promise.all(surveys.map(survey => OnlineApi.countResponses(survey.id)));
+        surveys = surveys.map((survey, index) => ({ ...survey, responseCount: counts[index] }));
+      } else {
+        surveys = surveys.map(survey => ({ ...survey, responseCount: null }));
+      }
       responsesFor = "";
       responses = [];
       errorMessage = "";

@@ -1,0 +1,13 @@
+{
+  "name": "survei-app",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "vendor:report": "node scripts/vendor-report-libraries.mjs"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9"
+  }
+}

@@ -15,6 +15,7 @@
   const guidePage = $("#guide-page");
   const createPage = $("#create-page");
   const projectsPage = $("#projects-page");
+  const projectWorkspacePage = $("#project-workspace-page");
   const examplesPage = $("#examples-page");
   const accountPage = $("#account-page");
   const masterAdminPage = $("#master-admin-page");
@@ -45,6 +46,8 @@
   let createCatalogHandle = null;
   let projectsMountPromise = null;
   let projectsHandle = null;
+  let projectWorkspaceMountPromise = null;
+  let projectWorkspaceHandle = null;
   let dashboardMountPromise = null;
   let dashboardHandle = null;
   let examplesMountPromise = null;
@@ -68,6 +71,36 @@
     publicSurveySlug = "";
     publicSurveyRoot.replaceChildren();
     publicSurveyRoot.hidden = true;
+  }
+
+  function loadProjectWorkspace(surveyId, section) {
+    if (projectWorkspaceHandle) {
+      void projectWorkspaceHandle.setRoute(surveyId, section);
+      return;
+    }
+    if (projectWorkspaceMountPromise) {
+      void projectWorkspaceMountPromise.then(handle => handle.setRoute(surveyId, section));
+      return;
+    }
+    projectWorkspacePage.replaceChildren();
+    projectWorkspaceMountPromise = import("./project-workspace.js")
+      .then(module => module.mountProjectWorkspace(projectWorkspacePage, surveyId, section))
+      .then(handle => {
+        projectWorkspaceHandle = handle;
+        if (resolveCurrentRoute().view !== "project-workspace") handle.suspend();
+        return handle;
+      })
+      .catch(error => {
+        console.error("Workspace proyek gagal dimuat.", error);
+        const status = document.createElement("p");
+        status.className = "project-workspace__notice is-error";
+        status.setAttribute("role", "alert");
+        status.textContent = "Workspace proyek gagal dimuat: " + error.message;
+        projectWorkspacePage.replaceChildren(status);
+        projectWorkspaceMountPromise = null;
+        throw error;
+      });
+    void projectWorkspaceMountPromise.catch(() => {});
   }
 
   function consumePendingMaster() {
@@ -382,7 +415,10 @@
 
   function updateActiveRoute(path) {
     $$("[data-route]").forEach((node) => {
-      if (node.dataset.route === path) node.setAttribute("aria-current", "page");
+      if (node.dataset.route === path ||
+          (path.startsWith("survei-saya/") && node.dataset.route === "survei-saya")) {
+        node.setAttribute("aria-current", "page");
+      }
       else node.removeAttribute("aria-current");
     });
   }
@@ -399,6 +435,18 @@
     const path = canonicalPath(rawPath);
     if (path !== rawPath) {
       history.replaceState({ ...(history.state || {}), survei: navIndex }, "", "#/" + path);
+    }
+    const projectMatch = path.match(/^survei-saya\/([0-9a-f-]{36})\/([a-z-]+)$/i);
+    if (projectMatch && config.projectSections.some(section => section.path === projectMatch[2])) {
+      const section = config.projectSections.find(item => item.path === projectMatch[2]);
+      return {
+        path,
+        title: section.title,
+        desc: "",
+        view: "project-workspace",
+        projectId: projectMatch[1],
+        projectSection: section.path
+      };
     }
     return routeByPath.get(path) || {
       path,
@@ -428,7 +476,8 @@
     const isExamples = route.view === "examples";
     const isAccount = route.view === "account";
     const isMasterAdmin = route.view === "master-admin";
-    const custom = isGuide || isCreate || isProjects || isExamples || isAccount || isMasterAdmin;
+    const isProjectWorkspace = route.view === "project-workspace";
+    const custom = isGuide || isCreate || isProjects || isExamples || isAccount || isMasterAdmin || isProjectWorkspace;
     const isFocus = !isLanding && !isDashboard;
 
     setDrawer(false);
@@ -441,6 +490,7 @@
     guidePage.hidden = !isGuide;
     createPage.hidden = !isCreate;
     projectsPage.hidden = !isProjects;
+    projectWorkspacePage.hidden = !isProjectWorkspace;
     examplesPage.hidden = !isExamples;
     accountPage.hidden = !isAccount;
     masterAdminPage.hidden = !isMasterAdmin;
@@ -450,6 +500,8 @@
       else loadCreateCatalog();
     }
     if (isProjects) loadProjects();
+    if (isProjectWorkspace) loadProjectWorkspace(route.projectId, route.projectSection);
+    else projectWorkspaceHandle?.suspend();
     if (isExamples) loadExamples();
     if (isAccount) loadAccount();
     if (isMasterAdmin) loadMasterAdmin();
@@ -696,6 +748,7 @@
   window.SURVEI_GUIDE.mount(guidePage);
   window.addEventListener("pagehide", () => {
     projectsHandle?.destroy();
+    projectWorkspaceHandle?.destroy();
     dashboardHandle?.destroy();
     examplesHandle?.destroy();
     accountHandle?.destroy();

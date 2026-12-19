@@ -73,7 +73,7 @@ export function validateSurveyConfig(config: unknown): asserts config is JsonRec
 export function validateAnswers(config: unknown, answers: unknown) {
   if (!renderer) throw new HttpError(500, "renderer_unavailable", "Runtime validasi survei tidak tersedia.");
   if (!isRecord(answers)) throw new HttpError(400, "invalid_answers", "Jawaban harus berupa objek.");
-  if (JSON.stringify(answers).length > 65_536) {
+  if (new TextEncoder().encode(JSON.stringify(answers)).byteLength > 65_536) {
     throw new HttpError(413, "answers_too_large", "Jawaban melebihi batas 64 KB.");
   }
   const result = renderer.validateAnswers(config, answers);

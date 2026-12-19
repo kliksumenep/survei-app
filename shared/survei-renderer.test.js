@@ -160,6 +160,28 @@ test("runtime source is self-contained and retains config validation", () => {
   assert.equal(typeof sandbox.SurveiRenderer.validateAnswers, "function");
 });
 
+test("treats an empty optional organizer website as absent", () => {
+  for (const websiteUrl of ["", "   ", null]) {
+    const config = readFixture("config-v2-akademik.json");
+    config.respondentExperience = { thankYou: { websiteUrl } };
+    const handle = SurveiRenderer.mount(createRoot(), config);
+    handle.destroy();
+  }
+});
+
+test("accepts valid organizer website URLs and rejects invalid ones", () => {
+  const valid = readFixture("config-v2-akademik.json");
+  valid.respondentExperience = { thankYou: { websiteUrl: " https://example.test/path " } };
+  const validHandle = SurveiRenderer.mount(createRoot(), valid);
+  validHandle.destroy();
+
+  for (const websiteUrl of ["not a url", "javascript:alert(1)", "https://user:pass@example.test"]) {
+    const invalid = readFixture("config-v2-akademik.json");
+    invalid.respondentExperience = { thankYou: { websiteUrl } };
+    assert.throws(() => SurveiRenderer.mount(createRoot(), invalid), /Tautan website penyelenggara/);
+  }
+});
+
 test("validates response question IDs, required answers, and option values", () => {
   const config = readFixture("config-v2-akademik.json");
   const result = SurveiRenderer.validateAnswers(config, {
@@ -327,7 +349,216 @@ test("online submit callback completes only after successful storage", async () 
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(submitted, { "fx-akademik-age": "Ya" });
   assert.equal(handle.getScreen(), "thanks");
-  assert.ok(root.children[1].querySelectorAll("p").some(node => /berhasil dikirim dan disimpan/.test(node.textContent)));
+  assert.ok(root.children[1].descendants().some(node =>
+    /Jawaban Anda berhasil kami terima/.test(node.textContent || "")));
+  handle.destroy();
+});
+
+test("supports a compact opening-disabled flow while retaining survey consent", () => {
+  const config = readFixture("config-v2-akademik.json");
+  config.questions = [config.questions[0]];
+  config.questions[0].required = false;
+  config.respondentExperience = { opening: { enabled: false } };
+
+  const root = createRoot();
+  const handle = SurveiRenderer.mount(root, config);
+  let app = root.children[1];
+  assert.equal(handle.getScreen(), "questions");
+  assert.ok(app.querySelector("[data-survey-consent-error]"));
+  assert.equal(handle.validate().errors[0].code, "survey_consent_required");
+
+  const consent = app.querySelector('[data-action="survey-consent"]');
+  consent.checked = true;
+  app.dispatch("change", consent);
+  assert.equal(handle.validate().valid, true);
+  handle.destroy();
+});
+
+test("stores WhatsApp consent explicitly and only validates a number after opt-in", () => {
+  const config = readFixture("config-v2-akademik.json");
+  config.questions = [config.questions[0]];
+  config.questions[0].required = false;
+  config.respondentExperience = {
+    opening: { enabled: false },
+    whatsappFollowUp: { enabled: true, phoneRequired: true }
+  };
+
+  const root = createRoot();
+  const handle = SurveiRenderer.mount(root, config);
+  let app = root.children[1];
+  const surveyConsent = app.querySelector('[data-action="survey-consent"]');
+  surveyConsent.checked = true;
+  app.dispatch("change", surveyConsent);
+
+  const followUpConsent = app.querySelector('[data-action="follow-up-consent"]');
+  followUpConsent.checked = true;
+  app.dispatch("change", followUpConsent);
+  assert.equal(handle.validate().errors[0].code, "required_follow_up_phone");
+
+  const phone = app.querySelector('[data-action="follow-up-phone"]');
+  phone.value = "+62 812-3456-7890";
+  app.dispatch("input", phone);
+  assert.equal(handle.validate().valid, true);
+  assert.deepEqual(handle.getAnswers().__surveiApp, {
+    whatsappFollowUp: { consented: true, phone: "+62 812-3456-7890" }
+  });
+
+  followUpConsent.checked = false;
+  app.dispatch("change", followUpConsent);
+  assert.deepEqual(handle.getAnswers().__surveiApp, {
+    whatsappFollowUp: { consented: false, phone: "" }
+  });
+  assert.equal(handle.validate().valid, true);
+  handle.destroy();
+});
+
+test("validates follow-up metadata and caps the client answer payload", () => {
+  const config = readFixture("config-v2-akademik.json");
+  config.questions = [];
+  config.respondentExperience = {
+    whatsappFollowUp: { enabled: true }
+  };
+  const withoutConsent = SurveiRenderer.validateAnswers(config, {
+    __surveiApp: { whatsappFollowUp: { consented: false, phone: " " } }
+  });
+  assert.equal(withoutConsent.valid, false);
+  assert.ok(withoutConsent.errors.some(error => error.code === "phone_without_consent"));
+
+  const oversized = SurveiRenderer.validateAnswers(config, {
+    answer: "x".repeat(65 * 1024)
+  });
+  assert.equal(oversized.valid, false);
+  assert.equal(oversized.errors[0].code, "payload_too_large");
+
+  const collision = readFixture("config-v2-akademik.json");
+  collision.respondentExperience = { whatsappFollowUp: { enabled: true } };
+  collision.questions[0].questionId = "__surveiApp";
+  assert.throws(() => SurveiRenderer.validate(collision), /questionId __surveiApp dipakai/);
+});
+
+test("uses thank-you settings after successful submission and avoids a resubmit action", async () => {
+  const config = readFixture("config-v2-akademik.json");
+  config.questions = [config.questions[0]];
+  config.questions[0].required = false;
+  config.respondentExperience = {
+    thankYou: {
+      title: "Terima kasih, responden",
+      message: "Masukan Anda membantu kami.",
+      websiteUrl: " https://example.test/ ",
+      websiteButtonLabel: "Kunjungi situs"
+    }
+  };
+  const root = createRoot();
+  const handle = SurveiRenderer.mount(root, config, { onSubmit: async () => {} });
+  let app = root.children[1];
+  const consent = app.querySelector('[data-action="consent"]');
+  consent.checked = true;
+  app.dispatch("change", consent);
+  app.dispatch("click", app.querySelector('[data-action="begin"]'));
+  app = root.children[1];
+  app.dispatch("click", app.querySelector('[data-action="review"]'));
+  app = root.children[1];
+  app.dispatch("click", app.querySelector('[data-action="submit"]'));
+
+  await new Promise(resolve => setImmediate(resolve));
+  app = root.children[1];
+  assert.equal(handle.getScreen(), "thanks");
+  assert.equal(app.descendants().find(node => node.tagName === "h1").textContent, "Terima kasih, responden");
+  assert.equal(app.querySelector("a").href, "https://example.test/");
+  assert.equal(app.querySelector('[data-action="restart"]'), null);
+  handle.destroy();
+});
+
+test("does not render an organizer website link when the optional website is empty", async () => {
+  const config = readFixture("config-v2-akademik.json");
+  config.questions = [config.questions[0]];
+  config.questions[0].required = false;
+  config.respondentExperience = { thankYou: { websiteUrl: "   " } };
+  const root = createRoot();
+  const handle = SurveiRenderer.mount(root, config, { onSubmit: async () => {} });
+  let app = root.children[1];
+  const consent = app.querySelector('[data-action="consent"]');
+  consent.checked = true;
+  app.dispatch("change", consent);
+  app.dispatch("click", app.querySelector('[data-action="begin"]'));
+  app = root.children[1];
+  app.dispatch("click", app.querySelector('[data-action="review"]'));
+  app = root.children[1];
+  app.dispatch("click", app.querySelector('[data-action="submit"]'));
+
+  await new Promise(resolve => setImmediate(resolve));
+  app = root.children[1];
+  assert.equal(handle.getScreen(), "thanks");
+  assert.equal(app.querySelector("a"), null);
+  handle.destroy();
+});
+
+test("prevents duplicate submit while pending and preserves answers on failure", async () => {
+  const config = readFixture("config-v2-akademik.json");
+  config.questions = [config.questions[0]];
+  let rejectSubmission;
+  let submitCount = 0;
+  const root = createRoot();
+  const handle = SurveiRenderer.mount(root, config, {
+    onSubmit: () => {
+      submitCount += 1;
+      return new Promise((_, reject) => { rejectSubmission = reject; });
+    }
+  });
+  let app = root.children[1];
+  const consent = app.querySelector('[data-action="consent"]');
+  consent.checked = true;
+  app.dispatch("change", consent);
+  app.dispatch("click", app.querySelector('[data-action="begin"]'));
+  app = root.children[1];
+  const answer = app.querySelector('input[name="answer-0"]');
+  answer.value = "Ya";
+  answer.checked = true;
+  app.dispatch("change", answer);
+  app.dispatch("click", app.querySelector('[data-action="review"]'));
+  app = root.children[1];
+  const submit = app.querySelector('[data-action="submit"]');
+  app.dispatch("click", submit);
+  app.dispatch("click", submit);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(submitCount, 1);
+  assert.equal(app.querySelector('[data-action="submit"]').disabled, true);
+
+  rejectSubmission(new Error("Koneksi gagal."));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(handle.getScreen(), "review");
+  assert.equal(handle.getAnswers()["fx-akademik-age"], "Ya");
+  assert.match(app.querySelector('[role="alert"]').textContent, /Koneksi gagal/);
+  handle.destroy();
+});
+
+test("does not offer retry when the submit outcome is uncertain", async () => {
+  const config = readFixture("config-v2-akademik.json");
+  config.questions = [config.questions[0]];
+  config.questions[0].required = false;
+  const root = createRoot();
+  const handle = SurveiRenderer.mount(root, config, {
+    onSubmit: async () => {
+      const error = new Error("Koneksi bermasalah.");
+      error.uncertain = true;
+      throw error;
+    }
+  });
+  let app = root.children[1];
+  const consent = app.querySelector('[data-action="consent"]');
+  consent.checked = true;
+  app.dispatch("change", consent);
+  app.dispatch("click", app.querySelector('[data-action="begin"]'));
+  app = root.children[1];
+  app.dispatch("click", app.querySelector('[data-action="review"]'));
+  app = root.children[1];
+  app.dispatch("click", app.querySelector('[data-action="submit"]'));
+  await new Promise(resolve => setImmediate(resolve));
+
+  app = root.children[1];
+  assert.equal(handle.getScreen(), "uncertain");
+  assert.equal(app.querySelector('[data-action="submit"]'), null);
+  assert.match(app.descendants().map(node => node.textContent || "").join(" "), /jangan kirim ulang/);
   handle.destroy();
 });
 

@@ -17,13 +17,22 @@ window.SURVEI_CONFIG = {
     { path: "beranda", label: "Beranda", title: "Beranda", desc: "Ringkasan survei dan akses cepat ke ruang kerjamu.", icon: "house", primary: true, view: "dashboard" },
     { path: "survei-saya", label: "Survei Saya", title: "Survei Saya", desc: "Lihat survei milik Anda dan organisasi.", icon: "folder", primary: true, view: "projects" },
     { path: "buat", label: "Buat Survei", title: "Buat Survei", desc: "Mulai menyusun survei.", icon: "plus", primary: true, view: "create" },
-    { path: "contoh-survei", label: "Contoh Survei", title: "Contoh Survei", desc: "Lihat contoh survei akademik dan bisnis.", icon: "book-open", primary: true, view: "examples" },
+    { path: "contoh-survei", label: "Master & Contoh", title: "Master & Contoh", desc: "Pilih Master atau contoh survei sebagai dasar proyek.", icon: "book-open", primary: true, view: "examples" },
     { path: "akun", label: "Akun Saya", title: "Akun Saya", desc: "Kelola akun dan organisasi Anda.", icon: "user-round", primary: true, view: "account" },
     { path: "control-center", label: "Control Center", title: "Survei App Control Center", desc: "Pusat kendali konten dan konfigurasi aplikasi.", icon: "shield-lock", superAdminOnly: true, view: "master-admin" },
     { path: "analisis", label: "Analisis", title: "Analisis", desc: "Ringkasan dan analisis hasil survei.", icon: "chart-pie", view: "placeholder" },
     { path: "laporan", label: "Laporan", title: "Laporan", desc: "Susun hasil survei menjadi laporan.", icon: "file-text", view: "placeholder" },
     { path: "panduan-edukasi", label: "Panduan & Edukasi", title: "Panduan & Edukasi", icon: "book-open", view: "guide" },
     { path: "sebarkan-survei", label: "Bagikan Survei", title: "Bagikan Survei", desc: "Membagikan tautan dan mengumpulkan jawaban.", icon: "send", view: "placeholder" }
+  ],
+
+  projectSections: [
+    { path: "ringkasan", label: "Ringkasan", title: "Ringkasan Proyek" },
+    { path: "builder", label: "Builder", title: "Builder Survei" },
+    { path: "publikasi", label: "Publikasi", title: "Publikasi Survei" },
+    { path: "respons", label: "Respons", title: "Respons Survei" },
+    { path: "analisis", label: "Analisis", title: "Analisis Survei" },
+    { path: "laporan", label: "Laporan", title: "Laporan Survei" }
   ],
 
   aliases: {
