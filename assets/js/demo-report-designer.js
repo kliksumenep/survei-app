@@ -1,5 +1,6 @@
 export const DEMO_REPORT_DESIGNER_VERSION = "1.0.0";
 export const DEMO_REPORT_DESIGN_STORAGE_KEY = "survei-app-demo-report-designs:v1";
+export const DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY = "survei-app-project-report-designs:v1";
 
 export const DEMO_REPORT_DESIGN_FONTS = Object.freeze({
   JAKARTA: "Plus Jakarta Sans",
@@ -231,6 +232,71 @@ export function resetDemoReportDesign(templateId) {
   const builtIns = getBuiltInReportDesigns();
   const found = builtIns.find(template => template.id === templateId);
   return found ? clone(found) : clone(createDefaultSurveiAppDesign());
+}
+
+export function readProjectReportDesign(projectId, storage = globalThis.localStorage) {
+  if (!storage) return null;
+  if (typeof projectId !== "string" || !projectId.trim()) {
+    throw new TypeError("ID proyek untuk desain laporan tidak valid.");
+  }
+  try {
+    const raw = storage.getItem(DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!isRecord(parsed) || !isRecord(parsed[projectId])) return null;
+    const design = normalizeDemoReportDesign(parsed[projectId]);
+    if (!design.custom) return null;
+    return design;
+  } catch (error) {
+    console.warn("Desain laporan proyek tidak dapat dibaca.", error);
+    return null;
+  }
+}
+
+export function saveProjectReportDesign(projectId, design, storage = globalThis.localStorage) {
+  if (!storage) throw new Error("Penyimpanan desain lokal tidak tersedia.");
+  if (typeof projectId !== "string" || !projectId.trim()) {
+    throw new TypeError("ID proyek untuk desain laporan tidak valid.");
+  }
+  const normalized = normalizeDemoReportDesign({ ...design, custom: true });
+  let projects = {};
+  try {
+    const raw = storage.getItem(DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    if (isRecord(parsed)) projects = parsed;
+  } catch (error) {
+    console.warn("Penyimpanan desain proyek lama tidak dapat dibaca; data baru akan ditulis.", error);
+  }
+  storage.setItem(DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY, JSON.stringify({
+    ...projects,
+    [projectId]: normalized
+  }));
+  return normalized;
+}
+
+export function resetProjectReportDesign(projectId, storage = globalThis.localStorage) {
+  if (!storage) throw new Error("Penyimpanan desain lokal tidak tersedia.");
+  if (typeof projectId !== "string" || !projectId.trim()) {
+    throw new TypeError("ID proyek untuk desain laporan tidak valid.");
+  }
+  let projects = {};
+  try {
+    const raw = storage.getItem(DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    if (isRecord(parsed)) projects = parsed;
+  } catch (error) {
+    projects = {};
+  }
+  if (Object.prototype.hasOwnProperty.call(projects, projectId)) {
+    const next = { ...projects };
+    delete next[projectId];
+    if (Object.keys(next).length) {
+      storage.setItem(DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY, JSON.stringify(next));
+    } else {
+      storage.removeItem(DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY);
+    }
+  }
+  return true;
 }
 
 export function updateDemoReportDesignValue(design, field, value) {

@@ -13,6 +13,9 @@ import {
   readDemoReportDesignTemplates,
   resetDemoReportDesign,
   saveDemoReportDesign,
+  readProjectReportDesign,
+  saveProjectReportDesign,
+  resetProjectReportDesign,
   updateDemoReportDesignValue
 } from "./demo-report-designer.js";
 
@@ -114,6 +117,35 @@ test("text input updates preserve nested identity values and do not alter report
   assert.equal(confidentiality.identity.authorPosition, "Kepala Riset");
   assert.equal(confidentiality.design.confidentialityText, "RAHASIA INTERNAL");
   assert.throws(() => updateDemoReportDesignValue(base, "answers.invalid", "ubah"), /Field desain tidak dikenal/);
+});
+
+test("project-specific local designs isolate surveys and reset independently", () => {
+  const storage = memoryStorage();
+  const projectA = "11111111-1111-4111-8111-111111111111";
+  const projectB = "22222222-2222-4222-8222-222222222222";
+  const designA = normalizeDemoReportDesign({
+    ...createDefaultSurveiAppDesign(),
+    id: "custom-project-a",
+    name: "Desain Proyek A",
+    custom: true,
+    identity: { ...createDefaultSurveiAppDesign().identity, institutionName: "Institusi A" }
+  });
+  const designB = normalizeDemoReportDesign({
+    ...createDefaultSurveiAppDesign(),
+    id: "custom-project-b",
+    name: "Desain Proyek B",
+    custom: true,
+    identity: { ...createDefaultSurveiAppDesign().identity, institutionName: "Institusi B" }
+  });
+
+  saveProjectReportDesign(projectA, designA, storage);
+  saveProjectReportDesign(projectB, designB, storage);
+  assert.equal(readProjectReportDesign(projectA, storage).identity.institutionName, "Institusi A");
+  assert.equal(readProjectReportDesign(projectB, storage).identity.institutionName, "Institusi B");
+
+  resetProjectReportDesign(projectA, storage);
+  assert.equal(readProjectReportDesign(projectA, storage), null);
+  assert.equal(readProjectReportDesign(projectB, storage).identity.institutionName, "Institusi B");
 });
 
 test("reset restores built-in and applying design never changes report statistics", () => {

@@ -97,7 +97,7 @@ export const DEMO_DATASET_STATUS = "SYNTHETIC_DEMO_ONLY";
 export const DEMO_DATA_SOURCE = "synthetic_demo";
 export const DEMO_BADGE_LABEL = "DATA SIMULASI";
 export const DEMO_DATASET_URL = new URL(
-  "../../Dokumen/Master-Demo/surveiapp_100_responden_sintetis.json",
+  "../data/surveiapp_100_responden_sintetis.json",
   import.meta.url
 );
 

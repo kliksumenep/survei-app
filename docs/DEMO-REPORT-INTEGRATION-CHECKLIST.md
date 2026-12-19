@@ -103,3 +103,22 @@
 - [ ] Respons lintas versi tidak dicampur.
 - [ ] Peran tanpa akses respons ditolak.
 - [ ] Regresi Builder, Publikasi, dan Respons.
+
+## Persistence Report Designer
+- [x] Desain lokal disimpan terpisah untuk setiap project/survey ID.
+- [x] Desain proyek dimuat kembali saat tab Laporan dibuka.
+- [x] Perubahan desain ditandai `Belum disimpan` sebelum disimpan.
+- [x] Penyimpanan lokal ditandai `Tersimpan lokal`; tidak diklaim sebagai penyimpanan online.
+- [x] Reset atau hapus desain proyek hanya melalui konfirmasi.
+- [x] Desain proyek tidak tercampur dengan proyek lain.
+- [ ] Penyimpanan online lintas perangkat belum tersedia karena schema/RLS belum memiliki tabel report desain.
+- [ ] Tidak ada tabel `report_designs` atau API persistence online pada schema Supabase saat ini.
+- [ ] Pengujian lintas sesi/perangkat memerlukan mekanisme server yang disetujui.
+
+### Kebutuhan online yang perlu disetujui
+- Tambahkan tabel desain laporan yang terikat `survey_id`.
+- Tambahkan `organization_id`, `updated_by`, dan timestamp pembaruan.
+- Tambahkan constraint satu desain aktif per proyek atau riwayat desain jika diperlukan.
+- Tambahkan RLS hanya untuk owner/admin/editor sesuai kebijakan workspace.
+- Tambahkan API PostgREST/RPC minimal untuk load/save/reset.
+- Jangan menyimpan desain sebagai perubahan `draft_config` survei atau snapshot publikasi.

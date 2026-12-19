@@ -16,7 +16,10 @@ import {
   saveDemoReportDesign,
   duplicateDemoReportDesign,
   deleteDemoReportDesign,
-  resetDemoReportDesign
+  resetDemoReportDesign,
+  readProjectReportDesign,
+  saveProjectReportDesign,
+  resetProjectReportDesign
 } from "./demo-report-designer.js";
 import {
   createDemoCsv,
@@ -384,10 +387,12 @@ export async function mountProjectWorkspace(root, surveyId, section) {
     let realResponses = [];
     let activeDesign = null;
     let loading = true;
+    let designStatus = "Memuat";
 
     async function loadReport() {
       loading = true;
-      status.textContent = "Memuat respons produksi untuk versi aktif…";
+      designStatus = "Memuat";
+      status.textContent = "Memuat desain dan respons produksi untuk versi aktif…";
       preview.replaceChildren();
       try {
         realResponses = await OnlineApi.listAllResponses(project.id);
@@ -398,10 +403,12 @@ export async function mountProjectWorkspace(root, surveyId, section) {
         report = createProductionReportDocument(project, activeResponses);
         const templates = readDemoReportDesignTemplates();
         if (!activeDesign) {
+          const projectDesign = readProjectReportDesign(project.id);
           const preferred = project.category === "academic"
             ? createAcademicDesign()
             : createProfessionalDesign();
-          activeDesign = preferred;
+          activeDesign = projectDesign || preferred;
+          designStatus = projectDesign ? "Tersimpan lokal" : "Belum disimpan";
         }
         report = applyDemoReportDesign(report, activeDesign);
         status.textContent = report.status_message ||
@@ -461,6 +468,17 @@ export async function mountProjectWorkspace(root, surveyId, section) {
 
       const exportStatus = node("p", "project-workspace__muted");
       exportStatus.setAttribute("role", "status");
+      const designStatusNode = node("p", "project-workspace__muted");
+      designStatusNode.setAttribute("role", "status");
+      const statusText = designStatus === "Memuat"
+        ? "Memuat desain proyek…"
+        : designStatus === "Tersimpan lokal"
+          ? "Tersimpan lokal untuk proyek ini. Penyimpanan online belum tersedia."
+          : designStatus === "Gagal menyimpan"
+            ? "Gagal menyimpan desain lokal."
+            : "Belum disimpan — menggunakan desain default.";
+      designStatusNode.textContent = statusText;
+      preview.appendChild(designStatusNode);
       preview.appendChild(exportStatus);
 
       const designer = node("section", "project-workspace__report-designer");
@@ -479,6 +497,8 @@ export async function mountProjectWorkspace(root, surveyId, section) {
         const input = node("input");
         input.value = activeDesign.identity[field] || "";
         input.addEventListener("input", () => {
+          designStatus = "Belum disimpan";
+          designStatusNode.textContent = "Ada perubahan belum disimpan.";
           activeDesign = {
             ...activeDesign,
             identity: { ...activeDesign.identity, [field]: input.value }
@@ -500,6 +520,8 @@ export async function mountProjectWorkspace(root, surveyId, section) {
         input.type = "color";
         input.value = activeDesign.design[field];
         input.addEventListener("input", () => {
+          designStatus = "Belum disimpan";
+          designStatusNode.textContent = "Ada perubahan belum disimpan.";
           activeDesign = {
             ...activeDesign,
             design: { ...activeDesign.design, [field]: input.value }
@@ -520,6 +542,8 @@ export async function mountProjectWorkspace(root, surveyId, section) {
         if (!file || file.size > 2 * 1024 * 1024) return;
         const reader = new FileReader();
         reader.onload = () => {
+          designStatus = "Belum disimpan";
+          designStatusNode.textContent = "Ada perubahan belum disimpan.";
           activeDesign = {
             ...activeDesign,
             identity: { ...activeDesign.identity, logoUrl: String(reader.result || "") }
@@ -537,6 +561,8 @@ export async function mountProjectWorkspace(root, surveyId, section) {
       save.type = "button";
       save.addEventListener("click", () => {
         try {
+          designStatus = "Memuat";
+          designStatusNode.textContent = "Memuat penyimpanan desain proyek…";
           let custom = activeDesign;
           if (!custom.custom || String(custom.id).startsWith("builtin-")) {
             custom = {
@@ -547,9 +573,14 @@ export async function mountProjectWorkspace(root, surveyId, section) {
             };
           }
           activeDesign = saveDemoReportDesign(custom);
+          activeDesign = saveProjectReportDesign(project.id, activeDesign);
           report = applyDemoReportDesign(report, activeDesign);
+          designStatus = "Tersimpan lokal";
+          designStatusNode.textContent = "Tersimpan lokal untuk proyek ini. Penyimpanan online belum tersedia.";
           exportStatus.textContent = "Template disimpan di browser lokal.";
         } catch (error) {
+          designStatus = "Gagal menyimpan";
+          designStatusNode.textContent = "Gagal menyimpan desain lokal.";
           exportStatus.textContent = `Template gagal disimpan. ${error.message}`;
         }
       });
@@ -558,20 +589,54 @@ export async function mountProjectWorkspace(root, surveyId, section) {
       duplicate.addEventListener("click", () => {
         try {
           activeDesign = saveDemoReportDesign(duplicateDemoReportDesign(activeDesign));
+          activeDesign = saveProjectReportDesign(project.id, activeDesign);
           report = applyDemoReportDesign(report, activeDesign);
+          designStatus = "Tersimpan lokal";
+          designStatusNode.textContent = "Duplikat tersimpan lokal untuk proyek ini. Penyimpanan online belum tersedia.";
           exportStatus.textContent = "Template duplikat tersimpan.";
         } catch (error) {
+          designStatus = "Gagal menyimpan";
+          designStatusNode.textContent = "Gagal menyimpan duplikat desain lokal.";
           exportStatus.textContent = `Duplikasi gagal. ${error.message}`;
         }
       });
       const reset = node("button", "projects-page__button secondary", "Kembalikan Default");
       reset.type = "button";
       reset.addEventListener("click", () => {
-        activeDesign = resetDemoReportDesign(activeDesign.id);
+        if (!window.confirm("Kembalikan desain laporan proyek ini ke default? Desain lokal proyek akan dihapus.")) return;
+        resetProjectReportDesign(project.id);
+        const preferred = project.category === "academic"
+          ? createAcademicDesign()
+          : createProfessionalDesign();
+        activeDesign = resetDemoReportDesign(preferred.id);
         report = applyDemoReportDesign(report, activeDesign);
+        designStatus = "Belum disimpan";
+        designStatusNode.textContent = "Desain proyek dikembalikan ke default. Penyimpanan online belum tersedia.";
+        exportStatus.textContent = "Desain default diterapkan.";
         renderReportPreview();
       });
-      actions.append(save, duplicate, reset);
+      const remove = node("button", "projects-page__button secondary", "Hapus Desain Proyek");
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        if (!window.confirm("Hapus desain laporan khusus proyek ini?")) return;
+        try {
+          resetProjectReportDesign(project.id);
+          const preferred = project.category === "academic"
+            ? createAcademicDesign()
+            : createProfessionalDesign();
+          activeDesign = preferred;
+          report = applyDemoReportDesign(report, activeDesign);
+          designStatus = "Belum disimpan";
+          designStatusNode.textContent = "Desain khusus proyek dihapus. Menggunakan desain default.";
+          exportStatus.textContent = "Desain khusus proyek dihapus.";
+          renderReportPreview();
+        } catch (error) {
+          designStatus = "Gagal menyimpan";
+          designStatusNode.textContent = "Gagal menghapus desain lokal proyek.";
+          exportStatus.textContent = `Penghapusan gagal. ${error.message}`;
+        }
+      });
+      actions.append(save, duplicate, reset, remove);
       designer.appendChild(actions);
       preview.appendChild(designer);
 
