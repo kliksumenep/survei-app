@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "bb63217e-d74f-4bbe-9afd-fd984ae99960",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Keterikatan dan Keterlibatan Karyawan",
+    "description": "Mengukur pemahaman tujuan organisasi, dukungan atasan, kolaborasi, pengakuan, dan niat bertahan karyawan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Karyawan aktif yang telah bekerja minimal tiga bulan di organisasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "SDM & Ketenagakerjaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Keterikatan dan Keterlibatan Karyawan",
+    "description": "Mengukur pemahaman tujuan organisasi, dukungan atasan, kolaborasi, pengakuan, dan niat bertahan karyawan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "7229c561-6a4e-46f3-ab71-d2b3612a256e",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "9e830e1c-b10a-40b3-8bdd-eb1c12d8b813",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Operasional",
+            "Administrasi",
+            "Penjualan/pemasaran",
+            "Teknis/produksi",
+            "Manajerial"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "6210b6a9-e009-410e-8e81-71693c86b0e9",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "079aef41-f115-42b3-9437-592199ce6465",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Saya memahami tujuan dan prioritas organisasi",
+            "Atasan memberi arahan dan dukungan yang dibutuhkan",
+            "Tim bekerja sama secara efektif",
+            "Kontribusi saya dihargai secara layak",
+            "Saya melihat peluang berkembang di organisasi"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a67c1128-b70f-4fa8-9248-5222b895083e",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "c6bafa09-f070-4463-ba5d-1ce889ed59e0",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "4b8c67b9-0264-4e1d-93e3-14d1592205e3",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Saya memahami tujuan dan prioritas organisasi",
+            "Atasan memberi arahan dan dukungan yang dibutuhkan",
+            "Tim bekerja sama secara efektif",
+            "Kontribusi saya dihargai secara layak",
+            "Saya melihat peluang berkembang di organisasi"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "55ee69bc-b9e9-43d5-984d-0d49a3b33c86",
+      "type": "textarea",
+      "title": "Perubahan apa yang paling meningkatkan semangat dan keterlibatan kerja Anda?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

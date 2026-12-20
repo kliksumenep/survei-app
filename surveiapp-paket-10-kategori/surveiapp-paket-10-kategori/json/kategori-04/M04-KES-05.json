@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "1a8bf5a6-916c-489e-9fcf-ebf9452c2057",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Penggunaan Layanan Telemedicine",
+    "description": "Menilai kemudahan akses konsultasi jarak jauh, komunikasi, kejelasan rekomendasi, privasi, dan kesinambungan layanan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pengguna yang pernah melakukan konsultasi kesehatan melalui aplikasi/layanan jarak jauh."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Rumah Sakit, Klinik & Lembaga Kesehatan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Penggunaan Layanan Telemedicine",
+    "description": "Menilai kemudahan akses konsultasi jarak jauh, komunikasi, kejelasan rekomendasi, privasi, dan kesinambungan layanan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "5088eae1-111e-40c0-87ef-8cc289ea8e9b",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7386dbbb-748c-4644-bf58-832cce4d269f",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Konsultasi dokter umum",
+            "Konsultasi spesialis",
+            "Konseling gizi",
+            "Kesehatan mental",
+            "Pemantauan kondisi"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ad33d32b-da1e-4982-b59f-158c1485b7a6",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ed85a159-f7f0-458a-a566-4675b4afe502",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Proses pendaftaran dan konsultasi mudah dilakukan",
+            "Tenaga kesehatan memahami keluhan yang disampaikan",
+            "Penjelasan dan rekomendasi mudah dipahami",
+            "Privasi dan keamanan informasi kesehatan meyakinkan",
+            "Layanan memberi arahan tindak lanjut bila diperlukan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "4396d243-3a62-4ac3-9efe-aa72875886bd",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "7f92edad-f11f-45ea-8085-b34a2309f161",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "7ab6e635-51ac-4f31-a54c-406510e0c7d4",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Proses pendaftaran dan konsultasi mudah dilakukan",
+            "Tenaga kesehatan memahami keluhan yang disampaikan",
+            "Penjelasan dan rekomendasi mudah dipahami",
+            "Privasi dan keamanan informasi kesehatan meyakinkan",
+            "Layanan memberi arahan tindak lanjut bila diperlukan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "54229377-fa89-47ca-b671-14e7c186f6f1",
+      "type": "textarea",
+      "title": "Apa kendala utama saat menggunakan konsultasi kesehatan jarak jauh?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

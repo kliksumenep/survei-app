@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "7c358990-647b-41a2-a34e-92053ceb76ab",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Survei Kepuasan Pengguna Lulusan Perguruan Tinggi",
+    "description": "Ditujukan kepada atasan langsung, HR, atau perwakilan organisasi yang memiliki pengalaman bekerja dengan alumni institusi.",
+    "surveyInfo": "Survei ini bertujuan mengumpulkan masukan untuk evaluasi dan perbaikan pendidikan tinggi. Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis agregat dan dijaga kerahasiaannya. Waktu pengisian sekitar 5–8 menit.",
+    "criteria": [
+      "Responden merupakan atasan langsung, pengelola SDM, atau perwakilan organisasi pengguna lulusan.",
+      "Responden memiliki pengalaman mengamati kinerja minimal satu lulusan institusi.",
+      "Jangan memasukkan nama atau data pribadi karyawan pada jawaban terbuka."
+    ],
+    "consent": "Saya telah membaca informasi survei, memahami tujuan dan penggunaan data, serta bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Akademik",
+    "category": "Contoh instrumen pendidikan tinggi",
+    "responsible": {
+      "name": "Tim Peneliti / Pengelola Institusi",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kepuasan Pengguna Lulusan Perguruan Tinggi",
+    "description": "Mengukur kepuasan organisasi pengguna lulusan terhadap kompetensi teknis, perilaku kerja, adaptasi, dan kontribusi lulusan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "52a39c02-90d4-4ede-8b5e-e04137079be7",
+      "type": "radio",
+      "title": "Peran Anda dalam organisasi?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Atasan langsung",
+            "Human Resources / SDM",
+            "Pemilik / pimpinan organisasi",
+            "Rekan kerja senior / supervisor",
+            "Peran lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c56b9301-f50a-43d8-b9c9-7a863b4357ac",
+      "type": "radio",
+      "title": "Bidang organisasi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pemerintahan",
+            "Pendidikan",
+            "Kesehatan",
+            "Keuangan dan bisnis",
+            "Industri dan manufaktur",
+            "Teknologi dan digital",
+            "Pariwisata dan jasa",
+            "Organisasi sosial / nirlaba",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5d070566-93b1-4bce-860b-06fcdde4c5b5",
+      "type": "radio",
+      "title": "Berapa lama organisasi Anda mempekerjakan lulusan institusi ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kurang dari 1 tahun",
+            "1–2 tahun",
+            "3–5 tahun",
+            "Lebih dari 5 tahun"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0627b0e8-6ce7-402e-a174-cab7751ff35f",
+      "type": "radio",
+      "title": "Perkiraan jumlah lulusan institusi ini yang pernah bekerja di organisasi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "1 orang",
+            "2–5 orang",
+            "6–10 orang",
+            "Lebih dari 10 orang",
+            "Tidak mengetahui jumlah pasti"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "3cc45974-0463-4f7d-aef0-c29ac06af8ea",
+      "type": "matrix",
+      "title": "Bagaimana tingkat kepuasan Anda terhadap kompetensi lulusan pada aspek berikut?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Penguasaan pengetahuan bidang kerja",
+            "Keterampilan teknis sesuai posisi",
+            "Komunikasi lisan dan tulisan",
+            "Kerja sama dan kolaborasi",
+            "Integritas dan etika kerja",
+            "Disiplin dan tanggung jawab",
+            "Pemecahan masalah dan berpikir kritis",
+            "Adaptasi terhadap perubahan",
+            "Literasi digital dan penggunaan teknologi"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fd1f195d-327d-461e-8532-d44df52983b2",
+      "type": "scale",
+      "title": "Lulusan mampu mempelajari tugas atau teknologi baru dengan baik.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5d84b82e-3bed-4ec0-9ef4-bbfde158903d",
+      "type": "scale",
+      "title": "Lulusan mampu bekerja secara mandiri sesuai tanggung jawabnya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "10f5a12a-3f6b-4750-9ee0-3f372d513e1e",
+      "type": "scale",
+      "title": "Lulusan menunjukkan sikap profesional dalam lingkungan kerja.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "46fb4eeb-0384-4b25-aff1-1930b773d7b1",
+      "type": "scale",
+      "title": "Secara keseluruhan, kompetensi lulusan memenuhi kebutuhan organisasi.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "e3391ec9-d8de-4af1-bb15-abd3b7ef7ecd",
+      "type": "radio",
+      "title": "Apakah organisasi Anda bersedia menjalin kerja sama lebih lanjut dengan institusi?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Ya",
+            "Mungkin, perlu pembahasan lebih lanjut",
+            "Belum saat ini"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "17b306b9-da58-4b22-8721-f37506d55d43",
+      "type": "checkbox",
+      "title": "Bentuk kerja sama yang berpotensi dilakukan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Rekrutmen lulusan",
+            "Magang / praktik kerja",
+            "Kuliah tamu atau praktisi mengajar",
+            "Penyelarasan kurikulum",
+            "Riset terapan / konsultasi",
+            "Pelatihan dan sertifikasi",
+            "Belum ada kebutuhan saat ini"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "504b44a9-4f10-4adf-92c1-b07962183457",
+      "type": "textarea",
+      "title": "Kompetensi apa yang paling perlu diperkuat agar lulusan lebih sesuai dengan kebutuhan organisasi?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    },
+    {
+      "questionId": "4f50c59c-aa37-4290-a447-50af5d43aab4",
+      "type": "textarea",
+      "title": "Masukan lain untuk peningkatan mutu lulusan dan kerja sama institusi dengan dunia kerja?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    }
+  ]
+}

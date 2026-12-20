@@ -24,7 +24,7 @@
   const bootstrapIconNames = {
     house: "house",
     folder: "folder2",
-    plus: "plus-circle",
+    plus: "plus",
     "book-open": "book",
     "user-round": "person",
     "chart-pie": "pie-chart",
@@ -381,14 +381,25 @@
       link.href = "#/" + route.path;
       link.dataset.route = route.path;
       link.setAttribute("aria-label", route.title);
+      link.title = route.title;
 
       if (route.path === "buat") {
         link.className = "bottom-nav__create";
         link.innerHTML = '<span class="bottom-nav__fab"><i class="bi bi-' +
-          iconName + ' icon" aria-hidden="true"></i></span><span>' + route.label + "</span>";
-      } else {
+          iconName + ' icon" aria-hidden="true"></i></span>';
+      } else if (route.path === "beranda") {
         link.innerHTML = '<i class="bi bi-' +
-          iconName + ' icon" aria-hidden="true"></i><span>' + route.label + "</span>";
+          iconName + ' icon" aria-hidden="true"></i>';
+      } else {
+        const shortLabel = route.path === "survei-saya"
+          ? "Survei"
+          : route.path === "contoh-survei"
+            ? "Master"
+            : route.path === "akun"
+              ? "Akun"
+              : route.label;
+        link.innerHTML = '<i class="bi bi-' +
+          iconName + ' icon" aria-hidden="true"></i><span>' + shortLabel + "</span>";
       }
 
       li.appendChild(link);
@@ -486,6 +497,7 @@
     $("#view-page").hidden = isLanding || isDashboard;
     primaryNav.hidden = isLanding || isCreate || isMasterAdmin;
     $("#konten").classList.toggle("without-bottom-nav", isLanding || isCreate || isMasterAdmin);
+    $("#konten").classList.toggle("is-dashboard", isDashboard);
     $("#konten").classList.toggle("is-control-center", isMasterAdmin);
     guidePage.hidden = !isGuide;
     createPage.hidden = !isCreate;

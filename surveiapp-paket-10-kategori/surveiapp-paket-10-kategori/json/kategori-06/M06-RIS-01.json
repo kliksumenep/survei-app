@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "f1e64d77-e298-401b-979b-787c16ad34c4",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Asesmen Kebutuhan Riset dan Informasi Organisasi",
+    "description": "Memetakan keputusan yang perlu didukung data, ketersediaan informasi, kesenjangan pengetahuan, dan prioritas riset. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pimpinan, manajer program, atau staf perencanaan yang menggunakan data untuk mengambil keputusan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Lembaga Riset & Konsultan Survei",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Asesmen Kebutuhan Riset dan Informasi Organisasi",
+    "description": "Memetakan keputusan yang perlu didukung data, ketersediaan informasi, kesenjangan pengetahuan, dan prioritas riset.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "e81666a1-7937-4c06-bf8f-c7471f017fdd",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a8b16e8d-2957-46fa-8133-0f81ad55f97d",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pasar/pelanggan",
+            "Kebijakan/program",
+            "Dampak sosial",
+            "Operasional",
+            "Kinerja organisasi"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "56f76694-ad90-4ccb-a589-2cd0f8efd24b",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ae8aa788-cfad-49e3-9b65-d967f523f80e",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Keputusan penting didukung data yang memadai",
+            "Data yang tersedia relevan dan mutakhir",
+            "Kebutuhan informasi lintas unit terkoordinasi",
+            "Organisasi mampu menginterpretasikan temuan data",
+            "Hasil riset digunakan dalam perencanaan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8795ab98-d3cf-461e-a59d-12de5b7d4408",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "c745ad07-94be-42cd-afe7-a1759e1360da",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "98430c9e-a83c-4cff-a9cd-5725f5ae9379",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Keputusan penting didukung data yang memadai",
+            "Data yang tersedia relevan dan mutakhir",
+            "Kebutuhan informasi lintas unit terkoordinasi",
+            "Organisasi mampu menginterpretasikan temuan data",
+            "Hasil riset digunakan dalam perencanaan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5c1fdd47-b4f5-4ed9-89bd-50cc37b88c24",
+      "type": "textarea",
+      "title": "Pertanyaan strategis apa yang paling membutuhkan dukungan riset?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

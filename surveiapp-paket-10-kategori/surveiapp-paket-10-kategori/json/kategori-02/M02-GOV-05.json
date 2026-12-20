@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "69ea4b19-890c-469d-8699-a15baa3c1942",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Survei Aspirasi dan Prioritas Pembangunan Wilayah",
+    "description": "Mengidentifikasi kebutuhan warga, urgensi masalah, kelompok terdampak, dan prioritas pembangunan lingkungan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Warga atau perwakilan komunitas yang memahami kondisi wilayah tempat tinggalnya."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Instansi Pemerintah & Layanan Publik",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Aspirasi dan Prioritas Pembangunan Wilayah",
+    "description": "Mengidentifikasi kebutuhan warga, urgensi masalah, kelompok terdampak, dan prioritas pembangunan lingkungan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "2fe4e708-0d8b-46b1-a80f-7bfcfa213228",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7079f5b6-b8c2-4214-bb07-73ab25b170ca",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Infrastruktur jalan",
+            "Air bersih dan sanitasi",
+            "Pendidikan dan kesehatan",
+            "Ekonomi dan lapangan kerja",
+            "Lingkungan dan pengurangan risiko bencana"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "dbd2a5f2-3ffc-437a-aa79-bb03f8bfb470",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f9f1c8ef-c702-4984-abe2-2efb6b9a8ce5",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Kebutuhan dasar lingkungan telah terpenuhi",
+            "Akses jalan dan transportasi memadai",
+            "Drainase, air bersih, dan sanitasi memadai",
+            "Fasilitas pendidikan dan kesehatan mudah dijangkau",
+            "Warga memiliki ruang menyampaikan aspirasi"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b9cb7aac-cc16-4716-96b4-4babbf6f42eb",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "12770ee6-27b2-4604-8982-2ecbcb28ef5c",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "cc470c3d-f8bc-4954-afa0-a395b3b9eeb2",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Kebutuhan dasar lingkungan telah terpenuhi",
+            "Akses jalan dan transportasi memadai",
+            "Drainase, air bersih, dan sanitasi memadai",
+            "Fasilitas pendidikan dan kesehatan mudah dijangkau",
+            "Warga memiliki ruang menyampaikan aspirasi"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "6e9cb10a-b54f-4909-856a-53e05d88beef",
+      "type": "textarea",
+      "title": "Tiga kebutuhan pembangunan apa yang paling mendesak di wilayah Anda?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

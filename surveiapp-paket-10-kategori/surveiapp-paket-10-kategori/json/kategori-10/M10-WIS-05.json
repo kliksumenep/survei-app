@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "c9ad3ad4-576d-4d6e-aa3f-e451b6d2ac2b",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Persepsi Masyarakat terhadap Pengembangan Pariwisata",
+    "description": "Mengukur manfaat ekonomi lokal, peluang kerja, pelestarian budaya, tekanan lingkungan, partisipasi, dan tata kelola destinasi. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Warga yang tinggal atau bekerja di sekitar kawasan destinasi wisata."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Pariwisata, Event & Perhotelan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Persepsi Masyarakat terhadap Pengembangan Pariwisata",
+    "description": "Mengukur manfaat ekonomi lokal, peluang kerja, pelestarian budaya, tekanan lingkungan, partisipasi, dan tata kelola destinasi.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "5fba7dec-a29a-4826-8626-05823ba8aa9e",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "bd20a19a-f5f9-4c0b-9a68-e047e9bc676a",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Warga sekitar",
+            "Pelaku UMKM",
+            "Pekerja pariwisata",
+            "Pelaku budaya",
+            "Tokoh/komunitas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fb0a9e4a-7d27-4a61-9b00-b996ff63a3b8",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ff29b18b-2fec-4dfb-a64c-e6e8d6226368",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Pariwisata membuka peluang pendapatan bagi warga",
+            "Masyarakat lokal terlibat dalam pengambilan keputusan",
+            "Budaya dan tradisi lokal dihormati dan dilestarikan",
+            "Pengelolaan wisata menjaga kebersihan dan lingkungan",
+            "Manfaat dan beban pariwisata dirasakan secara adil"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "4aefbc59-7530-49be-9415-c9004a3b3bbe",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "7f6f5e79-5952-4930-9894-cd0beb56f29d",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "6c43a628-733a-47f7-a24b-fdaa45c77d58",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Pariwisata membuka peluang pendapatan bagi warga",
+            "Masyarakat lokal terlibat dalam pengambilan keputusan",
+            "Budaya dan tradisi lokal dihormati dan dilestarikan",
+            "Pengelolaan wisata menjaga kebersihan dan lingkungan",
+            "Manfaat dan beban pariwisata dirasakan secara adil"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ee3ea3b2-cae3-4dd2-ae89-0fc12ef0c0ae",
+      "type": "textarea",
+      "title": "Apa prioritas agar pariwisata memberi manfaat lebih besar bagi masyarakat lokal?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

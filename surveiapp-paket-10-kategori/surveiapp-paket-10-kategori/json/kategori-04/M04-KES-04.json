@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "a311f104-a004-4972-a455-81ad52c831c9",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Survei Pengalaman Pasien dan Keluarga Rawat Inap",
+    "description": "Menilai komunikasi perawatan, respons kebutuhan, kebersihan, kenyamanan, informasi obat, dan persiapan pulang. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pasien dewasa atau keluarga pendamping yang mengalami rawat inap dan memahami proses perawatan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Rumah Sakit, Klinik & Lembaga Kesehatan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Pengalaman Pasien dan Keluarga Rawat Inap",
+    "description": "Menilai komunikasi perawatan, respons kebutuhan, kebersihan, kenyamanan, informasi obat, dan persiapan pulang.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "9dc639cd-3fcc-4ae2-acf3-a8dc2ac846cd",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ddd98fa6-1c80-44f9-9d65-520430c7a220",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Penyakit akut",
+            "Tindakan operasi",
+            "Persalinan",
+            "Perawatan lanjutan",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b803c5c5-426e-459b-9df8-1c07788fd288",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "cad22fb4-f0de-43b7-ac8f-4b950ba995d2",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Informasi rencana perawatan disampaikan dengan jelas",
+            "Petugas merespons kebutuhan pasien dengan baik",
+            "Kebersihan ruang dan fasilitas terjaga",
+            "Informasi obat dan tindakan mudah dipahami",
+            "Persiapan pulang dan tindak lanjut dijelaskan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "852072d6-ed29-4f97-bd7a-76f911aa13bc",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "a6e2f3e8-c6f0-4b76-969d-8001fb403a91",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "ac6bfe44-3e07-4bbb-a05e-3bdc7a2c289e",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Informasi rencana perawatan disampaikan dengan jelas",
+            "Petugas merespons kebutuhan pasien dengan baik",
+            "Kebersihan ruang dan fasilitas terjaga",
+            "Informasi obat dan tindakan mudah dipahami",
+            "Persiapan pulang dan tindak lanjut dijelaskan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fa994c6a-bfd5-408b-938c-c6824efac42e",
+      "type": "textarea",
+      "title": "Apa yang dapat dilakukan rumah sakit agar proses perawatan lebih nyaman dan aman?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

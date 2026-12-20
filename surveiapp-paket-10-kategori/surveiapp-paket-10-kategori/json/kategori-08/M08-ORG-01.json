@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "70efafb3-a03c-4ff5-92d0-b04d19508274",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Survei Kepuasan dan Keterlibatan Anggota Organisasi",
+    "description": "Mengukur manfaat keanggotaan, komunikasi, layanan anggota, partisipasi, transparansi, dan rasa memiliki. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Anggota aktif organisasi, asosiasi, atau perkumpulan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Organisasi, Asosiasi & Kelembagaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kepuasan dan Keterlibatan Anggota Organisasi",
+    "description": "Mengukur manfaat keanggotaan, komunikasi, layanan anggota, partisipasi, transparansi, dan rasa memiliki.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "210c8f05-0e13-4ad1-b82b-c9d2a5dbede9",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "438cf45b-439f-4a9f-a957-fad871b57f1d",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Anggota baru",
+            "Anggota aktif",
+            "Pengurus",
+            "Anggota kehormatan",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "9d1dab19-7bd8-4a27-b5bc-44b38dbee27d",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b5d43c39-c8f6-4af3-8114-02477dd02586",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Manfaat keanggotaan sesuai kebutuhan saya",
+            "Informasi organisasi disampaikan secara terbuka",
+            "Pengurus merespons kebutuhan anggota",
+            "Anggota memiliki kesempatan berpartisipasi",
+            "Pengelolaan organisasi dipercaya anggota"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "35c15da4-5064-4091-8792-a7b2bdd6e1aa",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "d0cf20ed-a2da-4b74-a0dd-1da1efa8b6d7",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "19cb4085-5662-4e19-b55a-41376b5db144",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Manfaat keanggotaan sesuai kebutuhan saya",
+            "Informasi organisasi disampaikan secara terbuka",
+            "Pengurus merespons kebutuhan anggota",
+            "Anggota memiliki kesempatan berpartisipasi",
+            "Pengelolaan organisasi dipercaya anggota"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "20d1d468-6077-4619-94c7-856db47ccfa4",
+      "type": "textarea",
+      "title": "Program atau layanan apa yang paling dibutuhkan anggota?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

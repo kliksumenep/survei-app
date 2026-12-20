@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "2edb4af6-3272-437d-b4e8-d0d744a9b62f",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Kepuasan Masyarakat terhadap Layanan Tatap Muka",
+    "description": "Mengukur kemudahan akses, kejelasan prosedur, waktu layanan, sikap petugas, dan kepastian hasil layanan publik. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Masyarakat yang baru-baru ini mengakses layanan tatap muka instansi pemerintah."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Instansi Pemerintah & Layanan Publik",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Kepuasan Masyarakat terhadap Layanan Tatap Muka",
+    "description": "Mengukur kemudahan akses, kejelasan prosedur, waktu layanan, sikap petugas, dan kepastian hasil layanan publik.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "524f7aec-793d-4e5c-9663-4778e67e8bc3",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7fa8e669-cf8b-472d-87cd-c00bfd3b2154",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Administrasi kependudukan",
+            "Perizinan",
+            "Pajak/retribusi",
+            "Bantuan sosial",
+            "Layanan umum lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f6f2910b-3b9a-45f7-a99d-3bf2fd32c25a",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "81150f5d-3a74-406f-bc9c-7bf570a56845",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Informasi persyaratan mudah ditemukan dan dipahami",
+            "Alur dan persyaratan layanan jelas",
+            "Waktu penyelesaian sesuai informasi yang diberikan",
+            "Petugas melayani secara sopan dan profesional",
+            "Hasil layanan diterima sesuai kebutuhan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "09d8fda1-b71f-44c4-a950-10ab82d22439",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "756e57ac-d91d-44e3-83fc-9beb5543751c",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "faa61d47-4275-46ae-8448-70b1fe9ef3f8",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Informasi persyaratan mudah ditemukan dan dipahami",
+            "Alur dan persyaratan layanan jelas",
+            "Waktu penyelesaian sesuai informasi yang diberikan",
+            "Petugas melayani secara sopan dan profesional",
+            "Hasil layanan diterima sesuai kebutuhan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "6eea89cb-89fb-4e09-a866-1a8eaa65730c",
+      "type": "textarea",
+      "title": "Apa perbaikan paling penting agar layanan tatap muka lebih mudah dan cepat?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

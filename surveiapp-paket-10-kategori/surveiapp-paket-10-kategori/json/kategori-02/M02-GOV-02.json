@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "b9f48218-2513-4f19-a736-6184d8272193",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Pengalaman Pengguna Layanan Digital Pemerintah",
+    "description": "Menilai kemudahan penggunaan, aksesibilitas, keandalan, keamanan informasi, dan penyelesaian layanan digital. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Warga atau pelaku usaha yang pernah menggunakan aplikasi/portal layanan pemerintah."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Instansi Pemerintah & Layanan Publik",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Pengalaman Pengguna Layanan Digital Pemerintah",
+    "description": "Menilai kemudahan penggunaan, aksesibilitas, keandalan, keamanan informasi, dan penyelesaian layanan digital.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "a7015548-e8de-49ae-9208-0e350075b056",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5e6e4dd0-1dd6-46e6-ae23-2adfac43d5f9",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Portal perizinan",
+            "Administrasi kependudukan",
+            "Pajak/retribusi",
+            "Pengaduan publik",
+            "Layanan bantuan sosial"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "784b7cf5-77e2-4767-8d3f-d6d37c8f20c5",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d8e3959b-6a1e-4f29-9160-25ab125861f3",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Pendaftaran dan navigasi layanan mudah dipahami",
+            "Informasi status permohonan mudah dipantau",
+            "Sistem dapat diakses dengan stabil",
+            "Petunjuk dan bantuan digital memadai",
+            "Saya memahami bagaimana data pribadi digunakan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d863112c-dc5d-4e68-9f07-08b086cc9395",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "a8c9a6aa-4e3b-41cc-8af8-3a39cac92c2d",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "b5653685-3a23-4200-908c-8de3d1cc0dd2",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Pendaftaran dan navigasi layanan mudah dipahami",
+            "Informasi status permohonan mudah dipantau",
+            "Sistem dapat diakses dengan stabil",
+            "Petunjuk dan bantuan digital memadai",
+            "Saya memahami bagaimana data pribadi digunakan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ce15b4b8-e3df-4fbb-af63-dd8eaeebf181",
+      "type": "textarea",
+      "title": "Kendala apa yang paling sering Anda alami ketika menggunakan layanan digital?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

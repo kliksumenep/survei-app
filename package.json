@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "test": "node --test",
-    "vendor:report": "node scripts/vendor-report-libraries.mjs"
+    "vendor:report": "node scripts/vendor-report-libraries.mjs",
+    "report:test-design": "node scripts/create-report-token-font-test.mjs",
+    "report:test-academic-components": "node scripts/create-academic-component-test.mjs"
   },
   "dependencies": {
     "exceljs": "4.4.0",

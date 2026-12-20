@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "271b2bbf-59c6-432f-b5f8-df2f6ee79cfb",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Tata Kelola dan Transparansi Organisasi",
+    "description": "Menilai kejelasan struktur, proses pengambilan keputusan, akuntabilitas, komunikasi, dan pengelolaan konflik kepentingan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pengurus, anggota, atau pemangku kepentingan yang memahami tata kelola organisasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Organisasi, Asosiasi & Kelembagaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Tata Kelola dan Transparansi Organisasi",
+    "description": "Menilai kejelasan struktur, proses pengambilan keputusan, akuntabilitas, komunikasi, dan pengelolaan konflik kepentingan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "f29d0571-5d89-4110-b368-6ed105483c79",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "2cb89827-b47f-4716-bd92-fe68689e72f1",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pusat",
+            "Wilayah/cabang",
+            "Komisariat/unit",
+            "Komunitas lokal",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7cf88670-5639-40a2-a5b6-5aa24248815f",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b56a86fb-dc0d-4c88-98a7-dd30c6271580",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Pembagian peran dan tanggung jawab jelas",
+            "Keputusan penting dikomunikasikan kepada anggota",
+            "Penggunaan sumber daya dapat dipertanggungjawabkan",
+            "Aturan organisasi diterapkan secara konsisten",
+            "Mekanisme aspirasi dan pengaduan tersedia"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8fbc58ba-54c8-427c-9ae9-ab6a95f1454c",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "954938ed-49f8-4888-be6c-0c6bda6d3ae3",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "9667cf18-0513-4c58-ab12-6575033e3c7b",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Pembagian peran dan tanggung jawab jelas",
+            "Keputusan penting dikomunikasikan kepada anggota",
+            "Penggunaan sumber daya dapat dipertanggungjawabkan",
+            "Aturan organisasi diterapkan secara konsisten",
+            "Mekanisme aspirasi dan pengaduan tersedia"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "3c2ffd64-50fd-487b-ae66-ea445ef70c17",
+      "type": "textarea",
+      "title": "Perubahan tata kelola apa yang paling mendesak dilakukan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

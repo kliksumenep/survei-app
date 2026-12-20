@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "6861b9f6-20b5-4302-963e-040ea825b46a",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Kepuasan dan Loyalitas Pelanggan",
+    "description": "Mengukur pengalaman pelanggan, kualitas produk/layanan, nilai yang diterima, penanganan keluhan, dan niat membeli kembali. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pelanggan yang pernah membeli atau menggunakan produk/jasa perusahaan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Perusahaan & Dunia Usaha",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kepuasan dan Loyalitas Pelanggan",
+    "description": "Mengukur pengalaman pelanggan, kualitas produk/layanan, nilai yang diterima, penanganan keluhan, dan niat membeli kembali.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "3825c0c0-5962-41ef-9e04-0ffaa7829093",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "3828a6b4-f081-43dc-9383-e1429f31f5f9",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Produk fisik",
+            "Jasa profesional",
+            "Ritel/toko",
+            "Layanan berlangganan",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "36c895bb-24f0-49f0-baf6-97ac81ac7265",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "2bbb6320-b805-4ba1-a65c-3e8de500202b",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Produk/jasa sesuai dengan informasi yang dijanjikan",
+            "Kualitas produk/jasa memenuhi harapan",
+            "Harga sebanding dengan manfaat yang diterima",
+            "Proses transaksi mudah dan nyaman",
+            "Keluhan ditangani dengan baik"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f1bc349d-2b38-495d-a528-b570c912a249",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "d1226fed-990f-4504-a7f5-d8a3701d6e43",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "4136cb3a-305f-4331-85ec-2017e51a5c89",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Produk/jasa sesuai dengan informasi yang dijanjikan",
+            "Kualitas produk/jasa memenuhi harapan",
+            "Harga sebanding dengan manfaat yang diterima",
+            "Proses transaksi mudah dan nyaman",
+            "Keluhan ditangani dengan baik"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d1c787fe-53bb-4422-a9b0-ff092c574af7",
+      "type": "textarea",
+      "title": "Apa satu hal yang paling perlu ditingkatkan agar Anda kembali menggunakan produk/jasa kami?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

@@ -77,6 +77,72 @@ test("production report uses only the active snapshot and real responses", () =>
   assert.equal(report.sections.some(section => section.id === "appendices"), true);
 });
 
+test("production checkbox findings use the highest valid selection count", () => {
+  const options = ["Platform pembelajaran", "Belajar bersama teman", "Diskusi kelas", "Bahan bacaan"];
+  const checkboxProject = makeProject({
+    versions: [{
+      id: "22222222-2222-4222-8222-222222222222",
+      versionNumber: 2,
+      snapshot: {
+        schemaVersion: 2,
+        survey: { title: "Survei Kepuasan" },
+        questions: [{
+          questionId: "q-sources",
+          title: "Sumber belajar",
+          type: "checkbox",
+          required: false,
+          typeSettings: { checkbox: { options } }
+        }]
+      }
+    }]
+  });
+  const responses = Array.from({ length: 11 }, (_, index) => ({
+    id: `checkbox-response-${index + 1}`,
+    survey_version_id: checkboxProject.latestPublishedVersionId,
+    answers: {
+      "q-sources": index < 7
+        ? ["Platform pembelajaran"]
+        : index < 9
+          ? ["Belajar bersama teman"]
+          : ["Diskusi kelas"]
+    }
+  }));
+  const report = createProductionReportDocument(checkboxProject, responses);
+  const checkboxResult = report.question_statistics[0];
+  assert.equal(checkboxResult.valid_response_count, 11);
+  assert.equal(
+    checkboxResult.distribution.find(item => item.value === "Platform pembelajaran").count,
+    7
+  );
+  assert.equal(report.findings[0].text.includes('"Platform pembelajaran" paling banyak dipilih (7 dari 11 jawaban'), true);
+
+  const tieResponses = Array.from({ length: 11 }, (_, index) => ({
+    ...responses[index],
+    answers: {
+      "q-sources": [options[index % 3]]
+    }
+  }));
+  const tieReport = createProductionReportDocument(checkboxProject, tieResponses);
+  assert.equal(
+    tieReport.findings[0].text.includes(`"${options[0]}" paling banyak dipilih (4 dari 11 jawaban`),
+    true
+  );
+
+  const invalidResponses = responses.map(response => ({
+    ...response,
+    answers: { "q-sources": ["Opsi tidak valid"] }
+  }));
+  const invalidReport = createProductionReportDocument(checkboxProject, invalidResponses);
+  assert.equal(invalidReport.question_statistics[0].valid_response_count, 0);
+  assert.equal(invalidReport.findings.length, 0);
+
+  const emptyReport = createProductionReportDocument(checkboxProject, []);
+  assert.equal(emptyReport.question_statistics.length, 1);
+  assert.equal(emptyReport.question_statistics[0].valid_response_count, 0);
+  assert.equal(emptyReport.response_count, 0);
+  assert.equal(emptyReport.findings.length, 0);
+});
+
 test("production report explicitly reports missing publication or responses", () => {
   const unpublished = makeProject({ latestPublishedVersionId: null, versions: [] });
   const report = createProductionReportDocument(unpublished, []);

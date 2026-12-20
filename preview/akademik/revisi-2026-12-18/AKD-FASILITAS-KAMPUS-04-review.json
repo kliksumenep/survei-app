@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "907a1ec5-19f4-43d9-8c08-c49d6ce342c0",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Kepuasan Mahasiswa terhadap Fasilitas Kampus",
+    "description": "Menilai kondisi dan kecukupan fasilitas kampus yang mendukung kegiatan akademik dan nonakademik berdasarkan pengalaman mahasiswa.",
+    "surveyInfo": "Jawablah berdasarkan fasilitas kampus yang Anda gunakan dalam 12 bulan terakhir. Pada matriks, pilih Tidak menggunakan/tidak dapat menilai untuk fasilitas yang belum pernah Anda gunakan atau tidak dapat Anda nilai. Partisipasi sukarela; jangan mencantumkan informasi pribadi.",
+    "criteria": [
+      "Mahasiswa aktif pada perguruan tinggi.",
+      "Dalam 12 bulan terakhir pernah menggunakan setidaknya satu fasilitas kampus."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Perguruan Tinggi",
+    "category": "Pendidikan Tinggi",
+    "responsible": {
+      "name": "Tim Evaluasi Sarana dan Prasarana",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "questions": [
+    {
+      "questionId": "13469b66-919b-4521-a486-bb4d018d9ee2",
+      "type": "input",
+      "title": "Apa fakultas dan program studi Anda?",
+      "description": "Opsional; jangan menuliskan nama atau nomor identitas.",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Fakultas dan program studi",
+          "min": "",
+          "max": ""
+        }
+      }
+    },
+    {
+      "questionId": "0eaad647-c342-40c8-9c31-44d1513012e0",
+      "type": "checkbox",
+      "title": "Fasilitas apa saja yang Anda gunakan dalam 12 bulan terakhir?",
+      "description": "Pilih semua yang sesuai. Pertanyaan berikut memberi opsi tidak dapat menilai untuk fasilitas yang tidak Anda gunakan.",
+      "required": true,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Ruang kelas",
+            "Perpustakaan",
+            "Laboratorium atau ruang praktik",
+            "Fasilitas internet dan Wi-Fi",
+            "Ruang diskusi atau ruang belajar",
+            "Toilet dan sanitasi",
+            "Keamanan area kampus",
+            "Kenyamanan lingkungan kampus",
+            "Kantin",
+            "Tempat ibadah",
+            "Area parkir",
+            "Fasilitas olahraga",
+            "Layanan kesehatan kampus"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a2ed5b17-faa9-40cb-b1ff-febcee25d81a",
+      "type": "radio",
+      "title": "Seberapa sering Anda menggunakan fasilitas kampus?",
+      "description": "Pilih berdasarkan pola penggunaan dalam 12 bulan terakhir.",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Setiap hari atau hampir setiap hari",
+            "Beberapa kali dalam seminggu",
+            "Sekali dalam seminggu",
+            "Beberapa kali dalam sebulan",
+            "Beberapa kali dalam setahun",
+            "Tidak ingat"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "6a30c2f4-77a1-4f4a-9c2a-d3cb2ef23d78",
+      "type": "matrix",
+      "title": "Bagaimana penilaian Anda terhadap fasilitas kampus berikut?",
+      "description": "Pilih satu jawaban pada setiap baris. Gunakan opsi Tidak menggunakan/tidak dapat menilai bila sesuai.",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Kondisi ruang kelas",
+            "Fasilitas dan sumber belajar perpustakaan",
+            "Laboratorium dan fasilitas praktik",
+            "Ketersediaan dan kualitas internet kampus",
+            "Ruang diskusi atau ruang belajar",
+            "Kebersihan toilet dan sanitasi",
+            "Keamanan area kampus",
+            "Kenyamanan lingkungan kampus",
+            "Kantin",
+            "Tempat ibadah",
+            "Area parkir",
+            "Fasilitas olahraga",
+            "Layanan kesehatan kampus"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas",
+            "Tidak menggunakan/tidak dapat menilai"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "631ef948-a208-4348-9073-f9e25b9e407e",
+      "type": "stars",
+      "title": "Secara keseluruhan, seberapa puas Anda terhadap fasilitas kampus?",
+      "description": "Nilai fasilitas yang relevan dengan pengalaman Anda dari 1 sampai 5 bintang.",
+      "required": true,
+      "typeSettings": {
+        "stars": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "questionId": "ea97b374-834b-40ce-9103-705e8952c8e2",
+      "type": "input",
+      "title": "Fasilitas apa yang paling perlu ditingkatkan, dan apa alasannya?",
+      "description": "Jawaban opsional; jangan mencantumkan informasi pribadi.",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Tuliskan fasilitas dan saran perbaikannya",
+          "min": "",
+          "max": ""
+        }
+      }
+    }
+  ],
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Fasilitas Kampus",
+    "description": "Rancangan review survei fasilitas dan infrastruktur kampus.",
+    "image": ""
+  }
+}

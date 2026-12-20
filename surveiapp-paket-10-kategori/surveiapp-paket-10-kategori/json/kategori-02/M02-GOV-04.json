@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "324f6b56-6390-4b78-869e-1991278d6997",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Efektivitas Penanganan Pengaduan Masyarakat",
+    "description": "Menilai kemudahan kanal pengaduan, respons awal, tindak lanjut, transparansi status, dan penyelesaian aduan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Masyarakat yang pernah menyampaikan pengaduan atau aspirasi kepada instansi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Instansi Pemerintah & Layanan Publik",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Efektivitas Penanganan Pengaduan Masyarakat",
+    "description": "Menilai kemudahan kanal pengaduan, respons awal, tindak lanjut, transparansi status, dan penyelesaian aduan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "4e2c1a60-f64b-4f46-a6f3-379e03d1301b",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "3f98e9dd-42c0-454b-9837-5f86c876519c",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Loket langsung",
+            "Telepon/hotline",
+            "WhatsApp",
+            "Aplikasi/website",
+            "Media sosial"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "94cd7e66-4b34-4ffd-9cea-21d6dd2cd3c2",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8abd379a-c5e9-48c8-a2a6-2eb68132c707",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Kanal pengaduan mudah ditemukan dan digunakan",
+            "Pengaduan mendapat konfirmasi penerimaan",
+            "Petugas menindaklanjuti dalam waktu wajar",
+            "Informasi perkembangan penanganan jelas",
+            "Penyelesaian pengaduan menjawab masalah"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f8cfbd05-28bd-494d-a265-b35360e1b0d6",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "9af49b2f-2a1e-4df3-b755-d43ddaf8aadb",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "7b6d424c-1f8d-43c7-a487-d41799acbdea",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Kanal pengaduan mudah ditemukan dan digunakan",
+            "Pengaduan mendapat konfirmasi penerimaan",
+            "Petugas menindaklanjuti dalam waktu wajar",
+            "Informasi perkembangan penanganan jelas",
+            "Penyelesaian pengaduan menjawab masalah"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ee56c381-7e84-4db9-a5fb-39c1e80a5480",
+      "type": "textarea",
+      "title": "Apa yang perlu diperbaiki agar pengaduan masyarakat ditangani lebih efektif?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

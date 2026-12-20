@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "44f39dce-408e-4bf5-ab72-cf995eefd307",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Kesadaran dan Persepsi Merek",
+    "description": "Mengukur tingkat pengenalan merek, asosiasi, kepercayaan, pembeda, dan pertimbangan pembelian. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Konsumen pada pasar sasaran, baik yang mengenal maupun belum mengenal merek."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Perusahaan & Dunia Usaha",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kesadaran dan Persepsi Merek",
+    "description": "Mengukur tingkat pengenalan merek, asosiasi, kepercayaan, pembeda, dan pertimbangan pembelian.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "39077d8a-b4ee-4208-9b3a-1d27cfb26547",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0b646216-6998-4db9-bd56-710334a44f19",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pernah membeli",
+            "Pernah melihat/promosi",
+            "Mengenal dari rekomendasi",
+            "Baru mendengar",
+            "Tidak mengenal"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "34f2979d-de99-432b-93a8-54d937b2f206",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5aa6cecc-3f4b-4a6c-ad34-3675bd5620dd",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Saya mengenal merek/perusahaan ini",
+            "Saya memahami produk atau layanan yang ditawarkan",
+            "Merek ini memiliki ciri pembeda yang jelas",
+            "Saya percaya pada kualitas merek ini",
+            "Merek ini masuk dalam pertimbangan pembelian saya"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "57fb4cc2-d05c-4f86-bb9a-ebef580bbcef",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "cbfce9da-9338-4a6c-b37e-1aa4e46198d4",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "da586a0f-99a8-49d9-8d95-76f754a2a3db",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Saya mengenal merek/perusahaan ini",
+            "Saya memahami produk atau layanan yang ditawarkan",
+            "Merek ini memiliki ciri pembeda yang jelas",
+            "Saya percaya pada kualitas merek ini",
+            "Merek ini masuk dalam pertimbangan pembelian saya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "879107a9-2c09-45c0-a778-dfb55f0c53d7",
+      "type": "textarea",
+      "title": "Apa kesan atau asosiasi pertama yang muncul ketika mendengar nama merek ini?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

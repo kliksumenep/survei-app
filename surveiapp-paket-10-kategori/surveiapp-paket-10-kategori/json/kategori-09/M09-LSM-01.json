@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "5b46be7a-dfcd-43f7-aebc-ce7ee7eae9bc",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Survei Kepuasan Penerima Manfaat Program Sosial",
+    "description": "Mengukur kesesuaian bantuan, akses, ketepatan sasaran, perlakuan, mekanisme umpan balik, dan manfaat program. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Penerima manfaat atau anggota rumah tangga sasaran program sosial."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "LSM, Yayasan & Pemberdayaan Masyarakat",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kepuasan Penerima Manfaat Program Sosial",
+    "description": "Mengukur kesesuaian bantuan, akses, ketepatan sasaran, perlakuan, mekanisme umpan balik, dan manfaat program.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "e22cb527-8a9b-48a0-87cf-4f6a34890b38",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "39732170-88dd-41c8-bcb9-ce8f0adaf841",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Bantuan kebutuhan dasar",
+            "Pendidikan",
+            "Kesehatan",
+            "Pemberdayaan ekonomi",
+            "Perlindungan sosial"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fe963749-2967-4726-81a5-141bbaba95a9",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d898f6c8-bc5b-4b34-910b-66f2b45d061b",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Informasi program mudah dipahami",
+            "Proses mengakses bantuan jelas dan tidak memberatkan",
+            "Bantuan sesuai kebutuhan utama penerima",
+            "Penerima diperlakukan dengan hormat dan tanpa diskriminasi",
+            "Tersedia cara menyampaikan keluhan atau masukan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "33bd4fd3-ca94-4bdf-944a-00da9a90db47",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "7a36ea1a-9537-4c9c-a85d-9d60707a3240",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "e038bc4f-b5ca-4386-836c-ed3dd813b3e6",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Informasi program mudah dipahami",
+            "Proses mengakses bantuan jelas dan tidak memberatkan",
+            "Bantuan sesuai kebutuhan utama penerima",
+            "Penerima diperlakukan dengan hormat dan tanpa diskriminasi",
+            "Tersedia cara menyampaikan keluhan atau masukan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "e35780a4-3023-4ce8-bede-8036b1261954",
+      "type": "textarea",
+      "title": "Apa perubahan yang paling dibutuhkan agar program lebih bermanfaat?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

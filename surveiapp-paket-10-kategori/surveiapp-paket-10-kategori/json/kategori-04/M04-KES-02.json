@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "aa4e0604-b8b3-4bfa-a29e-a5021c8dcd05",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Fasilitas dan Lingkungan Rumah Sakit/Klinik",
+    "description": "Mengukur kebersihan, kenyamanan, aksesibilitas, petunjuk arah, fasilitas pendamping, dan keamanan lingkungan layanan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pasien atau pengunjung yang menggunakan fasilitas rumah sakit/klinik."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Rumah Sakit, Klinik & Lembaga Kesehatan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Fasilitas dan Lingkungan Rumah Sakit/Klinik",
+    "description": "Mengukur kebersihan, kenyamanan, aksesibilitas, petunjuk arah, fasilitas pendamping, dan keamanan lingkungan layanan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "338918f9-026c-47f7-9eb2-3af7d07a6cc1",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "3d7e5c57-a6ba-42e4-bd93-1cfc5f917837",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Ruang tunggu",
+            "Toilet dan sanitasi",
+            "Parkir dan akses",
+            "Petunjuk arah",
+            "Fasilitas pendamping"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0d999205-f358-4443-a69c-3127fb0f5bb4",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f2585866-4196-41b8-a2b9-07dd502207ca",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Area pelayanan terjaga kebersihannya",
+            "Ruang tunggu nyaman dan memadai",
+            "Petunjuk arah mudah dipahami",
+            "Fasilitas ramah bagi lansia dan penyandang disabilitas",
+            "Keamanan dan privasi pengunjung terjaga"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "2ffe101f-4cce-4d39-9387-eb8b09893a30",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5ca51eeb-d388-4551-beb3-6552315c92af",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "d12cf558-fb4f-454b-ba74-8b3af73f69d9",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Area pelayanan terjaga kebersihannya",
+            "Ruang tunggu nyaman dan memadai",
+            "Petunjuk arah mudah dipahami",
+            "Fasilitas ramah bagi lansia dan penyandang disabilitas",
+            "Keamanan dan privasi pengunjung terjaga"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "760b8c6d-2167-4d8e-b570-78c1f0952077",
+      "type": "textarea",
+      "title": "Fasilitas apa yang paling mendesak untuk ditingkatkan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "00f6685e-be7a-42c6-9056-c681a06cb07b",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Pemetaan Pemangku Kepentingan dan Kolaborasi",
+    "description": "Mengidentifikasi aktor kunci, kepentingan, pengaruh, hubungan kerja, potensi kolaborasi, dan hambatan koordinasi. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Perwakilan lembaga/komunitas yang memahami ekosistem program atau isu yang dipetakan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Lembaga Riset & Konsultan Survei",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Pemetaan Pemangku Kepentingan dan Kolaborasi",
+    "description": "Mengidentifikasi aktor kunci, kepentingan, pengaruh, hubungan kerja, potensi kolaborasi, dan hambatan koordinasi.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "de7b1149-86f9-483a-9777-bd0636cd546d",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "42fcc5ea-c359-4cdc-8507-20a6636750c2",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pemerintah",
+            "Dunia usaha",
+            "Akademisi/peneliti",
+            "Komunitas/masyarakat",
+            "Organisasi sosial"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "27a40ad4-0157-4dc9-a97f-6d74cc66bf62",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fa3823b6-a3bd-4f40-943f-533b106dd371",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Aktor utama dan perannya telah teridentifikasi",
+            "Komunikasi antar-pemangku kepentingan berjalan",
+            "Kepentingan dan potensi kontribusi dipahami",
+            "Mekanisme koordinasi cukup jelas",
+            "Terdapat peluang kolaborasi yang realistis"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "290b0d4f-8e39-4953-85cd-d6ff8670c30e",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "02471b77-b48e-451b-953a-134e652c9679",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "8bb37d09-8155-4f65-ac68-7c1d34054e52",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Aktor utama dan perannya telah teridentifikasi",
+            "Komunikasi antar-pemangku kepentingan berjalan",
+            "Kepentingan dan potensi kontribusi dipahami",
+            "Mekanisme koordinasi cukup jelas",
+            "Terdapat peluang kolaborasi yang realistis"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "dbdeac8b-8bc5-490d-aa49-b3553969eece",
+      "type": "textarea",
+      "title": "Pihak mana yang perlu dilibatkan tetapi saat ini belum terhubung?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

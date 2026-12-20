@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "2588f2d4-cf69-4cd2-bff3-3be985c59dbd",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Pengalaman dan Kepuasan Pengunjung Destinasi Wisata",
+    "description": "Mengukur daya tarik, aksesibilitas, fasilitas, kebersihan, layanan, keamanan, dan niat berkunjung kembali. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Wisatawan yang baru saja mengunjungi destinasi wisata yang dievaluasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Pariwisata, Event & Perhotelan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Pengalaman dan Kepuasan Pengunjung Destinasi Wisata",
+    "description": "Mengukur daya tarik, aksesibilitas, fasilitas, kebersihan, layanan, keamanan, dan niat berkunjung kembali.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "9b08fa35-c3b3-454f-a182-f93adbbe6e50",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a4a00c79-adf7-4d02-87d2-3feb7ee8ca2d",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Keluarga",
+            "Teman",
+            "Pasangan",
+            "Rombongan/sekolah",
+            "Sendiri"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5d3bb621-e80c-4c41-ae8c-6e62289e6f2e",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f91682c9-c86c-42a7-8db8-ca338012eb2e",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Daya tarik destinasi sesuai harapan",
+            "Akses menuju destinasi mudah dan jelas",
+            "Fasilitas umum memadai dan terawat",
+            "Kebersihan dan pengelolaan lingkungan baik",
+            "Informasi dan layanan pengunjung mudah diperoleh"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a784f1a6-bb73-418d-98f7-9da4c797ea26",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "2a489722-b7eb-4f7a-af06-7f834dc66766",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5fce6ffd-3fb1-4eb6-b6bc-0c63d4643931",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Daya tarik destinasi sesuai harapan",
+            "Akses menuju destinasi mudah dan jelas",
+            "Fasilitas umum memadai dan terawat",
+            "Kebersihan dan pengelolaan lingkungan baik",
+            "Informasi dan layanan pengunjung mudah diperoleh"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0521b9e8-3ab6-4259-8b94-45c7bdbcd5da",
+      "type": "textarea",
+      "title": "Apa hal utama yang perlu ditingkatkan agar kunjungan lebih berkesan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

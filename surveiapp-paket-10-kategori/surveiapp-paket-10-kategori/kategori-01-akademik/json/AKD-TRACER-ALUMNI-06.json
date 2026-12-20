@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "8977c701-6c40-432a-bf99-2fe7881128df",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Tracer Study Alumni: Pendidikan, Pekerjaan, dan Relevansi Kompetensi",
+    "description": "Ditujukan kepada alumni untuk memetakan kegiatan setelah lulus, masa tunggu kerja, kesesuaian bidang, dan kebutuhan pengembangan kompetensi.",
+    "surveyInfo": "Survei ini bertujuan mengumpulkan masukan untuk evaluasi dan perbaikan pendidikan tinggi. Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis agregat dan dijaga kerahasiaannya. Waktu pengisian sekitar 5–8 menit.",
+    "criteria": [
+      "Alumni yang telah menyelesaikan pendidikan pada institusi ini.",
+      "Disarankan diisi oleh lulusan dalam lima tahun terakhir."
+    ],
+    "consent": "Saya telah membaca informasi survei, memahami tujuan dan penggunaan data, serta bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Akademik",
+    "category": "Contoh instrumen pendidikan tinggi",
+    "responsible": {
+      "name": "Tim Peneliti / Pengelola Institusi",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Tracer Study Alumni: Pendidikan, Pekerjaan, dan Relevansi Kompetensi",
+    "description": "Melacak transisi lulusan ke dunia kerja, studi lanjut, relevansi kompetensi, dan pengalaman awal karier.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "d1185c23-2b66-46fe-8e59-ea0cc5236ca6",
+      "type": "radio",
+      "title": "Tahun kelulusan Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "2026",
+            "2025",
+            "2024",
+            "2023",
+            "2022",
+            "2021 atau sebelumnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "302bbab2-9f3a-441c-987b-cacf15d880b2",
+      "type": "radio",
+      "title": "Program studi atau bidang pendidikan Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Diisi sesuai daftar program studi institusi",
+            "Lainnya / tidak tercantum"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "62a2640d-8ff2-4f1e-8a62-2873056f99e2",
+      "type": "radio",
+      "title": "Apa kegiatan utama Anda saat ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Bekerja penuh waktu",
+            "Bekerja paruh waktu",
+            "Wirausaha",
+            "Melanjutkan studi",
+            "Mencari pekerjaan",
+            "Mengurus keluarga / kegiatan lain"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fab49056-dc2f-438a-897f-5f370b1eef41",
+      "type": "radio",
+      "title": "Berapa lama waktu yang Anda perlukan untuk memperoleh pekerjaan pertama setelah lulus?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Sudah bekerja sebelum lulus",
+            "Kurang dari 3 bulan",
+            "3–6 bulan",
+            "7–12 bulan",
+            "Lebih dari 12 bulan",
+            "Belum pernah bekerja"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "74b10dc5-6960-4059-bdd8-05664b1acacb",
+      "type": "radio",
+      "title": "Apakah pekerjaan Anda saat ini sesuai dengan bidang pendidikan?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Sangat sesuai",
+            "Sesuai",
+            "Cukup sesuai",
+            "Kurang sesuai",
+            "Tidak sesuai",
+            "Belum bekerja"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "1fb8452e-e804-4186-bfd9-a4fa3bab3e2a",
+      "type": "checkbox",
+      "title": "Dari mana Anda memperoleh informasi atau peluang kerja pertama?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Pusat karier kampus",
+            "Dosen atau program studi",
+            "Alumni / jejaring pribadi",
+            "Portal lowongan kerja",
+            "Media sosial",
+            "Magang / praktik kerja",
+            "Mencari secara mandiri",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "db80e7ea-eae9-4234-87da-9e1f1be48a29",
+      "type": "matrix",
+      "title": "Seberapa besar kompetensi berikut dibutuhkan dalam aktivitas kerja atau studi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Komunikasi lisan dan tulisan",
+            "Berpikir kritis dan pemecahan masalah",
+            "Kerja sama tim",
+            "Literasi digital dan penggunaan teknologi",
+            "Penguasaan bidang keilmuan",
+            "Kemandirian dan adaptasi"
+          ],
+          "cols": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c7ad2c09-51a3-4b50-bed8-80e1077ee0f0",
+      "type": "scale",
+      "title": "Seberapa baik pendidikan yang Anda tempuh membekali kompetensi yang dibutuhkan setelah lulus?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "8bb0e124-f8f5-420f-be90-839c9ce7a6fc",
+      "type": "radio",
+      "title": "Apakah Anda pernah mengikuti pendidikan atau pelatihan tambahan setelah lulus?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Ya, pendidikan formal",
+            "Ya, pelatihan / sertifikasi",
+            "Keduanya",
+            "Tidak"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "1dbe7381-255d-4f5b-9399-5ac0df64d417",
+      "type": "scale",
+      "title": "Seberapa bermanfaat jejaring alumni dan layanan karier institusi bagi perjalanan setelah lulus?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak puas",
+          "maxLabel": "5 · Sangat puas"
+        }
+      }
+    },
+    {
+      "questionId": "0985b2ab-d28c-45b9-93db-3cf553d3086e",
+      "type": "textarea",
+      "title": "Apa kompetensi atau dukungan kampus yang paling perlu diperkuat agar lulusan lebih siap menghadapi dunia kerja?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan saran Anda secara ringkas."
+        }
+      }
+    },
+    {
+      "questionId": "aef4d137-9b48-4300-aeda-6eb2ff50ecbf",
+      "type": "textarea",
+      "title": "Apakah ada informasi tambahan mengenai perjalanan karier atau studi Anda yang ingin disampaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Opsional."
+        }
+      }
+    }
+  ]
+}

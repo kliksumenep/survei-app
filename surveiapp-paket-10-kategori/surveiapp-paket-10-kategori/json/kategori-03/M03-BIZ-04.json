@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "8d2266a9-1736-43db-9305-64f15af01605",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Evaluasi Kualitas Layanan Perusahaan",
+    "description": "Mengukur keandalan, daya tanggap, jaminan, empati, dan fasilitas pendukung layanan perusahaan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pelanggan yang telah menerima layanan perusahaan dalam periode tiga bulan terakhir."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Perusahaan & Dunia Usaha",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Kualitas Layanan Perusahaan",
+    "description": "Mengukur keandalan, daya tanggap, jaminan, empati, dan fasilitas pendukung layanan perusahaan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "8b37952f-8f2d-428c-af95-fc92e3337db3",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "bd9108dd-8df3-4294-ac77-5c0a12470c49",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kantor/cabang",
+            "Telepon",
+            "WhatsApp/chat",
+            "Website/aplikasi",
+            "Kunjungan lapangan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "e44d84ad-ce0a-40b8-b18a-667d7d54265d",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "4e0394ed-c43c-42df-a58b-3de1f34fbb31",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Layanan diberikan sesuai janji",
+            "Permintaan ditangani dengan cepat",
+            "Petugas memiliki pengetahuan yang memadai",
+            "Petugas memahami kebutuhan pelanggan",
+            "Sarana layanan mendukung kenyamanan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "619db5d2-4911-4ff3-8c62-2e0c6501096e",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "31f9e3db-08e1-4137-9370-77ac2176761e",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "eb093875-2f01-4a1d-8839-1bbbaa70a99e",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Layanan diberikan sesuai janji",
+            "Permintaan ditangani dengan cepat",
+            "Petugas memiliki pengetahuan yang memadai",
+            "Petugas memahami kebutuhan pelanggan",
+            "Sarana layanan mendukung kenyamanan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "22a087f2-7645-4c0c-8222-39df6ac51ad1",
+      "type": "textarea",
+      "title": "Pengalaman apa yang paling berkesan, baik positif maupun negatif, saat menerima layanan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

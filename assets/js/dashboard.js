@@ -88,6 +88,29 @@ export async function mountDashboard(root) {
     );
     listSection.appendChild(listHeading);
 
+    const summary = node("section", "dashboard-summary");
+    summary.setAttribute("aria-label", "Ringkasan survei");
+    [
+      [String(surveys.length), "Survei"],
+      [String(draftCount), "Draft"],
+      [String(publishedCount), "Terbit"],
+      [String(responses), "Respons"]
+    ].forEach(([value, label]) => {
+      const card = node("article", "dashboard-stat");
+      card.append(node("strong", "", value), node("span", "", label));
+      summary.appendChild(card);
+    });
+    root.appendChild(summary);
+
+    const createSection = node("section", "dashboard-create");
+    createSection.append(
+      node("h2", "", "Siap membuat survei berikutnya?"),
+      node("p", "", "Pilih contoh siap pakai, lalu sesuaikan dengan kebutuhan Anda.")
+    );
+    const createSurvey = link("+ Buat Survei Baru", "#/buat", "dashboard-button");
+    createSection.appendChild(createSurvey);
+    root.appendChild(createSection);
+
     if (surveys.length) {
       const list = node("div", "dashboard-survey-list");
       surveys.slice(0, 6).forEach(survey => {
@@ -124,29 +147,6 @@ export async function mountDashboard(root) {
       listSection.appendChild(link("Lihat contoh survei", "#/contoh-survei", "dashboard-text-link"));
     }
     root.appendChild(listSection);
-
-    const createSection = node("section", "dashboard-create");
-    createSection.append(
-      node("h2", "", "Siap membuat survei berikutnya?"),
-      node("p", "", "Pilih contoh siap pakai, lalu sesuaikan dengan kebutuhan Anda.")
-    );
-    const createSurvey = link("+ Buat Survei Baru", "#/buat", "dashboard-button");
-    createSection.appendChild(createSurvey);
-    root.appendChild(createSection);
-
-    const summary = node("section", "dashboard-summary");
-    summary.setAttribute("aria-label", "Ringkasan survei");
-    [
-      [String(surveys.length), "Survei"],
-      [String(draftCount), "Draft"],
-      [String(publishedCount), "Terbit"],
-      [String(responses), "Respons"]
-    ].forEach(([value, label]) => {
-      const card = node("article", "dashboard-stat");
-      card.append(node("strong", "", value), node("span", "", label));
-      summary.appendChild(card);
-    });
-    root.appendChild(summary);
 
     if (local.error) {
       root.appendChild(node("p", "dashboard-notice is-error", `Draft lokal tidak dapat ditampilkan: ${local.error}`));

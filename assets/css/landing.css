@@ -1,5 +1,13 @@
 /* Halaman depan, menu, dan editor kuesioner */
 .lp, .ed { max-width: 520px; margin-inline: auto; }
+.lp { max-width: 760px; }
+@media (min-width: 768px) {
+  .lp { max-width: 820px; }
+  .lp-hero { max-width: 720px; }
+  .lp h1 { font-size: 2.5rem; }
+  .lp-hero .btn { max-width: 360px; }
+  .lp-hero .lp-link { max-width: 360px; }
+}
 .lp section { margin-top: 48px; scroll-margin-top: 16px; }
 .lp section:focus { outline: none; }
 .lp section.lp-hero { margin-top: 32px; }

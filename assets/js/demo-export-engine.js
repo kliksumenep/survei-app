@@ -4,15 +4,155 @@ import {
   DEMO_DISCLAIMER,
   DEMO_BADGE_LABEL
 } from "./demo-dataset.js";
+import {
+  REPORT_LAYOUT_DEFAULTS,
+  REPORT_PALETTE_SURVEI_GREEN,
+  REPORT_FONT_REGISTRY,
+  mixHex
+} from "./report-design-system.js";
 
 export const DEMO_EXPORT_ENGINE_VERSION = "1.0.0";
 
-const DEFAULT_PRIMARY = "#152D50";
-const DEFAULT_ACCENT = "#16A6C5";
+const DEFAULT_PRIMARY = "#176B55";
+const DEFAULT_ACCENT = "#E7F5EF";
 
+export function formatIndonesianInteger(value) {
+  return new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(Number(value) || 0);
+}
+
+export function formatIndonesianPercentage(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "0%";
+  const formatted = new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: Number.isInteger(number) ? 0 : 1,
+    maximumFractionDigits: 1
+  }).format(number);
+  return `${formatted}%`;
+}
+
+export function formatIndonesianDecimal(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "-";
+  return new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1
+  }).format(number);
+}
+
+export function getIndonesianQuestionType(type) {
+  return ({
+    yesno: "Ya / Tidak",
+    radio: "Pilihan tunggal",
+    checkbox: "Pilihan ganda",
+    scale: "Skala",
+    stars: "Rating bintang",
+    choice_ae: "Pilihan",
+    select: "Daftar pilihan",
+    toggle: "Aktif / Tidak aktif",
+    matrix: "Matriks",
+    ranking: "Peringkat",
+    input: "Isian singkat",
+    textarea: "Isian panjang",
+    datetimeupload: "Tanggal, waktu, atau berkas"
+  })[type] || "Pertanyaan";
+}
+
+function hexToRgb(hex) {
+  const value = /^#[0-9a-f]{6}$/i.test(String(hex || ""))
+    ? String(hex).replace("#", "")
+    : DEFAULT_PRIMARY.replace("#", "");
+  return [
+    Number.parseInt(value.slice(0, 2), 16),
+    Number.parseInt(value.slice(2, 4), 16),
+    Number.parseInt(value.slice(4, 6), 16)
+  ];
+}
+
+function rgbToRelativeLuminance(rgb) {
+  const channels = rgb.map(value => {
+    const channel = value / 255;
+    return channel <= 0.03928
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(first, second) {
+  const lighter = Math.max(
+    rgbToRelativeLuminance(first),
+    rgbToRelativeLuminance(second)
+  );
+  const darker = Math.min(
+    rgbToRelativeLuminance(first),
+    rgbToRelativeLuminance(second)
+  );
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function getReportSafeTextColor(backgroundHex, minimumRatio = 4.5) {
+  const background = hexToRgb(backgroundHex);
+  const darkText = [24, 34, 48];
+  const whiteText = [255, 255, 255];
+  const darkRatio = contrastRatio(darkText, background);
+  const whiteRatio = contrastRatio(whiteText, background);
+  if (darkRatio >= minimumRatio && darkRatio >= whiteRatio) return darkText;
+  if (whiteRatio >= minimumRatio) return whiteText;
+  return darkText;
+}
+
+export function getReportSafePrimaryText(primaryHex) {
+  const primary = hexToRgb(primaryHex);
+  if (contrastRatio(primary, [255, 255, 255]) >= 4.5) return primary;
+  return [24, 34, 48];
+}
+
+export function rgbToReportArgb(rgb) {
+  return `FF${rgb.map(value =>
+    Number(value).toString(16).padStart(2, "0")
+  ).join("").toUpperCase()}`;
+}
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+async function prepareAcademicPdfFonts(doc, options = {}) {
+  async function readFont(weight) {
+    if (options.fontData?.[weight.file]) return options.fontData[weight.file];
+    if (globalThis.process?.versions?.node) {
+      const { readFile } = await import("node:fs/promises");
+      const bytes = await readFile(weight.path);
+      return bytes.toString("base64");
+    }
+    if (typeof globalThis.fetch === "function") {
+      const response = await globalThis.fetch(weight.path);
+      if (!response.ok) throw new Error(`Font laporan gagal dimuat: ${weight.path}`);
+      const buffer = await response.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      for (let index = 0; index < bytes.length; index += 8192) {
+        binary += String.fromCharCode(...bytes.subarray(index, index + 8192));
+      }
+      return btoa(binary);
+    }
+    throw new Error(`Font laporan belum tersedia untuk pendaftaran PDF: ${weight.path}`);
+  }
+
+  const weights = [
+    [REPORT_FONT_REGISTRY.jakarta.regular, "PlusJakartaSans", "normal"],
+    [REPORT_FONT_REGISTRY.jakarta.bold, "PlusJakartaSansBold", "normal"],
+    [REPORT_FONT_REGISTRY.jakarta.extraBold, "PlusJakartaSansExtraBold", "normal"],
+    [REPORT_FONT_REGISTRY.inter.regular, "Inter", "normal"],
+    [REPORT_FONT_REGISTRY.inter.medium, "InterMedium", "normal"],
+    [REPORT_FONT_REGISTRY.inter.bold, "InterBold", "normal"]
+  ];
+  for (const [weight, family, style] of weights) {
+    const base64 = await readFont(weight);
+    doc.addFileToVFS(weight.file, base64);
+    doc.addFont(weight.file, family, style);
+  }
+  return true;
 }
 
 function sanitizeFilenamePart(value) {
@@ -188,15 +328,10 @@ export function getDemoPdfAppendicesItems(report) {
   if (!isRecord(content)) return [];
 
   const items = [];
-  if (content.master_template_id || content.master_snapshot_version_id) {
-    items.push(
-      `Master / snapshot: ${content.master_template_id || "-"} / ${content.master_snapshot_version_id || "-"}`
-    );
-  }
   if (Array.isArray(content.questions)) {
     content.questions.forEach((question, index) => {
       items.push(
-        `${index + 1}. ${question.title || "Pertanyaan tanpa judul"} (${question.type || "tipe tidak tersedia"})`
+        `${formatIndonesianInteger(index + 1)}. ${question.title || "Pertanyaan tanpa judul"} — ${getIndonesianQuestionType(question.type)}`
       );
     });
   }
@@ -365,7 +500,7 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
   workbook.description = DEMO_DISCLAIMER;
   if (report.data_source === "real") {
     workbook.description = report.presentation?.disclaimer || "";
-    const headerFill = "FF152D50";
+    const headerFill = "FF176B55";
     const realRows = scenario.realResponses || [];
     const questions = [];
     const questionMap = new Map();
@@ -409,7 +544,7 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
     ];
     (analysis.questions || []).forEach(question => stats.addRow({
       question: question.title,
-      type: question.type,
+      type: getIndonesianQuestionType(question.type),
       valid: question.valid_response_count,
       statistics: question.descriptive_statistics
         ? JSON.stringify(question.descriptive_statistics)
@@ -441,7 +576,7 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
       cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
       cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: headerFill } };
     });
-    distribution.getColumn(4).numFmt = "0.00%";
+    distribution.getColumn(4).numFmt = "0.0%";
 
     const profile = workbook.addWorksheet("Profil responden");
     profile.columns = [
@@ -475,8 +610,8 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
       ]))
     }));
     responses.getRow(1).eachCell(cell => {
-      cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
-      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF16A6C5" } };
+      cell.font = { bold: true, color: { argb: "FF176B55" } };
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE7F5EF" } };
     });
 
     const buffer = await workbook.xlsx.writeBuffer();
@@ -487,8 +622,10 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
     };
   }
   const design = report.designer;
-  const primary = design?.design?.primaryColor || "#152D50";
-  const accent = design?.design?.accentColor || "#16A6C5";
+  const primary = design?.design?.primaryColor || DEFAULT_PRIMARY;
+  const accent = design?.design?.accentColor || DEFAULT_ACCENT;
+  const primaryHeaderTextArgb = rgbToReportArgb(getReportSafeTextColor(primary));
+  const accentHeaderTextArgb = rgbToReportArgb(getReportSafeTextColor(accent));
 
   function addTitleSheet(name, lines) {
     const sheet = workbook.addWorksheet(name);
@@ -497,7 +634,7 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
     lines.forEach((line, index) => {
       const row = sheet.addRow(Array.isArray(line) ? line : [line]);
       if (index === 0) {
-        row.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 16 };
+        row.font = { bold: true, color: { argb: primaryHeaderTextArgb }, size: 16 };
         row.fill = { type: "pattern", pattern: "solid", fgColor: { argb: `FF${primary.replace("#", "")}` } };
         row.height = 28;
       }
@@ -519,8 +656,8 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
   ]);
 
   const summary = workbook.getWorksheet("Ringkasan");
-  summary.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" }, size: 14 };
-  summary.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF152D50" } };
+  summary.getRow(1).font = { bold: true, color: { argb: primaryHeaderTextArgb }, size: 14 };
+  summary.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: `FF${primary.replace("#", "")}` } };
   summary.getRow(1).height = 28;
 
   const distributionSheet = workbook.addWorksheet("Distribusi jawaban");
@@ -548,10 +685,10 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
     }
   });
   distributionSheet.getRow(1).eachCell(cell => {
-    cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
-    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF152D50" } };
+    cell.font = { bold: true, color: { argb: primaryHeaderTextArgb } };
+    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: `FF${primary.replace("#", "")}` } };
   });
-  distributionSheet.getColumn(4).numFmt = "0.00%";
+  distributionSheet.getColumn(4).numFmt = "0.0%";
   distributionSheet.addRow([]);
   distributionSheet.addRow(["Disclaimer", DEMO_DISCLAIMER]);
 
@@ -565,7 +702,7 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
   analysis.questions.forEach(question => {
     statsSheet.addRow({
       question: question.title,
-      type: question.type,
+      type: getIndonesianQuestionType(question.type),
       valid: question.valid_response_count,
       summary: question.descriptive_statistics
         ? JSON.stringify(question.descriptive_statistics)
@@ -573,8 +710,8 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
     });
   });
   statsSheet.getRow(1).eachCell(cell => {
-    cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
-    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF152D50" } };
+    cell.font = { bold: true, color: { argb: primaryHeaderTextArgb } };
+    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: `FF${primary.replace("#", "")}` } };
   });
   statsSheet.addRow([]);
   statsSheet.addRow(["Disclaimer", DEMO_DISCLAIMER]);
@@ -595,10 +732,10 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
     }));
   });
   profileSheet.getRow(1).eachCell(cell => {
-    cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
-    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF152D50" } };
+    cell.font = { bold: true, color: { argb: primaryHeaderTextArgb } };
+    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: `FF${primary.replace("#", "")}` } };
   });
-  profileSheet.getColumn(4).numFmt = "0.00%";
+  profileSheet.getColumn(4).numFmt = "0.0%";
   profileSheet.addRow([]);
   profileSheet.addRow(["Disclaimer", DEMO_DISCLAIMER]);
 
@@ -620,8 +757,8 @@ export async function createDemoXlsx(report, scenario, analysis, options = {}) {
     });
   });
   responseSheet.getRow(1).eachCell(cell => {
-    cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
-    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF16A6C5" } };
+    cell.font = { bold: true, color: { argb: accentHeaderTextArgb } };
+    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: `FF${accent.replace("#", "")}` } };
   });
   responseSheet.addRow([]);
   responseSheet.addRow(["Disclaimer", DEMO_DISCLAIMER]);
@@ -644,6 +781,12 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
   if (typeof jsPDF !== "function") throw new Error("Library jsPDF belum dimuat. Jalankan vendor atau muat library report.");
 
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+  const academicDemoVisual =
+    report.template?.id === "academic" &&
+    report.data_source === DEMO_DATA_SOURCE;
+  if (academicDemoVisual) {
+    await prepareAcademicPdfFonts(doc, options);
+  }
   doc.setProperties({
     title: report.title,
     subject: "Laporan data simulasi",
@@ -678,6 +821,13 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
   }
   const primary = hexRgb(primaryHex);
   const accent = hexRgb(accentHex);
+  const primaryTextOnWhite = getReportSafePrimaryText(primaryHex);
+  const primaryHeaderText = getReportSafeTextColor(primaryHex);
+  const accentHeaderText = getReportSafeTextColor(accentHex);
+  const chartTrack = [231, 245, 239];
+  const chartAccent = contrastRatio(accent, chartTrack) >= 3
+    ? accent
+    : hexRgb(DEFAULT_PRIMARY);
 
   function addPreparedLogo(x, y, maxWidth, maxHeight) {
     if (!preparedLogo) return false;
@@ -701,14 +851,20 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
   function addHeader() {
     if (!designConfig.header) return;
     doc.setFillColor(...primary);
-    doc.rect(0, 0, pageWidth, 12, "F");
-    doc.setFillColor(...accent);
-    doc.rect(0, 12, pageWidth, 2, "F");
-    doc.setFont("helvetica", "bold");
+    doc.rect(0, 0, pageWidth, academicDemoVisual ? REPORT_LAYOUT_DEFAULTS.topBandHeight : 12, "F");
+    if (!academicDemoVisual) {
+      doc.setFillColor(...accent);
+      doc.rect(0, 12, pageWidth, 2, "F");
+    }
+    doc.setFont(academicDemoVisual ? "PlusJakartaSansBold" : "helvetica", "normal");
     doc.setFontSize(8);
-    doc.setTextColor(255, 255, 255);
-    doc.text(identity.institutionName || "Survei App", 14, 8);
-    addPreparedLogo(pageWidth - 22, 2, 8, 8);
+    doc.setTextColor(...primaryHeaderText);
+    doc.text(identity.institutionName || "Survei App", academicDemoVisual ? 18 : 14, 6);
+    if (academicDemoVisual) {
+      doc.text(report.template?.label || "Laporan Akademik", pageWidth - 18, 6, { align: "right" });
+    } else {
+      addPreparedLogo(pageWidth - 22, 2, 8, 8);
+    }
   }
 
   function addFooter() {
@@ -716,17 +872,22 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
     for (let page = 1; page <= pageCount; page += 1) {
       doc.setPage(page);
       if (!designConfig.footer) continue;
-      doc.setFont("helvetica", "normal");
+      doc.setFont(academicDemoVisual ? "Inter" : "helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(70, 80, 90);
-      doc.text(exportBadge, 14, pageHeight - 10);
+      if (academicDemoVisual) {
+        doc.setDrawColor(100, 116, 139);
+        doc.setLineWidth(0.2);
+        doc.line(18, pageHeight - 16, pageWidth - 18, pageHeight - 16);
+      }
+      doc.text(exportBadge, academicDemoVisual ? 18 : 14, pageHeight - 10);
       if (designConfig.confidentialityLabel) {
         doc.setTextColor(...primary);
         doc.text(designConfig.confidentialityText || "RAHASIA", pageWidth / 2, pageHeight - 10, { align: "center" });
       }
       if (designConfig.pageNumbers) {
         doc.setTextColor(70, 80, 90);
-        doc.text(`Halaman ${page} dari ${pageCount}`, pageWidth - 14, pageHeight - 10, { align: "right" });
+        doc.text(`Halaman ${page} dari ${pageCount}`, pageWidth - (academicDemoVisual ? 18 : 14), pageHeight - 10, { align: "right" });
       }
     }
   }
@@ -737,13 +898,13 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
       addHeader();
       cursorY = 22;
     }
-    doc.setTextColor(...primary);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(16);
-    doc.text(title, 14, cursorY);
-    doc.setDrawColor(...accent);
-    doc.setLineWidth(0.8);
-    doc.line(14, cursorY + 2, pageWidth - 14, cursorY + 2);
+    doc.setTextColor(...(academicDemoVisual ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.primary) : primaryTextOnWhite));
+    doc.setFont(academicDemoVisual ? "PlusJakartaSansExtraBold" : "helvetica", "normal");
+    doc.setFontSize(academicDemoVisual ? 18 : 16);
+    doc.text(title, academicDemoVisual ? 18 : 14, cursorY);
+    doc.setDrawColor(...(academicDemoVisual ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.sec) : accent));
+    doc.setLineWidth(academicDemoVisual ? 0.2 : 0.8);
+    doc.line(academicDemoVisual ? 18 : 14, cursorY + 2, pageWidth - (academicDemoVisual ? 18 : 14), cursorY + 2);
     cursorY += 10;
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
@@ -751,9 +912,11 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
 
   function addParagraph(text) {
     if (!text) return;
-    doc.setTextColor(40, 48, 55);
-    doc.setFontSize(10);
-    const lines = doc.splitTextToSize(String(text), pageWidth - 28);
+    doc.setTextColor(...(academicDemoVisual ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink) : [40,48,55]));
+    doc.setFont(academicDemoVisual ? "Inter" : "helvetica", "normal");
+    doc.setFontSize(academicDemoVisual ? 9.5 : 10);
+    const width = academicDemoVisual ? REPORT_LAYOUT_DEFAULTS.textWidth : pageWidth - 28;
+    const lines = doc.splitTextToSize(String(text), width);
     const lineHeight = 5;
     if (cursorY + 6 + (lines.length * lineHeight) > pageHeight - 18) {
       doc.addPage();
@@ -786,8 +949,136 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
     }
 
     addSectionTitle(title);
-    cursorY += 6;
+    cursorY += 5;
     textItems.forEach(text => addParagraph(`• ${text}`));
+  }
+
+  function addCallout(text, neutral = false) {
+    if (!text) return;
+    const width = academicDemoVisual ? REPORT_LAYOUT_DEFAULTS.textWidth : pageWidth - 28;
+    const x = academicDemoVisual ? 18 : 14;
+    doc.setFont("Inter", academicDemoVisual ? "normal" : "normal");
+    doc.setFontSize(9);
+    const lines = doc.splitTextToSize(text, width - 12);
+    const height = 8 + (lines.length * 4.5);
+    if (cursorY + height > pageHeight - 18) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+    doc.setFillColor(...hexToRgb(neutral ? "#F7F9FC" : REPORT_PALETTE_SURVEI_GREEN.tokens.mint));
+    doc.roundedRect(x, cursorY, width, height, 2, 2, "F");
+    doc.setFillColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.primary));
+    doc.rect(x, cursorY, 1.2, height, "F");
+    doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink));
+    doc.setFont("Inter", "normal");
+    doc.text(lines, x + 6, cursorY + 7);
+    cursorY += height + 5;
+  }
+
+  function addKpiStrip(items) {
+    if (!academicDemoVisual || !items.length) return;
+    const y = cursorY;
+    const x = 18;
+    const width = REPORT_LAYOUT_DEFAULTS.textWidth;
+    const columnWidth = width / items.length;
+    doc.setDrawColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.sec));
+    doc.setLineWidth(0.2);
+    doc.line(x, y, x + width, y);
+    doc.line(x, y + 18, x + width, y + 18);
+    items.forEach((item, index) => {
+      const columnX = x + (index * columnWidth);
+      if (index > 0) {
+        doc.setDrawColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.sec));
+        doc.line(columnX, y + 3, columnX, y + 15);
+      }
+      doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.primary));
+      doc.setFont("PlusJakartaSansExtraBold", "normal");
+      doc.setFontSize(18);
+      doc.text(item.value, columnX + 4, y + 10);
+      doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.sec));
+      doc.setFont("Inter", "normal");
+      doc.setFontSize(7.5);
+      doc.text(item.label, columnX + 4, y + 16);
+    });
+    cursorY = y + 23;
+  }
+
+  function addQuestionTitle(question, questionIndex) {
+    if (cursorY > pageHeight - 40) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+    const x = 18;
+    const badgeWidth = 9;
+    doc.setFillColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.primary));
+    doc.roundedRect(x, cursorY - 4, badgeWidth, 6, 1.5, 1.5, "F");
+    doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.white));
+    doc.setFont("InterBold", "normal");
+    doc.setFontSize(7.5);
+    doc.text(`P${questionIndex + 1}`, x + badgeWidth / 2, cursorY, { align: "center" });
+    doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink));
+    doc.setFont("PlusJakartaSansBold", "normal");
+    doc.setFontSize(10.5);
+    const titleLines = doc.splitTextToSize(question.title, REPORT_LAYOUT_DEFAULTS.textWidth - 12);
+    doc.text(titleLines, x + 12, cursorY);
+    cursorY += Math.max(10, titleLines.length * 5.5);
+    doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.sec));
+    doc.setFont("Inter", "normal");
+    doc.setFontSize(7.5);
+    doc.text(
+      `${getIndonesianQuestionType(question.type)} · n = ${formatIndonesianInteger(question.valid_response_count)}`,
+      x + 12,
+      cursorY
+    );
+    cursorY += 6;
+  }
+
+  function addMatrixStackedBar(row) {
+    const matrixOptions = [
+      "Sangat tidak setuju",
+      "Tidak setuju",
+      "Netral",
+      "Setuju",
+      "Sangat setuju"
+    ];
+    const label = String(row.label || "");
+    const distribution = Array.isArray(row.distribution) ? row.distribution : [];
+    const counts = matrixOptions.map(option =>
+      distribution.find(item => String(item.value).includes(option))?.count || 0
+    );
+    const total = counts.reduce((sum, count) => sum + count, 0) || 1;
+    const labelWidth = 48;
+    const barX = 66;
+    const barWidth = 126;
+    const labelLines = doc.splitTextToSize(label, labelWidth - 2);
+    doc.setFont("Inter", "normal");
+    doc.setFontSize(7.5);
+    doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink));
+    doc.text(labelLines, 18, cursorY);
+    let segmentX = barX;
+    const segmentColors = [
+      mixHex(REPORT_PALETTE_SURVEI_GREEN.tokens.sec, REPORT_PALETTE_SURVEI_GREEN.tokens.white, 0.55),
+      "#CBD1DA",
+      mixHex(REPORT_PALETTE_SURVEI_GREEN.tokens.sec, REPORT_PALETTE_SURVEI_GREEN.tokens.white, 0.55),
+      mixHex(REPORT_PALETTE_SURVEI_GREEN.tokens.primary, REPORT_PALETTE_SURVEI_GREEN.tokens.white, 0.25),
+      REPORT_PALETTE_SURVEI_GREEN.tokens.primary
+    ];
+    counts.forEach((count, index) => {
+      const segmentWidth = barWidth * (count / total);
+      if (segmentWidth <= 0) return;
+      doc.setFillColor(...hexToRgb(segmentColors[index]));
+      doc.rect(segmentX, cursorY - 3.2, segmentWidth, 4.5, "F");
+      if (count > 0) {
+        doc.setFont("InterBold", "normal");
+        doc.setFontSize(7);
+        doc.setTextColor(...(index === 4 ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.white) : hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink)));
+        doc.text(String(count), segmentX + (segmentWidth / 2), cursorY, { align: "center" });
+      }
+      segmentX += segmentWidth;
+    });
+    cursorY += 7;
   }
 
   function runTable(tableOptions) {
@@ -814,25 +1105,27 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
   const coverCountY = hasCoverLogo ? 84 : 74;
   const coverAuthorY = hasCoverLogo ? 90 : 80;
   const coverDisclaimerY = hasCoverLogo ? 112 : 98;
-  doc.setTextColor(...primary);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(24);
-  doc.text(report.title, pageWidth / 2, coverTitleY, { align: "center", maxWidth: pageWidth - 28 });
-  doc.setFontSize(12);
-  doc.setTextColor(...accent);
+  doc.setTextColor(...(academicDemoVisual ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink) : primaryTextOnWhite));
+  doc.setFont(academicDemoVisual ? "PlusJakartaSansExtraBold" : "helvetica", "normal");
+  doc.setFontSize(academicDemoVisual ? 26 : 24);
+  doc.text(report.title, pageWidth / 2, coverTitleY, { align: "center", maxWidth: pageWidth - 36 });
+  doc.setFontSize(academicDemoVisual ? 11 : 12);
+  doc.setFont(academicDemoVisual ? "InterBold" : "helvetica", "normal");
+  doc.setTextColor(...primaryTextOnWhite);
   doc.text(report.template?.label || "Laporan Survei", pageWidth / 2, coverTemplateY, { align: "center" });
-  doc.setTextColor(70, 80, 90);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
+  doc.setTextColor(...(academicDemoVisual ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.sec) : [70,80,90]));
+  doc.setFont(academicDemoVisual ? "Inter" : "helvetica", "normal");
+  doc.setFontSize(academicDemoVisual ? 9.5 : 10);
   doc.text(`Penyelenggara: ${identity.institutionName || report.metadata?.organization || "Survei App"}`, pageWidth / 2, coverInstitutionY, { align: "center" });
   if (identity.authorName) {
     doc.text(`Disusun oleh: ${identity.authorName}${identity.authorPosition ? ` — ${identity.authorPosition}` : ""}`, pageWidth / 2, coverAuthorY, { align: "center" });
   }
   doc.text(`Tanggal laporan: ${report.metadata?.report_date || "-"}`, pageWidth / 2, coverDateY, { align: "center" });
-  doc.text(`Jumlah respons: ${report.response_count}`, pageWidth / 2, coverCountY, { align: "center" });
-  doc.setFillColor(240, 247, 250);
+  doc.text(`Jumlah responden: ${formatIndonesianInteger(report.response_count)}`, pageWidth / 2, coverCountY, { align: "center" });
+  doc.setFillColor(231, 245, 239);
   doc.roundedRect(14, coverDisclaimerY - 10, pageWidth - 28, 28, 3, 3, "F");
   doc.setFontSize(9);
+  doc.setTextColor(24, 34, 48);
   const disclaimerLines = doc.splitTextToSize(exportDisclaimer, pageWidth - 36);
   doc.text(disclaimerLines, pageWidth / 2, coverDisclaimerY, { align: "center", maxWidth: pageWidth - 36 });
 
@@ -844,22 +1137,26 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
   if (methodology && report.designer?.components?.methodology !== false) {
     addSectionTitle("Metodologi");
     cursorY += 6;
+    const humanSource = methodology.data_source === "synthetic_demo"
+      ? "Data simulasi"
+      : methodology.data_source === "real"
+        ? "Respons survei produksi"
+        : "Sumber belum dicantumkan";
     const methodologyRows = [
-      ["Sumber data", `${methodology.data_source} · ${methodology.data_status}`],
-      ["Jumlah respons", String(methodology.respondent_count)],
-      ["Periode pengumpulan", methodology.collection_period || "Tidak tersedia"],
-      ["Populasi", methodology.population || "Tidak tersedia"],
+      ["Sumber data", humanSource],
+      ["Jumlah responden", formatIndonesianInteger(methodology.respondent_count)],
+      ["Periode pengumpulan", methodology.collection_period || "Belum dicantumkan"],
+      ["Populasi", methodology.population || "Belum dicantumkan"],
       ["Metode sampel", methodology.sample_method],
       ["Pengumpulan data", methodology.collection_method],
-      ["Master / snapshot", `${methodology.master_template_id} · ${methodology.master_snapshot_version_id}`]
     ];
     if (runTable({
         startY: cursorY,
         head: [["Aspek", "Informasi"]],
         body: methodologyRows,
         theme: "grid",
-        headStyles: { fillColor: primary, textColor: [255, 255, 255] },
-        alternateRowStyles: { fillColor: [245, 249, 252] },
+        headStyles: { fillColor: primary, textColor: primaryHeaderText },
+        alternateRowStyles: { fillColor: [247, 249, 252] },
         margin: { left: 14, right: 14 },
         styles: { fontSize: 9, cellPadding: 2.5, overflow: "linebreak" }
       })) {
@@ -872,25 +1169,95 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
 
   addSectionTitle("Hasil Analisis");
   cursorY += 6;
-  report.question_statistics.forEach(question => {
-    addSectionTitle(question.title);
-    cursorY += 4;
+  const restoreSevenPageAcademicLayout =
+    report.template?.id === "academic" &&
+    report.data_source === DEMO_DATA_SOURCE;
+
+  report.question_statistics.forEach((question, questionIndex) => {
+    if (restoreSevenPageAcademicLayout && questionIndex === 2) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+    if (restoreSevenPageAcademicLayout && questionIndex === 4) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+    if (restoreSevenPageAcademicLayout && questionIndex === 5) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+    if (restoreSevenPageAcademicLayout && questionIndex === 6) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+    if (academicDemoVisual) {
+      addQuestionTitle(question, questionIndex);
+    } else {
+      addSectionTitle(question.title);
+      cursorY += 4;
+    }
     const rows = [];
     if (question.distribution?.length) {
-      question.distribution.forEach(item => rows.push([item.value, String(item.count), `${item.percentage}%`]));
+      question.distribution.forEach(item => rows.push([
+        item.value,
+        formatIndonesianInteger(item.count),
+        formatIndonesianPercentage(item.percentage)
+      ]));
     } else if (question.rows?.length) {
       question.rows.forEach(row => row.distribution.forEach(item =>
-        rows.push([`${row.label}: ${item.value}`, String(item.count), `${item.percentage}%`])));
+        rows.push([
+          `${row.label}: ${item.value}`,
+          formatIndonesianInteger(item.count),
+          formatIndonesianPercentage(item.percentage)
+        ])));
+    }
+    let tableHead = [["Nilai / Opsi", "Jumlah", "Persentase"]];
+    let tableBody = rows;
+    if (academicDemoVisual && question.type === "matrix" && question.rows?.length) {
+      const matrixOptions = [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Netral",
+        "Setuju",
+        "Sangat setuju"
+      ];
+      tableHead = [["Pernyataan", ...matrixOptions]];
+      tableBody = question.rows.map(row => [
+        row.label,
+        ...matrixOptions.map(option =>
+          formatIndonesianInteger(
+            row.distribution.find(item => String(item.value).includes(option))?.count || 0
+          )
+        )
+      ]);
     }
     if (rows.length) {
       if (report.designer?.components?.tables !== false && runTable({
           startY: cursorY,
-          head: [["Nilai / Opsi", "Jumlah", "Persentase"]],
-          body: rows,
+          head: tableHead,
+          body: tableBody,
           theme: "grid",
-          headStyles: { fillColor: accent, textColor: [255, 255, 255] },
-          margin: { left: 14, right: 14 },
-          styles: { fontSize: 9, cellPadding: 2.5, overflow: "linebreak" }
+          headStyles: academicDemoVisual
+            ? {
+                fillColor: hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.primary),
+                textColor: hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.white),
+                font: "InterBold",
+                fontStyle: "normal"
+              }
+            : { fillColor: accent, textColor: accentHeaderText },
+          bodyStyles: academicDemoVisual
+            ? { font: "Inter", fontStyle: "normal", textColor: hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink) }
+            : {},
+          margin: { left: academicDemoVisual ? 18 : 14, right: academicDemoVisual ? 18 : 14 },
+          rowPageBreak: "avoid",
+          pageBreak: restoreSevenPageAcademicLayout && question.type === "matrix" ? "avoid" : "auto",
+          styles: academicDemoVisual
+            ? { fontSize: 9.5, cellPadding: 2.5, overflow: "linebreak" }
+            : { fontSize: 9, cellPadding: 2.5, overflow: "linebreak" }
         })) {
         cursorY = doc.lastAutoTable?.finalY ? doc.lastAutoTable.finalY + 6 : cursorY + 6;
 
@@ -899,28 +1266,74 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
             value: `${row.label}: ${item.value}`,
             percentage: item.percentage
           }))) || [];
-        if (report.designer?.components?.charts !== false) chartRows.slice(0, 8).forEach(item => {
+        if (academicDemoVisual && question.type === "matrix") {
+          const legend = [
+            ["Sangat tidak setuju", mixHex(REPORT_PALETTE_SURVEI_GREEN.tokens.sec, REPORT_PALETTE_SURVEI_GREEN.tokens.white, 0.55)],
+            ["Tidak setuju", "#CBD1DA"],
+            ["Netral", mixHex(REPORT_PALETTE_SURVEI_GREEN.tokens.sec, REPORT_PALETTE_SURVEI_GREEN.tokens.white, 0.55)],
+            ["Setuju", mixHex(REPORT_PALETTE_SURVEI_GREEN.tokens.primary, REPORT_PALETTE_SURVEI_GREEN.tokens.white, 0.25)],
+            ["Sangat setuju", REPORT_PALETTE_SURVEI_GREEN.tokens.primary]
+          ];
+          doc.setFont("Inter", "normal");
+          doc.setFontSize(7.5);
+          let legendX = 18;
+          legend.forEach(([label, color]) => {
+            doc.setFillColor(...hexToRgb(color));
+            doc.roundedRect(legendX, cursorY - 3, 3, 3, 0.5, 0.5, "F");
+            doc.setTextColor(...hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.sec));
+            doc.text(label, legendX + 4.5, cursorY);
+            legendX += 34;
+          });
+          cursorY += 8;
+          question.rows.forEach(row => addMatrixStackedBar(row));
+        }
+        const renderAcademicMatrixChart =
+          !(
+            restoreSevenPageAcademicLayout &&
+            ["matrix", "scale", "checkbox"].includes(question.type)
+          );
+        if (report.designer?.components?.charts !== false &&
+            renderAcademicMatrixChart) {
+          const largestPercentage = Math.max(...chartRows.map(item => Number(item.percentage) || 0));
+          chartRows.slice(0, 8).forEach(item => {
           if (cursorY > pageHeight - 24) {
             doc.addPage();
             addHeader();
             cursorY = 22;
           }
-          doc.setFontSize(8);
-          doc.setTextColor(40, 48, 55);
+          doc.setFont(academicDemoVisual ? "Inter" : "helvetica", "normal");
+          doc.setFontSize(academicDemoVisual ? 7.5 : 8);
+          doc.setTextColor(...(academicDemoVisual ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink) : [40,48,55]));
           const label = doc.splitTextToSize(item.value, 48)[0];
           doc.text(label, 14, cursorY);
-          doc.setFillColor(220, 236, 242);
+          doc.setFillColor(...(academicDemoVisual
+            ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.mint)
+            : chartTrack));
           doc.rect(64, cursorY - 3, 92, 4, "F");
-          doc.setFillColor(...accent);
+          doc.setFillColor(...(academicDemoVisual
+            ? hexToRgb(
+                Number(item.percentage) === largestPercentage
+                  ? REPORT_PALETTE_SURVEI_GREEN.tokens.primary
+                  : mixHex(REPORT_PALETTE_SURVEI_GREEN.tokens.primary, REPORT_PALETTE_SURVEI_GREEN.tokens.white, 0.55)
+              )
+            : chartAccent));
           doc.rect(64, cursorY - 3, 92 * Math.min(Number(item.percentage) / 100, 1), 4, "F");
-          doc.text(`${item.percentage}%`, 160, cursorY);
+          doc.setFont(academicDemoVisual ? "InterBold" : "helvetica", "normal");
+          doc.setTextColor(...(academicDemoVisual ? hexToRgb(REPORT_PALETTE_SURVEI_GREEN.tokens.ink) : [40,48,55]));
+          doc.text(formatIndonesianPercentage(item.percentage), 160, cursorY);
           cursorY += 7;
         });
+        }
       } else {
         rows.forEach(row => addParagraph(row.join(" · ")));
       }
     } else {
-      addParagraph(`${question.valid_response_count} jawaban tersedia; ringkasan tabel tidak tersedia untuk tipe ini.`);
+      const openQuestionMessage = `${formatIndonesianInteger(question.valid_response_count)} jawaban tersedia; ringkasan tabel tidak diperlukan untuk tipe pertanyaan ini.`;
+      if (academicDemoVisual) {
+        addCallout(openQuestionMessage);
+      } else {
+        addParagraph(openQuestionMessage);
+      }
     }
   });
 
@@ -929,6 +1342,14 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
     report.findings.map(item => item.text)
   );
 
+  if (restoreSevenPageAcademicLayout) {
+    while (doc.getNumberOfPages() < 6) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+  }
+
   addWrappedSection(
     "Rekomendasi",
     report.recommendations.map(item => item.text)
@@ -936,6 +1357,14 @@ export async function createDemoPdf(report, scenario, analysis, options = {}) {
 
   const limitations = report.sections.find(section => section.id === "limitations")?.content?.items || [];
   addWrappedSection("Keterbatasan", limitations);
+
+  if (restoreSevenPageAcademicLayout) {
+    while (doc.getNumberOfPages() < 7) {
+      doc.addPage();
+      addHeader();
+      cursorY = 22;
+    }
+  }
 
   const appendicesEnabled = report.designer
     ? report.designer.components?.appendices === true

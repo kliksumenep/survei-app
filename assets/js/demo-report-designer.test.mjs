@@ -33,11 +33,25 @@ test("default Survei App, academic, and professional designs are distinct built-
   const academic = createAcademicDesign();
   const professional = createProfessionalDesign();
   assert.equal(defaultDesign.identity.institutionName, "Survei App");
-  assert.equal(defaultDesign.design.primaryColor, "#152D50");
-  assert.equal(defaultDesign.design.accentColor, "#16A6C5");
+  assert.equal(defaultDesign.design.primaryColor, "#176B55");
+  assert.equal(defaultDesign.design.accentColor, "#E7F5EF");
   assert.equal(academic.baseTemplate, "academic");
   assert.equal(professional.baseTemplate, "professional");
   assert.equal(academic.custom, false);
+});
+
+test("legacy built-in report colors are normalized to the green identity", () => {
+  const normalized = normalizeDemoReportDesign({
+    ...createDefaultSurveiAppDesign(),
+    custom: true,
+    design: {
+      ...createDefaultSurveiAppDesign().design,
+      primaryColor: "#152D50",
+      accentColor: "#16A6C5"
+    }
+  });
+  assert.equal(normalized.design.primaryColor, "#176B55");
+  assert.equal(normalized.design.accentColor, "#E7F5EF");
 });
 
 test("custom institution identity and design are normalized and validated", () => {

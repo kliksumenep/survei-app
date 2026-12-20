@@ -113,8 +113,8 @@
     .srr-stars .srr-choice{position:relative;display:grid;flex:0 0 44px;place-items:center;min-height:44px;padding:0;background:transparent}
     .srr-stars .srr-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
     .srr-stars .srr-choice span{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;font-size:1.7rem;line-height:1;color:#8795a4;transition:background .15s,color .15s}
-    .srr-stars .srr-choice:hover span,.srr-stars .srr-choice[data-selected="true"] span{background:#eaf7fa;color:#16a6c5}
-    .srr-stars .srr-choice input:focus-visible+span{outline:2px solid #152d50;outline-offset:1px}
+    .srr-stars .srr-choice:hover span,.srr-stars .srr-choice[data-selected="true"] span{background:var(--color-mint,#E7F5EF);color:var(--color-primary,#176B55)}
+    .srr-stars .srr-choice input:focus-visible+span{outline:2px solid var(--color-primary,#176B55);outline-offset:1px}
     .srr-datetime{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 12px;margin-top:12px}
     .srr-datetime .srr-field{min-width:0;margin-top:0}
     .srr-matrix-scroll{overflow-x:auto;margin-top:10px}

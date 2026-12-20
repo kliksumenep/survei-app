@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "93382cd5-2c9e-412f-9caa-b1c9937f952f",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Survei Kesiapan Regenerasi dan Partisipasi Kepemimpinan",
+    "description": "Mengidentifikasi minat mengambil peran, hambatan partisipasi, distribusi tanggung jawab, dan kebutuhan dukungan regenerasi. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Anggota dan pengurus yang terlibat dalam kegiatan organisasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Organisasi, Asosiasi & Kelembagaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kesiapan Regenerasi dan Partisipasi Kepemimpinan",
+    "description": "Mengidentifikasi minat mengambil peran, hambatan partisipasi, distribusi tanggung jawab, dan kebutuhan dukungan regenerasi.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "5afcb4d2-9c00-4b6a-9388-1ad288dd3053",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c52b4d99-92b4-41de-b35d-c769c8b23785",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kurang waktu",
+            "Kurang informasi",
+            "Kurang pengalaman",
+            "Proses belum terbuka",
+            "Hambatan lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5ab30477-2a73-471d-affb-987d23e35548",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "e16d03b6-4dff-4052-b4c3-b8613413b691",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Kesempatan mengambil peran terbuka secara adil",
+            "Proses pemilihan/pengangkatan pengurus transparan",
+            "Beban kerja kepengurusan dibagi secara wajar",
+            "Anggota muda mendapat ruang berkontribusi",
+            "Transisi kepengurusan didukung dokumentasi memadai"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f1d0bc42-28d3-4631-b9a8-3513d8a6ebf0",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "70d5b5a9-028a-4144-94e7-f4211e6c7ca9",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "0a220f32-609c-40b3-8024-f5c0f2defbf6",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Kesempatan mengambil peran terbuka secara adil",
+            "Proses pemilihan/pengangkatan pengurus transparan",
+            "Beban kerja kepengurusan dibagi secara wajar",
+            "Anggota muda mendapat ruang berkontribusi",
+            "Transisi kepengurusan didukung dokumentasi memadai"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "69fd19e4-cc82-4b04-a069-18645a037c40",
+      "type": "textarea",
+      "title": "Apa hambatan terbesar anggota untuk terlibat sebagai pengurus?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

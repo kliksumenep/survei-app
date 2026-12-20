@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "2466c7ef-f42a-4588-be2c-ed9f14538e46",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Program Magang dan Praktik Kerja Mahasiswa",
+    "description": "Survei bagi mahasiswa yang telah mengikuti program magang atau praktik kerja untuk mengevaluasi proses dan manfaat program.",
+    "surveyInfo": "Survei ini bertujuan mengumpulkan masukan untuk evaluasi dan perbaikan pendidikan tinggi. Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis agregat dan dijaga kerahasiaannya. Waktu pengisian sekitar 5–8 menit.",
+    "criteria": [
+      "Mahasiswa yang telah menyelesaikan atau sedang menjalani program magang/praktik kerja.",
+      "Jawablah berdasarkan satu tempat magang terakhir."
+    ],
+    "consent": "Saya telah membaca informasi survei, memahami tujuan dan penggunaan data, serta bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Akademik",
+    "category": "Contoh instrumen pendidikan tinggi",
+    "responsible": {
+      "name": "Tim Peneliti / Pengelola Institusi",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Program Magang dan Praktik Kerja Mahasiswa",
+    "description": "Mengukur mutu pelaksanaan magang dari sisi kesiapan, kesesuaian penempatan, pembimbingan, pengalaman kerja, dan capaian pembelajaran.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "1260e0de-9a60-44f3-9f67-0997df8b4972",
+      "type": "radio",
+      "title": "Status program magang Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Sudah selesai",
+            "Sedang berlangsung"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b428ae63-1b2e-4c6a-b446-8bf1448e0161",
+      "type": "input",
+      "title": "Bidang atau jenis organisasi tempat magang?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Contoh: perbankan, manufaktur, pemerintahan",
+          "min": "",
+          "max": ""
+        }
+      }
+    },
+    {
+      "questionId": "292d1fcc-fca9-40eb-b70f-9199f62adb2b",
+      "type": "radio",
+      "title": "Berapa lama durasi magang Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kurang dari 1 bulan",
+            "1–2 bulan",
+            "3–4 bulan",
+            "5–6 bulan",
+            "Lebih dari 6 bulan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a325c15a-cfba-433d-b974-4b97413eac7c",
+      "type": "scale",
+      "title": "Informasi tujuan, persyaratan, dan tahapan program magang disampaikan dengan jelas.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "a77f5382-8b72-447e-8eaa-8a1373c87d1a",
+      "type": "scale",
+      "title": "Pembekalan sebelum magang membantu saya memahami tugas dan etika kerja.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5ce537d1-3cac-4dd1-8236-6ee8da3e5e58",
+      "type": "scale",
+      "title": "Tugas yang diberikan sesuai dengan bidang studi atau kompetensi yang ingin dikembangkan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f959a0a8-f009-45a4-875f-98d5b55d6673",
+      "type": "scale",
+      "title": "Pembimbing di tempat magang memberikan arahan dan umpan balik yang memadai.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "ae8ed5f3-58fd-4b70-84bd-9d4f2a891f01",
+      "type": "scale",
+      "title": "Dosen atau pembimbing kampus memantau kemajuan magang secara memadai.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "b11b4e8d-7f5a-4190-8b74-dc1f7a0412d4",
+      "type": "scale",
+      "title": "Saya memperoleh kesempatan menerapkan pengetahuan dan keterampilan dari perkuliahan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f13f56b5-9158-41af-ac00-c50665468672",
+      "type": "scale",
+      "title": "Lingkungan kerja mendukung proses belajar dan keselamatan peserta magang.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "fb830ea3-cbb9-4af0-8881-c6afe868cf4c",
+      "type": "scale",
+      "title": "Proses penilaian dan pengakuan hasil magang dijelaskan secara transparan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "63677e5c-2c8b-471b-a9c2-373d55d4833d",
+      "type": "scale",
+      "title": "Secara keseluruhan, program magang memberikan manfaat bagi kesiapan karier saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "22af1936-47db-4568-8b5d-9ecdf2bd1f03",
+      "type": "textarea",
+      "title": "Keterampilan atau pengalaman paling penting apa yang Anda peroleh selama magang?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    },
+    {
+      "questionId": "3ec5f13c-fcb6-406a-a26b-244be420d302",
+      "type": "textarea",
+      "title": "Apa perbaikan paling penting untuk penyelenggaraan program magang berikutnya?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    }
+  ]
+}

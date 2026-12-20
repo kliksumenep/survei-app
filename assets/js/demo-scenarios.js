@@ -572,7 +572,31 @@ function frequencyDistribution(values, denominator) {
     value,
     count,
     percentage: denominator ? Number((count / denominator * 100).toFixed(2)) : 0
-  })).sort((left, right) => right.count - left.count || String(left.value).localeCompare(String(right.value)));
+  })).sort((left, right) => right.count - left.count);
+}
+
+function highestDistributionItem(distribution) {
+  if (!Array.isArray(distribution) || distribution.length === 0) return null;
+  let highest = null;
+  distribution.forEach(item => {
+    if (!item || !Number.isInteger(item.count) || item.count <= 0) return;
+    if (!highest || item.count > highest.count) highest = item;
+  });
+  return highest;
+}
+
+function formatIndonesianInteger(value) {
+  return new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(Number(value) || 0);
+}
+
+function formatIndonesianPercentage(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "0%";
+  const formatted = new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: Number.isInteger(number) ? 0 : 1,
+    maximumFractionDigits: 1
+  }).format(number);
+  return `${formatted}%`;
 }
 
 function numericValue(question, answer) {
@@ -614,8 +638,11 @@ function questionStatistics(question, responses) {
     return { question_id: question.questionId, title: question.title, type: question.type, rows };
   }
   if (question.type === "checkbox") {
-    const selected = answers.filter(Array.isArray);
     const options = questionSettings(question).options;
+    const selected = answers.filter(Array.isArray).filter(values =>
+      values.length > 0 &&
+      values.every(value => options.includes(value))
+    );
     return {
       question_id: question.questionId,
       title: question.title,
@@ -670,7 +697,7 @@ function dataDerivedRecommendations(questionResults) {
       question_id: result.question_id,
       basis_value: lowestObserved.value,
       basis_count: lowestObserved.count,
-      text: `Pertimbangkan evaluasi lanjutan pada item ini; skor terendah yang teramati adalah "${lowestObserved.value}" (${lowestObserved.count}/${result.valid_response_count} jawaban simulasi).`
+      text: `Pertimbangkan evaluasi lanjutan pada item ini; skor terendah yang teramati adalah "${lowestObserved.value}" (${formatIndonesianInteger(lowestObserved.count)} dari ${formatIndonesianInteger(result.valid_response_count)} jawaban simulasi).`
     }];
   });
 }
@@ -738,11 +765,11 @@ export function analyzeDemoResponses(scenario, responses = scenario?.synthetic_r
     };
   });
   const summaries = questionResults.flatMap(result => {
-    const top = result.distribution?.find(item => item.count > 0);
+    const top = highestDistributionItem(result.distribution);
     if (!top) return [];
     return [{
       question_id: result.question_id,
-      text: `Dalam jawaban simulasi, "${top.value}" paling sering dipilih (${top.count}/${result.valid_response_count}; ${top.percentage}%).`
+      text: `Dalam jawaban simulasi, "${top.value}" paling sering dipilih (${formatIndonesianInteger(top.count)} dari ${formatIndonesianInteger(result.valid_response_count)} jawaban; ${formatIndonesianPercentage(top.percentage)}).`
     }];
   });
 

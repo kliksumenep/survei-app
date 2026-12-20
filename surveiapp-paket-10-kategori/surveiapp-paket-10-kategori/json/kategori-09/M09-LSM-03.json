@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "a17c162e-8fdc-47d1-908e-96d5ba88ba67",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Pemetaan Kebutuhan dan Kerentanan Komunitas",
+    "description": "Mengidentifikasi masalah prioritas, kelompok rentan, akses layanan, kapasitas lokal, dan sumber daya komunitas. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Warga atau tokoh komunitas yang memahami kondisi lingkungan setempat."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "LSM, Yayasan & Pemberdayaan Masyarakat",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Pemetaan Kebutuhan dan Kerentanan Komunitas",
+    "description": "Mengidentifikasi masalah prioritas, kelompok rentan, akses layanan, kapasitas lokal, dan sumber daya komunitas.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "1cc9403d-d5e8-4ce4-987a-b742e73bf1a1",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8250ebe4-affd-4b2a-8ddf-aff665ba13b9",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Anak dan remaja",
+            "Perempuan",
+            "Lansia",
+            "Penyandang disabilitas",
+            "Rumah tangga berpenghasilan rendah"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "20c20736-ea68-485a-b41c-444e49bc8d99",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "54ef24d8-a1bb-471b-aeef-caab1cc262f6",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Warga memiliki akses layanan dasar yang memadai",
+            "Kelompok rentan memperoleh dukungan sesuai kebutuhan",
+            "Sumber penghidupan masyarakat cukup beragam",
+            "Komunitas memiliki ruang musyawarah dan gotong royong",
+            "Informasi bantuan dan layanan mudah diperoleh"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c22611bd-4958-43d7-bb37-b0f4dc34da98",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "2097ff6c-ab67-4af5-94ce-78fcfa905293",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f65d7dab-cc6c-4465-ac46-a754e66c04fb",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Warga memiliki akses layanan dasar yang memadai",
+            "Kelompok rentan memperoleh dukungan sesuai kebutuhan",
+            "Sumber penghidupan masyarakat cukup beragam",
+            "Komunitas memiliki ruang musyawarah dan gotong royong",
+            "Informasi bantuan dan layanan mudah diperoleh"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "00dae4a7-a414-4168-84e8-59ccc2210523",
+      "type": "textarea",
+      "title": "Masalah apa yang paling mendesak ditangani di lingkungan ini?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

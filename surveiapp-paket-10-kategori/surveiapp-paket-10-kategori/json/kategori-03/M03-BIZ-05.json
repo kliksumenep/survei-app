@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "76024276-6ac7-404a-9a3a-7a0c615b6300",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Asesmen Kesiapan dan Kebutuhan Pengembangan UMKM",
+    "description": "Memetakan kapasitas usaha, pemasaran, keuangan, operasional, legalitas, dan kebutuhan pendampingan UMKM. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Pemilik atau pengelola usaha mikro, kecil, dan menengah yang aktif beroperasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Perusahaan & Dunia Usaha",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Asesmen Kesiapan dan Kebutuhan Pengembangan UMKM",
+    "description": "Memetakan kapasitas usaha, pemasaran, keuangan, operasional, legalitas, dan kebutuhan pendampingan UMKM.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "ff5970e6-308d-45b9-a386-96968d29e261",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "cf019cc0-297e-4f36-9d84-dd3cd6082276",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kuliner",
+            "Fashion/kerajinan",
+            "Perdagangan",
+            "Jasa",
+            "Pertanian/perikanan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c1adb8d0-8ffb-4dcd-91ec-8b4ea27d48e4",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d5200e84-d73e-4aa7-a6aa-9114c8906ef7",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Pencatatan transaksi usaha dilakukan secara rutin",
+            "Biaya dan harga jual produk telah dihitung",
+            "Produk memiliki identitas/kemasan yang memadai",
+            "Pemasaran dilakukan melalui kanal yang sesuai",
+            "Usaha memiliki rencana pengembangan yang jelas"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "34d8098f-29d5-4d6c-8f1c-c0f76ab7f753",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5934d0d5-ece1-47b8-8111-de59bd739c50",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f787ed3a-7788-4def-91fd-be1f63c15bc7",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Pencatatan transaksi usaha dilakukan secara rutin",
+            "Biaya dan harga jual produk telah dihitung",
+            "Produk memiliki identitas/kemasan yang memadai",
+            "Pemasaran dilakukan melalui kanal yang sesuai",
+            "Usaha memiliki rencana pengembangan yang jelas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "446c1d02-3531-42d8-b1ca-15722e154834",
+      "type": "textarea",
+      "title": "Pendampingan atau dukungan apa yang paling dibutuhkan usaha Anda saat ini?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

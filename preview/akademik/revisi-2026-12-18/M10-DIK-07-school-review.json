@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "m10-pendidikan-v1",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Kepuasan Siswa dan Orang Tua terhadap Layanan Sekolah",
+    "description": "Menghimpun pengalaman langsung siswa, orang tua/wali, atau pendamping berwenang mengenai pembelajaran, komunikasi, fasilitas, keamanan, dan dukungan sekolah.",
+    "surveyInfo": "Pilih peran Anda dan jawab berdasarkan pengalaman langsung dalam periode evaluasi yang ditetapkan sekolah. Jangan mencantumkan nama siswa, guru, nomor induk, alamat, atau informasi sensitif. Jika responden adalah anak, sekolah harus memastikan persetujuan orang tua/wali dan perlindungan yang sesuai sebelum survei dibagikan.",
+    "criteria": [
+      "Memiliki pengalaman langsung sebagai siswa, orang tua/wali, atau pendamping berwenang di sekolah yang dievaluasi.",
+      "Untuk responden anak, ikuti prosedur persetujuan dan perlindungan anak yang berlaku."
+    ],
+    "consent": "Saya memahami tujuan survei dan bersedia memberikan umpan balik secara sukarela. Jika pengisian melibatkan anak, persetujuan wali dan aturan perlindungan anak harus dipenuhi sebelum pengumpulan data."
+  },
+  "organizer": {
+    "name": "Tim Evaluasi Layanan Sekolah (Contoh)",
+    "category": "Evaluasi pembelajaran dan layanan pendidikan",
+    "responsible": {
+      "name": "Koordinator Sekolah (Contoh)",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "questions": [
+    {
+      "questionId": "m10-07-q01",
+      "type": "select",
+      "title": "Anda mengisi survei sebagai siapa?",
+      "description": "Pilih satu peran; jawablah dari sudut pandang pengalaman Anda sendiri.",
+      "required": true,
+      "typeSettings": {
+        "select": {
+          "options": [
+            "Siswa",
+            "Orang tua/wali",
+            "Pendamping yang berwenang"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "m10-07-q02",
+      "type": "radio",
+      "title": "Jenjang pendidikan yang menjadi acuan jawaban Anda?",
+      "description": "Pilih jenjang, bukan kelas atau rombongan belajar spesifik.",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "PAUD/TK",
+            "SD/MI",
+            "SMP/MTs",
+            "SMA/SMK/MA",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "m10-07-q03",
+      "type": "scale",
+      "title": "Informasi tentang kegiatan dan pembelajaran disampaikan dengan jelas.",
+      "description": "Nilai komunikasi yang Anda terima selama periode evaluasi.",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak jelas",
+            "2 · Tidak jelas",
+            "3 · Cukup jelas",
+            "4 · Jelas",
+            "5 · Sangat jelas"
+          ],
+          "minLabel": "Sangat tidak jelas",
+          "maxLabel": "Sangat jelas"
+        }
+      }
+    },
+    {
+      "questionId": "m10-07-q04",
+      "type": "matrix",
+      "title": "Bagaimana penilaian Anda terhadap aspek sekolah berikut?",
+      "description": "Jawab dari sudut pandang peran Anda. Pilih Tidak dapat menilai jika Anda tidak memiliki pengalaman pada aspek tersebut.",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Dukungan terhadap proses belajar",
+            "Komunikasi sekolah dengan siswa/orang tua",
+            "Ketersediaan fasilitas belajar",
+            "Kenyamanan lingkungan sekolah",
+            "Rasa aman di lingkungan sekolah"
+          ],
+          "cols": [
+            "Sangat kurang",
+            "Kurang",
+            "Cukup",
+            "Baik",
+            "Sangat baik",
+            "Tidak dapat menilai"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "m10-07-q05",
+      "type": "checkbox",
+      "title": "Informasi apa yang ingin lebih sering disampaikan sekolah?",
+      "description": "Pilih semua yang sesuai.",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Agenda dan kalender akademik",
+            "Perkembangan pembelajaran",
+            "Kegiatan siswa",
+            "Layanan konseling atau dukungan",
+            "Perubahan kebijakan",
+            "Informasi fasilitas",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8f207445-b839-47d3-bf31-b5472396f6f3",
+      "type": "radio",
+      "title": "Seberapa mudah memperoleh bantuan saat ada pertanyaan atau kendala?",
+      "description": "Pilih Tidak pernah membutuhkan bantuan/tidak dapat menilai bila sesuai.",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "1 · Sangat sulit",
+            "2 · Sulit",
+            "3 · Cukup mudah",
+            "4 · Mudah",
+            "5 · Sangat mudah",
+            "Tidak pernah membutuhkan bantuan/tidak dapat menilai"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "m10-07-q07",
+      "type": "stars",
+      "title": "Bagaimana penilaian Anda terhadap layanan sekolah secara keseluruhan?",
+      "description": "Nilai berdasarkan pengalaman yang relevan dari 1 sampai 5 bintang.",
+      "required": true,
+      "typeSettings": {
+        "stars": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "questionId": "m10-07-q08",
+      "type": "input",
+      "title": "Apa satu saran terpenting untuk meningkatkan layanan sekolah?",
+      "description": "Jangan menyebut nama siswa/guru atau informasi pribadi.",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Tulis saran secara singkat",
+          "min": "",
+          "max": ""
+        }
+      }
+    }
+  ],
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "openGraph": {
+    "title": "Layanan Sekolah",
+    "description": "Rancangan review survei pengalaman siswa dan orang tua terhadap layanan sekolah.",
+    "image": ""
+  }
+}

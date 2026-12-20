@@ -1,6 +1,8 @@
 export const DEMO_REPORT_DESIGNER_VERSION = "1.0.0";
 export const DEMO_REPORT_DESIGN_STORAGE_KEY = "survei-app-demo-report-designs:v1";
 export const DEMO_PROJECT_REPORT_DESIGN_STORAGE_KEY = "survei-app-project-report-designs:v1";
+export const SURVEI_APP_REPORT_PRIMARY = "#176B55";
+export const SURVEI_APP_REPORT_ACCENT = "#E7F5EF";
 
 export const DEMO_REPORT_DESIGN_FONTS = Object.freeze({
   JAKARTA: "Plus Jakarta Sans",
@@ -41,6 +43,13 @@ function normalizeHex(value, fallback) {
   return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? String(value).toUpperCase() : fallback;
 }
 
+function normalizeReportColor(value, legacyValue, currentValue) {
+  return /^#[0-9a-f]{6}$/i.test(String(value || "")) &&
+    String(value).toUpperCase() === legacyValue
+    ? currentValue
+    : normalizeHex(value, currentValue);
+}
+
 export function createDefaultSurveiAppDesign() {
   return {
     id: "builtin-survei-app",
@@ -57,8 +66,8 @@ export function createDefaultSurveiAppDesign() {
       authorPosition: ""
     },
     design: {
-      primaryColor: "#152D50",
-      accentColor: "#16A6C5",
+      primaryColor: SURVEI_APP_REPORT_PRIMARY,
+      accentColor: SURVEI_APP_REPORT_ACCENT,
       typography: DEMO_REPORT_DESIGN_FONTS.JAKARTA,
       coverStyle: "centered",
       header: true,
@@ -155,8 +164,8 @@ export function normalizeDemoReportDesign(value) {
       authorPosition: typeof identity.authorPosition === "string" ? identity.authorPosition.slice(0, 120) : ""
     },
     design: {
-      primaryColor: normalizeHex(design.primaryColor, "#152D50"),
-      accentColor: normalizeHex(design.accentColor, "#16A6C5"),
+      primaryColor: normalizeReportColor(design.primaryColor, "#152D50", SURVEI_APP_REPORT_PRIMARY),
+      accentColor: normalizeReportColor(design.accentColor, "#16A6C5", SURVEI_APP_REPORT_ACCENT),
       typography: Object.values(DEMO_REPORT_DESIGN_FONTS).includes(design.typography)
         ? design.typography
         : DEMO_REPORT_DESIGN_FONTS.JAKARTA,

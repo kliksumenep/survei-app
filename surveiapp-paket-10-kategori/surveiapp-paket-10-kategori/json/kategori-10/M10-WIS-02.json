@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "0d24fa6d-8b44-4ad1-9097-d67eddbd320c",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Kepuasan Tamu Hotel dan Akomodasi",
+    "description": "Mengukur proses reservasi, check-in, kebersihan kamar, fasilitas, keramahan staf, dan pengalaman keseluruhan tamu. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Tamu yang telah menginap di hotel, homestay, resort, atau akomodasi lainnya."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Pariwisata, Event & Perhotelan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kepuasan Tamu Hotel dan Akomodasi",
+    "description": "Mengukur proses reservasi, check-in, kebersihan kamar, fasilitas, keramahan staf, dan pengalaman keseluruhan tamu.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "e89ebc30-b3e4-45d2-8df3-cd17538d3d4e",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a9041bbe-c6c5-4e73-be6e-20d65f258276",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Hotel",
+            "Resort",
+            "Homestay",
+            "Guest house",
+            "Villa"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "49cf4b13-4f77-452c-b96e-78cb7cb8f50c",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b8907754-ae5a-48e0-ac00-1fd4b347b23e",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Informasi dan proses reservasi jelas",
+            "Proses check-in dan check-out efisien",
+            "Kamar bersih dan sesuai deskripsi",
+            "Staf responsif dan ramah",
+            "Fasilitas sesuai kebutuhan selama menginap"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f3a12fa1-b91b-4756-af14-98372c7e2008",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f7379e2e-6670-4302-8674-d940f78f4e1e",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f4c32149-d2ea-47bd-9665-1435799078d7",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Informasi dan proses reservasi jelas",
+            "Proses check-in dan check-out efisien",
+            "Kamar bersih dan sesuai deskripsi",
+            "Staf responsif dan ramah",
+            "Fasilitas sesuai kebutuhan selama menginap"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ba2428b0-4bee-47d0-be73-543cd05e3680",
+      "type": "textarea",
+      "title": "Fasilitas atau layanan apa yang paling perlu ditingkatkan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

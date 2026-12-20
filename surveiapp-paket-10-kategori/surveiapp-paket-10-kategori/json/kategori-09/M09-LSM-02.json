@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "86bb24e2-1304-402d-b402-81e0c5c5031d",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Hasil Program Pemberdayaan Masyarakat",
+    "description": "Menilai peningkatan kapasitas, kemandirian, akses sumber daya, partisipasi, dan keberlanjutan kegiatan komunitas. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Peserta atau anggota komunitas yang terlibat dalam program pemberdayaan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "LSM, Yayasan & Pemberdayaan Masyarakat",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Hasil Program Pemberdayaan Masyarakat",
+    "description": "Menilai peningkatan kapasitas, kemandirian, akses sumber daya, partisipasi, dan keberlanjutan kegiatan komunitas.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "66c975cc-9e93-4749-92ef-be866cdf5b4a",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b7bc3905-5c83-4aed-a237-16abddd823ab",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Ekonomi produktif",
+            "Pertanian/perikanan",
+            "Pendidikan",
+            "Kesehatan",
+            "Penguatan komunitas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a4ef5913-3bb7-48c1-9871-0431889c538e",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "6299b508-224d-4ff2-9ad5-f5e58bfc0281",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Program meningkatkan pengetahuan dan keterampilan saya",
+            "Saya lebih mampu mengambil keputusan terkait usaha/komunitas",
+            "Akses terhadap sumber daya atau jejaring meningkat",
+            "Warga berpartisipasi dalam perencanaan dan pelaksanaan",
+            "Kegiatan memiliki peluang berlanjut secara mandiri"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "56aadb77-1110-469a-8670-3e5c54a657aa",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "55d409e8-6c56-4a33-b56d-d4fd76d7e90d",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "903e1348-2cc7-4926-bcab-2d4481b30348",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Program meningkatkan pengetahuan dan keterampilan saya",
+            "Saya lebih mampu mengambil keputusan terkait usaha/komunitas",
+            "Akses terhadap sumber daya atau jejaring meningkat",
+            "Warga berpartisipasi dalam perencanaan dan pelaksanaan",
+            "Kegiatan memiliki peluang berlanjut secara mandiri"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "139440a6-f745-47bb-9cc1-c5d92ba72c96",
+      "type": "textarea",
+      "title": "Perubahan apa yang paling nyata dirasakan setelah program?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

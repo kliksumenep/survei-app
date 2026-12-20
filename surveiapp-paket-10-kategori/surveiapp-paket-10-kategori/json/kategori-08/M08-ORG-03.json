@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "502c816d-e33f-4121-b25f-6a0b3c7834e4",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Kegiatan, Seminar, dan Pertemuan Organisasi",
+    "description": "Mengukur relevansi agenda, penyelenggaraan, fasilitas, partisipasi, jejaring, dan manfaat kegiatan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Peserta kegiatan atau pertemuan yang diselenggarakan organisasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Organisasi, Asosiasi & Kelembagaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Kegiatan, Seminar, dan Pertemuan Organisasi",
+    "description": "Mengukur relevansi agenda, penyelenggaraan, fasilitas, partisipasi, jejaring, dan manfaat kegiatan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "3328bd63-ab22-4f85-a1d9-6c005bcc7dbd",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "b641e421-31a5-4060-82f9-2fc1b3d1b49d",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Seminar",
+            "Pelatihan",
+            "Rapat kerja",
+            "Musyawarah",
+            "Networking"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "2a5ddb26-a40e-46fd-92ce-ecefbd93e52b",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "03c33656-c847-48a5-999c-c906e13a03e9",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Tema kegiatan sesuai kebutuhan peserta",
+            "Informasi dan registrasi disampaikan dengan jelas",
+            "Waktu dan alur acara dikelola dengan baik",
+            "Fasilitas dan akses peserta memadai",
+            "Kegiatan memberi pengetahuan atau jejaring yang bermanfaat"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d5357b87-cb75-4b67-9af3-b25ebaecae72",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "643bbc70-afd6-4081-856d-33a59614b290",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "2bc572a2-33af-4fa0-92b8-b1114512e350",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Tema kegiatan sesuai kebutuhan peserta",
+            "Informasi dan registrasi disampaikan dengan jelas",
+            "Waktu dan alur acara dikelola dengan baik",
+            "Fasilitas dan akses peserta memadai",
+            "Kegiatan memberi pengetahuan atau jejaring yang bermanfaat"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "919dc834-83f7-4d91-b843-94abafa16f3e",
+      "type": "textarea",
+      "title": "Topik atau format kegiatan apa yang sebaiknya diselenggarakan berikutnya?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

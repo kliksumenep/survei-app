@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "eca5d0f8-7628-4468-9b64-ea7d5041e291",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Pengalaman Pembelajaran dan Kinerja Pengajaran Dosen",
+    "description": "Mahasiswa mengevaluasi satu mata kuliah yang diikuti pada semester berjalan atau semester terakhir. Instrumen berfokus pada praktik pembelajaran, bukan penilaian pribadi terhadap dosen.",
+    "surveyInfo": "Survei ini bertujuan mengumpulkan masukan untuk evaluasi dan perbaikan pendidikan tinggi. Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis agregat dan dijaga kerahasiaannya. Waktu pengisian sekitar 5–8 menit.",
+    "criteria": [
+      "Mahasiswa aktif atau peserta mata kuliah yang telah mengikuti sebagian besar proses perkuliahan.",
+      "Jawablah dengan merujuk pada satu mata kuliah tertentu."
+    ],
+    "consent": "Saya telah membaca informasi survei, memahami tujuan dan penggunaan data, serta bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Akademik",
+    "category": "Contoh instrumen pendidikan tinggi",
+    "responsible": {
+      "name": "Tim Peneliti / Pengelola Institusi",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Pengalaman Pembelajaran dan Kinerja Pengajaran Dosen",
+    "description": "Mengukur pengalaman mahasiswa terhadap perencanaan, pelaksanaan, interaksi, asesmen, dan dukungan pembelajaran dosen.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "93c3cc20-3843-4bad-bf29-54d836059aa9",
+      "type": "input",
+      "title": "Nama atau kode mata kuliah yang dievaluasi?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Nama / kode mata kuliah",
+          "min": "",
+          "max": ""
+        }
+      }
+    },
+    {
+      "questionId": "44bd7e1f-70a2-44c7-9182-4ca0323a9c40",
+      "type": "radio",
+      "title": "Semester perkuliahan yang dievaluasi?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Semester berjalan",
+            "Semester terakhir"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c000da66-b254-499b-9023-8dd0fdbc948b",
+      "type": "scale",
+      "title": "Tujuan dan capaian pembelajaran dijelaskan pada awal perkuliahan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "ea8a72e8-d865-4afa-947d-d518adb782a2",
+      "type": "scale",
+      "title": "Materi perkuliahan disampaikan secara runtut dan mudah diikuti.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "bf1e76ef-f65a-49f2-b284-bfb91192e8b2",
+      "type": "scale",
+      "title": "Metode pembelajaran membantu saya memahami materi.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "ce7e6f93-a681-499d-b29a-3dd6a338a053",
+      "type": "scale",
+      "title": "Dosen menghubungkan materi dengan contoh atau penerapan yang relevan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "8c527241-f9f9-4f29-ac8d-7b2d26361136",
+      "type": "scale",
+      "title": "Dosen memberi kesempatan yang memadai untuk bertanya dan berdiskusi.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "cfda262a-be6c-4d5a-a186-30b29daa13c4",
+      "type": "scale",
+      "title": "Dosen memberikan umpan balik yang membantu perbaikan hasil belajar.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "291aa34d-1604-436b-a4b7-48a4ada60f29",
+      "type": "scale",
+      "title": "Tugas dan asesmen selaras dengan materi serta capaian pembelajaran.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "31d0fd16-2e32-40d6-9950-76d2bf9927ed",
+      "type": "scale",
+      "title": "Perkuliahan berlangsung sesuai jadwal dan informasi yang disampaikan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "00561c3b-899a-4503-bea5-6128eab401c6",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman belajar pada mata kuliah ini efektif.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f32e4a16-eaad-46e4-a00a-027357a64cc1",
+      "type": "textarea",
+      "title": "Praktik pembelajaran apa yang paling membantu Anda belajar pada mata kuliah ini?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    },
+    {
+      "questionId": "1d8e37a8-cbb6-4ef6-9447-fe9d9c7bed94",
+      "type": "textarea",
+      "title": "Perbaikan apa yang paling Anda harapkan untuk penyelenggaraan mata kuliah ini?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    }
+  ]
+}

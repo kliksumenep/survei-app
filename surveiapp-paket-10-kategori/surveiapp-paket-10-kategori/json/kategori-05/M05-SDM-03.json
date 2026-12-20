@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "1583c586-f53a-4c94-9b40-4f90fda4b735",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Evaluasi Pengalaman Orientasi dan Onboarding Karyawan",
+    "description": "Mengukur kejelasan peran, akses alat kerja, pengenalan budaya, dukungan mentor, dan kesiapan menjalankan tugas. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Karyawan baru yang telah menjalani proses onboarding dalam enam bulan terakhir."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "SDM & Ketenagakerjaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Pengalaman Orientasi dan Onboarding Karyawan",
+    "description": "Mengukur kejelasan peran, akses alat kerja, pengenalan budaya, dukungan mentor, dan kesiapan menjalankan tugas.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "962618e0-ef2c-4b1d-b70c-75a90dddd9ff",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5da4467e-050b-48e8-a016-3cacd0c4932a",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Tetap",
+            "Kontrak",
+            "Magang",
+            "Alih daya",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "09201645-25fb-465b-9cfb-c50559bb4579",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "4386845a-30ed-4422-8513-d316760275e2",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Informasi peran dan tanggung jawab disampaikan dengan jelas",
+            "Akses sistem dan alat kerja tersedia tepat waktu",
+            "Pengenalan budaya dan aturan organisasi memadai",
+            "Atasan/mentor mudah dihubungi saat dibutuhkan",
+            "Saya siap menjalankan tugas setelah onboarding"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "ef219755-c0cf-4b57-9bd2-7f8f2e1e08c2",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "de9ed503-de06-49aa-921c-3139856b1ea3",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "b3f15086-2230-46ae-a83e-0a5148cc0698",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Informasi peran dan tanggung jawab disampaikan dengan jelas",
+            "Akses sistem dan alat kerja tersedia tepat waktu",
+            "Pengenalan budaya dan aturan organisasi memadai",
+            "Atasan/mentor mudah dihubungi saat dibutuhkan",
+            "Saya siap menjalankan tugas setelah onboarding"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "76e05252-369e-4845-9a3f-a9ebb98d9fcb",
+      "type": "textarea",
+      "title": "Informasi atau dukungan apa yang seharusnya diberikan lebih awal kepada karyawan baru?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

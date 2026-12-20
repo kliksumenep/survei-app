@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "3311e3eb-1cee-4dea-a8a6-95046efdb2b1",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Survei Iklim Sekolah dan Rasa Aman Peserta Didik",
+    "description": "Mengukur rasa aman, relasi teman sebaya, penghormatan, dukungan guru, inklusi, dan akses bantuan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Peserta didik sesuai jenjang dan prosedur persetujuan sekolah/orang tua yang berlaku."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Sekolah & Lembaga Pendidikan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Iklim Sekolah dan Rasa Aman Peserta Didik",
+    "description": "Mengukur rasa aman, relasi teman sebaya, penghormatan, dukungan guru, inklusi, dan akses bantuan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "63cfa87a-5976-4d83-aedf-7147810b1bbf",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c5ffe723-2840-45d6-9e0d-d3e97c79ec58",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kelas rendah SD",
+            "Kelas tinggi SD",
+            "SMP",
+            "SMA/SMK",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "72ef466d-b115-4d2d-bf7f-510a00acbd19",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "484fa2f7-9c5e-4148-9152-2dfa15da0e24",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Saya merasa aman saat berada di sekolah",
+            "Teman-teman memperlakukan saya dengan hormat",
+            "Guru mendengarkan ketika saya membutuhkan bantuan",
+            "Sekolah menindaklanjuti perilaku perundungan atau kekerasan",
+            "Saya merasa diterima sebagai bagian dari sekolah"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "bc07b570-3a4a-4168-b2ff-1d7b33e1ee3f",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "edfcf61a-fb87-4316-9144-676c88655c6a",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "d1acb7b8-9b88-48cd-8d3e-e8ddf00a6c06",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Saya merasa aman saat berada di sekolah",
+            "Teman-teman memperlakukan saya dengan hormat",
+            "Guru mendengarkan ketika saya membutuhkan bantuan",
+            "Sekolah menindaklanjuti perilaku perundungan atau kekerasan",
+            "Saya merasa diterima sebagai bagian dari sekolah"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "938f6eb0-45cc-48f7-ad1e-5cd56268eb16",
+      "type": "textarea",
+      "title": "Apa yang dapat membuat sekolah menjadi tempat yang lebih aman dan nyaman?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "11ecb678-3d95-46ef-818c-87e1d10f5185",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Survei Perubahan dan Dampak Program bagi Komunitas",
+    "description": "Menggali perubahan kondisi, manfaat yang dirasakan, kelompok yang paling terbantu, efek tidak diharapkan, dan keberlanjutan dampak. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Penerima manfaat, tokoh lokal, atau mitra yang mengetahui kondisi sebelum dan sesudah program."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "LSM, Yayasan & Pemberdayaan Masyarakat",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Perubahan dan Dampak Program bagi Komunitas",
+    "description": "Menggali perubahan kondisi, manfaat yang dirasakan, kelompok yang paling terbantu, efek tidak diharapkan, dan keberlanjutan dampak.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "570c5612-d6ff-4e93-88a8-536173c7f929",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7cff9e33-8915-4a78-9f33-5530e1d5a0db",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kurang dari 6 bulan",
+            "6–12 bulan",
+            "1–2 tahun",
+            "Lebih dari 2 tahun",
+            "Tidak mengetahui"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a7d442df-cb3f-4705-b5b5-02772c06fb48",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "4027b0be-5431-4547-beb0-d537170e14ec",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Kondisi komunitas membaik dibanding sebelum program",
+            "Manfaat program dirasakan oleh kelompok sasaran",
+            "Kapasitas lokal untuk mengatasi masalah meningkat",
+            "Kolaborasi antarwarga/lembaga semakin kuat",
+            "Hasil program berpotensi bertahan dalam jangka panjang"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "f7d55e4b-de24-48fc-ac7a-6d012892e712",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "98454beb-c819-453e-9056-53f28e878657",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "dba366ee-9904-41c5-9734-94b4a5b27d10",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Kondisi komunitas membaik dibanding sebelum program",
+            "Manfaat program dirasakan oleh kelompok sasaran",
+            "Kapasitas lokal untuk mengatasi masalah meningkat",
+            "Kolaborasi antarwarga/lembaga semakin kuat",
+            "Hasil program berpotensi bertahan dalam jangka panjang"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "6cdedb3b-ca74-4c01-9c46-edaee076e41b",
+      "type": "textarea",
+      "title": "Perubahan positif atau negatif apa yang muncul dan belum tercakup dalam pertanyaan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

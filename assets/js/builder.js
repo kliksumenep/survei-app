@@ -1933,7 +1933,7 @@ function createInstance(root) {
       const serializedConfig = safeConfigJson(config);
       const styles = `
         :root{
-          --navy:#152d50;--navy-dark:#10243f;--cyan:#16a6c5;--cyan-soft:#eaf7fa;
+          --navy:var(--color-primary,#176B55);--navy-dark:var(--color-primary-hover,#125944);--cyan:var(--color-primary,#176B55);--cyan-soft:var(--color-mint,#E7F5EF);
           --page:#f3f6fa;--surface:#fff;--text:#243447;--muted:#687789;--line:#e1e7ee;
           --green:#16804a;--red:#b42318;--shadow:0 3px 14px rgba(22,42,66,.055);
           --radius:12px;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif

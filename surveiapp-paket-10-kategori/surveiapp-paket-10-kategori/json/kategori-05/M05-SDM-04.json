@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "cb076071-f052-4b8a-9519-bb609ebfcd3a",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Evaluasi Efektivitas Pelatihan dan Pengembangan Kompetensi",
+    "description": "Mengukur relevansi materi, kualitas fasilitator, metode belajar, penerapan hasil pelatihan, dan dukungan pascapelatihan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Peserta yang telah mengikuti pelatihan atau program pengembangan kompetensi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "SDM & Ketenagakerjaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Efektivitas Pelatihan dan Pengembangan Kompetensi",
+    "description": "Mengukur relevansi materi, kualitas fasilitator, metode belajar, penerapan hasil pelatihan, dan dukungan pascapelatihan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "02dcea0d-aabb-4f57-958c-8218f36a36b6",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "72fdc557-ec0b-45e4-8519-7e6bef94f4ca",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Teknis",
+            "Kepemimpinan",
+            "Layanan pelanggan",
+            "Digital",
+            "Keselamatan kerja"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "4d1a161b-2bea-4f8d-a45d-44e544dad21b",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c313c929-2b9e-4018-af28-c726b5ae5159",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Tujuan pelatihan disampaikan dengan jelas",
+            "Materi sesuai kebutuhan pekerjaan",
+            "Fasilitator menguasai materi dan membimbing peserta",
+            "Metode pelatihan memberi kesempatan praktik",
+            "Saya dapat menerapkan hasil pelatihan dalam pekerjaan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "4bb35f84-664a-4150-a426-d0d381587dce",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "6cc9325e-dcae-467e-a403-d4b1d2b3cb1f",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "95a4d345-ce66-44be-9707-53bc1caf9b97",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Tujuan pelatihan disampaikan dengan jelas",
+            "Materi sesuai kebutuhan pekerjaan",
+            "Fasilitator menguasai materi dan membimbing peserta",
+            "Metode pelatihan memberi kesempatan praktik",
+            "Saya dapat menerapkan hasil pelatihan dalam pekerjaan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "521cb89f-2837-4d2e-b278-2b628176a25f",
+      "type": "textarea",
+      "title": "Dukungan apa yang diperlukan agar hasil pelatihan lebih banyak diterapkan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

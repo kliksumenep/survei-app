@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "ffb9117b-684c-49d3-b97d-9c355300cceb",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Kualitas Layanan Akademik Perguruan Tinggi",
+    "description": "Menilai akses, informasi, prosedur, hasil layanan, dan pengalaman mahasiswa saat menggunakan layanan akademik perguruan tinggi.",
+    "surveyInfo": "Jawablah berdasarkan layanan akademik yang Anda gunakan dalam 12 bulan terakhir. Partisipasi sukarela dan jawaban dianalisis untuk evaluasi layanan. Jangan mencantumkan nama atau informasi pribadi.",
+    "criteria": [
+      "Mahasiswa aktif pada perguruan tinggi.",
+      "Dalam 12 bulan terakhir pernah menggunakan setidaknya satu layanan akademik."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Perguruan Tinggi",
+    "category": "Pendidikan Tinggi",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "questions": [
+    {
+      "questionId": "b905e9d3-f87a-4839-8535-0a9de5b49964",
+      "type": "input",
+      "title": "Apa fakultas dan program studi Anda?",
+      "description": "Opsional; jangan menuliskan nama atau nomor identitas.",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Fakultas dan program studi",
+          "min": "",
+          "max": ""
+        }
+      }
+    },
+    {
+      "questionId": "d5543165-6744-4628-ad2e-ff12aca04040",
+      "type": "checkbox",
+      "title": "Jenis layanan akademik apa yang Anda gunakan dalam 12 bulan terakhir?",
+      "description": "Pilih semua yang sesuai.",
+      "required": true,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Administrasi dan registrasi mahasiswa",
+            "KRS dan perubahan mata kuliah",
+            "Jadwal perkuliahan",
+            "KHS dan transkrip nilai",
+            "Surat keterangan akademik",
+            "Cuti dan aktif kembali",
+            "Bimbingan akademik",
+            "Informasi dan pengaduan akademik",
+            "Layanan akademik lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fad257eb-eefd-460c-9de0-9aded8db1226",
+      "type": "radio",
+      "title": "Saat ini Anda berada di semester berapa?",
+      "description": "Opsional; digunakan untuk membandingkan pengalaman menurut tahap studi.",
+      "required": false,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Semester 1",
+            "Semester 2",
+            "Semester 3",
+            "Semester 4",
+            "Semester 5",
+            "Semester 6",
+            "Semester 7",
+            "Semester 8 atau lebih",
+            "Tidak ingin menjawab"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a167f718-27a4-462c-9032-43c4fe848c7d",
+      "type": "radio",
+      "title": "Melalui saluran apa Anda paling sering mengakses layanan akademik?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Datang langsung ke kantor layanan",
+            "Website atau portal akademik",
+            "Aplikasi mobile",
+            "WhatsApp atau pesan instan",
+            "Email",
+            "Saluran lainnya",
+            "Tidak ingat"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "cee48f54-6002-47db-b5e0-c8fdbee2fe41",
+      "type": "radio",
+      "title": "Berapa kali Anda menggunakan layanan akademik dalam 12 bulan terakhir?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "1 kali",
+            "2–3 kali",
+            "4–6 kali",
+            "7 kali atau lebih",
+            "Tidak ingat"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "acb7c242-5784-46a5-85d1-4e5da88ecdea",
+      "type": "scale",
+      "title": "Layanan akademik mudah diakses melalui saluran yang tersedia.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "fde0ce64-1e35-46e1-9fed-d600336f50f5",
+      "type": "scale",
+      "title": "Informasi tentang persyaratan dan tata cara layanan disampaikan dengan jelas.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "6edb36b6-7cdb-47a9-8b82-2fa4e0cef42f",
+      "type": "scale",
+      "title": "Prosedur layanan akademik diterapkan secara konsisten.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "34becd5b-16df-4f28-905d-b43dcd6e1e28",
+      "type": "scale",
+      "title": "Hasil layanan yang saya terima sesuai dengan kebutuhan dan ketentuan yang berlaku.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "13509413-f666-4ae6-8c73-91beb865ccdd",
+      "type": "scale",
+      "title": "Petugas merespons permohonan atau pertanyaan akademik dalam waktu yang wajar.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "3e6efc5c-e178-4a03-bc69-9490975fdff5",
+      "type": "scale",
+      "title": "Petugas layanan akademik memiliki pengetahuan yang memadai.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "640cd00e-bcc6-445e-9183-3a4111c9606c",
+      "type": "scale",
+      "title": "Petugas melayani mahasiswa dengan sopan dan ramah.",
+      "description": "Materi unik dari AKD-LAYANAN-AKADEMIK-01; dipisahkan dari penilaian kompetensi petugas.",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "37e4ff17-bcbc-48eb-b3f1-bb4d80fc0e3a",
+      "type": "stars",
+      "title": "Secara keseluruhan, bagaimana penilaian Anda terhadap kualitas layanan akademik?",
+      "description": "Berikan penilaian dari 1 sampai 5 bintang.",
+      "required": true,
+      "typeSettings": {
+        "stars": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "questionId": "cd608ee4-5f9b-4d10-b09c-42c6edf53864",
+      "type": "input",
+      "title": "Apa saran Anda untuk meningkatkan kualitas layanan akademik?",
+      "description": "Jawaban opsional; jangan mencantumkan informasi pribadi.",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Tuliskan saran atau masukan",
+          "min": "",
+          "max": ""
+        }
+      }
+    }
+  ],
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Kualitas Layanan Akademik",
+    "description": "Rancangan review master utama layanan akademik.",
+    "image": ""
+  }
+}

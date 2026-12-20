@@ -53,6 +53,30 @@ function frequency(values, denominator) {
   }));
 }
 
+function highestDistributionItem(distribution) {
+  if (!Array.isArray(distribution) || distribution.length === 0) return null;
+  let highest = null;
+  distribution.forEach(item => {
+    if (!item || !Number.isInteger(item.count) || item.count <= 0) return;
+    if (!highest || item.count > highest.count) highest = item;
+  });
+  return highest;
+}
+
+function formatIndonesianInteger(value) {
+  return new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(Number(value) || 0);
+}
+
+function formatIndonesianPercentage(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "0%";
+  const formatted = new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: Number.isInteger(number) ? 0 : 1,
+    maximumFractionDigits: 1
+  }).format(number);
+  return `${formatted}%`;
+}
+
 function getActiveSnapshot(project) {
   if (!project || !Array.isArray(project.versions)) return null;
   if (!project.latestPublishedVersionId) return null;
@@ -115,8 +139,11 @@ function analyzeQuestion(question, responses) {
   }
 
   if (question.type === "checkbox") {
-    const selected = answers.filter(Array.isArray);
     const options = settings.options || [];
+    const selected = answers.filter(Array.isArray).filter(values =>
+      values.length > 0 &&
+      values.every(value => options.includes(value))
+    );
     return {
       question_id: id,
       title: question.title || "Pertanyaan",
@@ -229,13 +256,11 @@ export function createProductionReportDocument(project, responses) {
   const questionStats = questions.map(question => analyzeQuestion(question, activeResponses));
   const findings = questionStats.flatMap(question => {
     if (!question.distribution?.length) return [];
-    const top = question.distribution
-      .filter(item => item.count > 0)
-      .sort((a, b) => b.count - a.count || String(a.value).localeCompare(String(b.value)))[0];
+    const top = highestDistributionItem(question.distribution);
     if (!top) return [];
     return [{
       question_id: question.question_id,
-      text: `Pada pertanyaan "${question.title}", nilai "${top.value}" paling banyak dipilih (${top.count}/${question.valid_response_count}; ${top.percentage}%).`
+      text: `Pada pertanyaan "${question.title}", nilai "${top.value}" paling banyak dipilih (${formatIndonesianInteger(top.count)} dari ${formatIndonesianInteger(question.valid_response_count)} jawaban; ${formatIndonesianPercentage(top.percentage)}).`
     }];
   });
   const recommendations = [];

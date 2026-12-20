@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "e10f61fe-1b66-4dcc-a31b-cc9da5b5e6cd",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Pengalaman dan Alasan Pengakhiran Hubungan Kerja",
+    "description": "Mengidentifikasi faktor pengalaman kerja, dukungan organisasi, pengembangan karier, dan peluang perbaikan retensi. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Karyawan yang sedang atau baru menyelesaikan hubungan kerja secara sukarela atau sesuai proses organisasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "SDM & Ketenagakerjaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Pengalaman dan Alasan Pengakhiran Hubungan Kerja",
+    "description": "Mengidentifikasi faktor pengalaman kerja, dukungan organisasi, pengembangan karier, dan peluang perbaikan retensi.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "0b5054dc-74fb-465a-aaa0-56678cf7ed49",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c781b809-08a2-4f1b-bee0-a267d2b711c2",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengembangan karier",
+            "Kompensasi",
+            "Lingkungan kerja",
+            "Kepemimpinan",
+            "Alasan pribadi/lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "eebfb6e5-0ab8-4a2a-9faf-a3355afb12e5",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "25c268cf-c1c6-4bf8-a862-2724dd96614a",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Peran dan ekspektasi pekerjaan selama ini jelas",
+            "Saya memperoleh dukungan yang memadai dari atasan",
+            "Peluang pengembangan karier cukup terbuka",
+            "Kebijakan dan penghargaan dirasakan adil",
+            "Pengalaman kerja secara keseluruhan positif"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "de7b52a8-f9c7-4112-9d8f-ce87bef56773",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f462b148-4ef4-4d2f-baf3-354f1336d8eb",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "aa76657d-f8c5-4e48-9286-3500d929bcb9",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Peran dan ekspektasi pekerjaan selama ini jelas",
+            "Saya memperoleh dukungan yang memadai dari atasan",
+            "Peluang pengembangan karier cukup terbuka",
+            "Kebijakan dan penghargaan dirasakan adil",
+            "Pengalaman kerja secara keseluruhan positif"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "589973ab-ec22-4f89-a882-5d94dabab25b",
+      "type": "textarea",
+      "title": "Apa perubahan yang paling mungkin membuat Anda mempertimbangkan untuk tetap bekerja?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

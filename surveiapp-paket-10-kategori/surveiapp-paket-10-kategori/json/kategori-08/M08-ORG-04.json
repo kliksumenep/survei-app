@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "44b4c966-b5bb-472e-9a81-d942da8ab5c7",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Program Kaderisasi dan Pengembangan Kepemimpinan",
+    "description": "Mengukur proses rekrutmen kader, pembelajaran nilai, pengembangan kapasitas, pendampingan, dan kesiapan kepemimpinan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Peserta, alumni, mentor, atau pengelola program kaderisasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Organisasi, Asosiasi & Kelembagaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Program Kaderisasi dan Pengembangan Kepemimpinan",
+    "description": "Mengukur proses rekrutmen kader, pembelajaran nilai, pengembangan kapasitas, pendampingan, dan kesiapan kepemimpinan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "e236f050-d229-4fd5-b0f0-dcd4e5700a7d",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "3aa29685-d620-4165-82b6-4905e7be330f",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Peserta baru",
+            "Peserta lanjutan",
+            "Alumni kaderisasi",
+            "Mentor/pengurus",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "62395455-bf8b-4bc5-9e88-e45a9e7dc4e7",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7b88824a-d8d0-4ac8-a7c4-252b2a632503",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Tujuan dan nilai organisasi dijelaskan secara konsisten",
+            "Materi kaderisasi relevan dengan tantangan organisasi",
+            "Peserta mendapat ruang praktik kepemimpinan",
+            "Mentor memberi pendampingan yang memadai",
+            "Program menyiapkan kader untuk tanggung jawab berikutnya"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "9d65b167-2036-45d2-a638-6e36f7eaf874",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "83d787fb-6b8b-49f1-8379-018f04dfc31d",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "af2e462c-e998-4de0-b7bf-2c305f28e5ee",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Tujuan dan nilai organisasi dijelaskan secara konsisten",
+            "Materi kaderisasi relevan dengan tantangan organisasi",
+            "Peserta mendapat ruang praktik kepemimpinan",
+            "Mentor memberi pendampingan yang memadai",
+            "Program menyiapkan kader untuk tanggung jawab berikutnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "64236374-f00f-439a-ae44-090954180cce",
+      "type": "textarea",
+      "title": "Kompetensi kepemimpinan apa yang perlu diperkuat?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

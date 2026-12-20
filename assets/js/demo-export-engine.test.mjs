@@ -10,6 +10,12 @@ import {
   loadDemoExportLibraries,
   prepareDemoPdfLogo,
   getDemoPdfLogoSize,
+  getReportSafeTextColor,
+  getReportSafePrimaryText,
+  formatIndonesianInteger,
+  formatIndonesianDecimal,
+  formatIndonesianPercentage,
+  getIndonesianQuestionType,
   getDemoPdfAppendicesItems
 } from "./demo-export-engine.js";
 import { DEMO_SCENARIO_CATALOG, prepareDemoScenario } from "./demo-scenarios.js";
@@ -92,6 +98,25 @@ test("PDF export creates a real A4 PDF and consistent demo filename", async () =
   assert.equal(Buffer.from(bytes.subarray(0, 5)).toString("ascii"), "%PDF-");
 });
 
+test("PDF Indonesian numbering and question labels are formatted for readers", () => {
+  assert.equal(formatIndonesianInteger(1234), "1.234");
+  assert.equal(formatIndonesianDecimal(63.64), "63,6");
+  assert.equal(formatIndonesianPercentage(63.64), "63,6%");
+  assert.equal(formatIndonesianPercentage(50), "50%");
+  assert.equal(getIndonesianQuestionType("checkbox"), "Pilihan ganda");
+  assert.equal(getIndonesianQuestionType("matrix"), "Matriks");
+  assert.equal(getIndonesianQuestionType("input"), "Isian singkat");
+});
+
+test("PDF color fallbacks keep primary and accent text readable", () => {
+  const white = getReportSafeTextColor("#FFFFFF");
+  assert.deepEqual(white, [24, 34, 48]);
+  const green = getReportSafeTextColor("#176B55");
+  assert.deepEqual(green, [255, 255, 255]);
+  const safePrimary = getReportSafePrimaryText("#E7F5EF");
+  assert.deepEqual(safePrimary, [24, 34, 48]);
+});
+
 test("PDF logo helper supports PNG ratios and fails safely for unsupported SVG in Node", async () => {
   const pngBytes = await readFile("assets/images/og-image.png");
   const tinyPng = `data:image/png;base64,${pngBytes.toString("base64")}`;
@@ -156,8 +181,9 @@ test("PDF academic appendices render existing Master and question data", async (
   const { jsPDF } = await import("jspdf");
   const { report, scenario, analysis } = await prepare("akademik");
   const appendixItems = getDemoPdfAppendicesItems(report);
-  assert.ok(appendixItems.length >= 2);
-  assert.ok(appendixItems[0].startsWith("Master / snapshot:"));
+  assert.ok(appendixItems.length >= 1);
+  assert.ok(!appendixItems[0].includes("snapshot"));
+  assert.ok(!/[0-9a-f]{8}-[0-9a-f-]{27}/i.test(appendixItems.join(" ")));
   assert.ok(appendixItems.some(item => /^\d+\./.test(item)));
 
   const designedReport = applyDemoReportDesign(report, createAcademicDesign());
@@ -165,6 +191,60 @@ test("PDF academic appendices render existing Master and question data", async (
   const bytes = new Uint8Array(await result.data.arrayBuffer());
   assert.equal(Buffer.from(bytes.subarray(0, 5)).toString("ascii"), "%PDF-");
   assert.ok(bytes.length > 1000);
+});
+
+test("academic PDF with eight questions retains the reference page structure", async () => {
+  const { jsPDF } = await import("jspdf");
+  const masterConfig = JSON.parse(await readFile(
+    "supabase/seed/master-survei-10-01-akademik.json",
+    "utf8"
+  ));
+  const definition = DEMO_SCENARIO_CATALOG.akademik;
+  const scenario = prepareDemoScenario({
+    dataset,
+    scenarioKey: "akademik",
+    master: {
+      id: definition.masterId,
+      code: definition.masterCode,
+      category: definition.masterCategory,
+      status: definition.observedMasterStatus
+    },
+    version: {
+      id: definition.snapshotVersionId,
+      template_id: definition.masterId,
+      version_number: definition.snapshotVersionNumber,
+      config: masterConfig
+    }
+  });
+  assert.equal(scenario.readiness, "ready");
+  assert.equal(masterConfig.questions.length, 8);
+  const { analyzeDemoResponses } = await import("./demo-scenarios.js");
+  const analysis = analyzeDemoResponses(scenario);
+  const { createDemoReportDocument } = await import("./demo-report-engine.js");
+  let report = createDemoReportDocument({
+    scenario,
+    analysis,
+    templateType: "academic",
+    generatedAt: "2026-12-20T01:30:00.000Z"
+  });
+  report = applyDemoReportDesign(report, createAcademicDesign());
+  const result = await createDemoPdf(report, scenario, analysis, { jsPDF });
+  const bytes = result.data instanceof Blob
+    ? new Uint8Array(await result.data.arrayBuffer())
+    : new Uint8Array(result.data);
+  const raw = Buffer.from(bytes).toString("latin1");
+  const pageObjects = (raw.match(/\/Type\s*\/Page\b/g) || []).length;
+  assert.equal(pageObjects, 7);
+  assert.equal(report.question_statistics.length, 8);
+  assert.equal(report.findings.length, 6);
+  assert.equal(report.recommendations.length, 2);
+  const sourceQuestion = report.question_statistics.find(item =>
+    item.title === "Sumber belajar apa yang paling sering membantu Anda?"
+  );
+  assert.ok(sourceQuestion);
+  assert.equal(sourceQuestion.distribution.find(item =>
+    item.value === "Platform pembelajaran"
+  ).count, 7);
 });
 
 test("PDF appendices stay inactive when excluded and remain safe for empty data", async () => {
@@ -191,7 +271,7 @@ test("PDF academic appendices paginate long question lists", async () => {
     required: true
   }));
   const designedReport = applyDemoReportDesign(report, createAcademicDesign());
-  assert.equal(getDemoPdfAppendicesItems(designedReport).length, 41);
+  assert.equal(getDemoPdfAppendicesItems(designedReport).length, 40);
 
   const result = await createDemoPdf(designedReport, scenario, analysis, { jsPDF });
   const bytes = new Uint8Array(await result.data.arrayBuffer());
@@ -242,6 +322,14 @@ test("XLSX export creates workbook sheets and preserves simulated report values"
     typeof value === "string" && value.includes(DEMO_DISCLAIMER)));
   assert.ok(summary.getSheetValues().flat().some(value =>
     typeof value === "string" && value.includes("Institusi Excel")));
+
+  const summaryHeaderFill = summary.getRow(1).getCell(1).fill;
+  assert.equal(summaryHeaderFill.fgColor.argb, "FF176B55");
+  assert.equal(summary.getRow(1).getCell(1).font.color.argb, "FFFFFFFF");
+  const responseSheet = workbook.getWorksheet("Data respons");
+  const responseHeaderFill = responseSheet.getRow(1).getCell(1).fill;
+  assert.equal(responseHeaderFill.fgColor.argb, "FFE7F5EF");
+  assert.equal(responseSheet.getRow(1).getCell(1).font.color.argb, "FF182230");
 });
 
 test("CSV export is UTF-8 compatible, Indonesian friendly, and includes disclaimer", async () => {

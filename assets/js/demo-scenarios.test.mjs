@@ -286,6 +286,69 @@ test("descriptive statistics, distributions, cross-tabs, and report are computed
   assert.deepEqual(report.question_statistics, analysis.questions);
 });
 
+test("checkbox findings select the highest count and ignore zero or invalid selections", () => {
+  const scenario = prepare("akademik");
+  const checkboxQuestion = scenario.master_snapshot.snapshot.questions.find(question =>
+    question.type === "checkbox"
+  );
+  const options = checkboxQuestion.typeSettings.checkbox.options;
+  const platform = options[0];
+  const forum = options[1];
+  const peer = options[2];
+  const reading = options[3];
+
+  const tiedResponses = scenario.synthetic_responses.map((response, index) => ({
+    ...response,
+    answers: {
+      ...response.answers,
+      [checkboxQuestion.questionId]: index < 7
+        ? [platform]
+        : index < 9
+          ? [forum]
+          : [peer]
+    }
+  }));
+  const tiedAnalysis = analyzeDemoResponses(scenario, tiedResponses);
+  const tiedFinding = tiedAnalysis.findings.find(item => item.question_id === checkboxQuestion.questionId);
+  assert.equal(tiedFinding.text.includes(`"${platform}" paling sering dipilih (7 dari 11 jawaban`), true);
+  const tiedDistribution = tiedAnalysis.questions.find(item => item.question_id === checkboxQuestion.questionId).distribution;
+  assert.equal(tiedDistribution.every(item => Number.isInteger(item.count) && item.count >= 0), true);
+
+  const equalResponses = scenario.synthetic_responses.map((response, index) => ({
+    ...response,
+    answers: {
+      ...response.answers,
+      [checkboxQuestion.questionId]: [options[index % 3]]
+    }
+  }));
+  const equalAnalysis = analyzeDemoResponses(scenario, equalResponses);
+  const equalFinding = equalAnalysis.findings.find(item => item.question_id === checkboxQuestion.questionId);
+  assert.equal(equalFinding.text.includes(`"${options[0]}" paling sering dipilih (4 dari 11 jawaban`), true);
+
+  const zeroResponses = scenario.synthetic_responses.map(response => ({
+    ...response,
+    answers: { ...response.answers, [checkboxQuestion.questionId]: [] }
+  }));
+  const zeroAnalysis = analyzeDemoResponses(scenario, zeroResponses);
+  assert.equal(
+    zeroAnalysis.findings.some(item => item.question_id === checkboxQuestion.questionId),
+    false
+  );
+
+  const invalidResponses = scenario.synthetic_responses.map(response => ({
+    ...response,
+    answers: { ...response.answers, [checkboxQuestion.questionId]: ["Opsi tidak ada"] }
+  }));
+  const invalidAnalysis = analyzeDemoResponses(scenario, invalidResponses);
+  const invalidResult = invalidAnalysis.questions.find(item => item.question_id === checkboxQuestion.questionId);
+  assert.equal(invalidResult.valid_response_count, 0);
+  assert.equal(invalidResult.distribution.every(item => item.count === 0), true);
+  assert.equal(
+    invalidAnalysis.findings.some(item => item.question_id === checkboxQuestion.questionId),
+    false
+  );
+});
+
 test("analysis rejects real or cross-scenario responses and unsuitable cross-tab variables", () => {
   const scenario = prepare("bisnis");
   const realResponse = {

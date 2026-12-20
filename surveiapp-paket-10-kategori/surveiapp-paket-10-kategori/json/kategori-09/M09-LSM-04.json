@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "f11a3cd0-8395-4eac-82df-4518792a0e77",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Pengalaman dan Dukungan Relawan",
+    "description": "Mengukur kejelasan peran, pembekalan, keselamatan, dukungan koordinator, pengakuan kontribusi, dan keberlanjutan relawan. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Relawan aktif atau mantan relawan yang terlibat dalam kegiatan yayasan/LSM."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "LSM, Yayasan & Pemberdayaan Masyarakat",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Pengalaman dan Dukungan Relawan",
+    "description": "Mengukur kejelasan peran, pembekalan, keselamatan, dukungan koordinator, pengakuan kontribusi, dan keberlanjutan relawan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "878db96b-7146-4c4b-89d1-61c7a432cbee",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "af806c8c-414b-42f8-9caa-079f1411fb5c",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pendidikan",
+            "Kemanusiaan/bencana",
+            "Lingkungan",
+            "Kesehatan",
+            "Pemberdayaan ekonomi"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "700892cd-d52a-4f34-8f0e-9a2bc941f673",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d052a696-96f3-4dd6-a46b-67c7b04ef6f9",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Tugas dan batas tanggung jawab dijelaskan dengan baik",
+            "Pembekalan memadai sebelum bertugas",
+            "Keselamatan relawan diperhatikan",
+            "Koordinator mudah dihubungi ketika ada kendala",
+            "Kontribusi relawan dihargai dan diakui"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "9c6fc474-6a7c-48c2-85b0-9fad6a74fda6",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "4ef2b4aa-caec-4d23-9bf3-425c9e6ff22e",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "2e03fafa-35e0-4233-a7a9-a07a89811e0f",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Tugas dan batas tanggung jawab dijelaskan dengan baik",
+            "Pembekalan memadai sebelum bertugas",
+            "Keselamatan relawan diperhatikan",
+            "Koordinator mudah dihubungi ketika ada kendala",
+            "Kontribusi relawan dihargai dan diakui"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "9389d992-43db-4dd5-826b-a06b762b3b6e",
+      "type": "textarea",
+      "title": "Dukungan apa yang membuat relawan dapat berkontribusi lebih baik?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "8fdeca37-4da3-46a9-8d9c-8051112f10ae",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Survei Kepuasan Kerja dan Lingkungan Organisasi",
+    "description": "Menilai beban kerja, fasilitas, komunikasi, keadilan, keseimbangan kerja-hidup, dan kepuasan kerja. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Karyawan aktif dari berbagai unit organisasi."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "SDM & Ketenagakerjaan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kepuasan Kerja dan Lingkungan Organisasi",
+    "description": "Menilai beban kerja, fasilitas, komunikasi, keadilan, keseimbangan kerja-hidup, dan kepuasan kerja.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "db72b6f6-2118-4a5a-bb18-2013f4d90e61",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d8f607b3-d1e8-4f7a-bb3c-b7d21e4bed47",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kantor/lapangan",
+            "Shift",
+            "Hybrid",
+            "Remote",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "54a94511-7fc1-457e-b721-d4db1f0a5f5b",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "9c4931a2-2bfc-4265-8d31-3f5d67df2395",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Beban kerja sesuai kapasitas dan tanggung jawab",
+            "Fasilitas dan alat kerja mendukung produktivitas",
+            "Komunikasi internal berjalan dengan baik",
+            "Kebijakan diterapkan secara adil dan konsisten",
+            "Organisasi mendukung keseimbangan kerja dan kehidupan pribadi"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d8aed65a-475b-48a4-8f72-8f0bd10565c3",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "ebf5794e-d14b-4754-a638-d53a228eaae1",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5ad76864-7426-49cd-812b-00734792c43b",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Beban kerja sesuai kapasitas dan tanggung jawab",
+            "Fasilitas dan alat kerja mendukung produktivitas",
+            "Komunikasi internal berjalan dengan baik",
+            "Kebijakan diterapkan secara adil dan konsisten",
+            "Organisasi mendukung keseimbangan kerja dan kehidupan pribadi"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "47a2486f-2d84-4415-872d-a20b96b23f89",
+      "type": "textarea",
+      "title": "Aspek lingkungan kerja apa yang paling perlu diperbaiki?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

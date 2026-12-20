@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "d785d01c-de60-431c-9967-5b68c02ba7a8",
+  "slug": "",
+  "survey": {
+    "category": "business",
+    "title": "Riset Kebutuhan dan Preferensi Pasar",
+    "description": "Mengidentifikasi kebutuhan konsumen, faktor pemilihan, sensitivitas harga, kebiasaan pembelian, dan minat terhadap produk baru. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Calon pelanggan atau konsumen dalam segmen pasar yang dituju."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Perusahaan & Dunia Usaha",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Riset Kebutuhan dan Preferensi Pasar",
+    "description": "Mengidentifikasi kebutuhan konsumen, faktor pemilihan, sensitivitas harga, kebiasaan pembelian, dan minat terhadap produk baru.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "3a26b626-3545-4b9f-b5d4-f3123616a8e6",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "69f01b10-ff1a-4ad6-a9c0-e8b92a67501f",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Makanan/minuman",
+            "Fashion dan gaya hidup",
+            "Rumah tangga",
+            "Teknologi",
+            "Jasa dan layanan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "15937700-0a6f-4e68-93bc-2fa130cdd86d",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "c8433884-8f94-4ab5-85b6-b34592426f1b",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Produk yang tersedia saat ini memenuhi kebutuhan saya",
+            "Informasi produk mudah dibandingkan",
+            "Kualitas menjadi pertimbangan utama pembelian",
+            "Harga memengaruhi keputusan pembelian",
+            "Saya tertarik mencoba solusi/produk baru"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8645b5b2-3dcc-4373-90cf-54ae6879129f",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "a3e8ace7-4b77-4e89-aa65-f9875c4a190a",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "c0378c4f-8b98-42a3-b87a-307e5c601af9",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Produk yang tersedia saat ini memenuhi kebutuhan saya",
+            "Informasi produk mudah dibandingkan",
+            "Kualitas menjadi pertimbangan utama pembelian",
+            "Harga memengaruhi keputusan pembelian",
+            "Saya tertarik mencoba solusi/produk baru"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "313208b9-4dae-4735-8ce8-518f9af0a307",
+      "type": "textarea",
+      "title": "Kebutuhan apa yang belum terpenuhi oleh produk atau layanan yang tersedia saat ini?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

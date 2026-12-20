@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "97613db9-e52a-414d-8c6c-7c06e1d5865b",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Kepuasan Klien terhadap Layanan Riset/Konsultansi",
+    "description": "Menilai pemahaman kebutuhan klien, metodologi, komunikasi proyek, ketepatan waktu, kualitas hasil, dan kegunaan rekomendasi. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Klien yang pernah menggunakan jasa lembaga riset atau konsultan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Lembaga Riset & Konsultan Survei",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Kepuasan Klien terhadap Layanan Riset/Konsultansi",
+    "description": "Menilai pemahaman kebutuhan klien, metodologi, komunikasi proyek, ketepatan waktu, kualitas hasil, dan kegunaan rekomendasi.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "3a6a77df-bff3-4872-afce-e40be90aa1b1",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8135f990-4042-4c77-becc-7aef217c56fb",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Survei dan pengumpulan data",
+            "Analisis dan evaluasi",
+            "Studi kelayakan",
+            "Pendampingan strategi",
+            "Pelatihan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "acc59a6a-8c31-49ad-9f70-e7f92805beeb",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "657ed324-e646-465e-9aab-59e17f28bc3c",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Konsultan memahami tujuan dan kebutuhan proyek",
+            "Metode dan proses kerja dijelaskan secara transparan",
+            "Komunikasi dan perkembangan pekerjaan terjaga",
+            "Hasil disampaikan sesuai jadwal dan kesepakatan",
+            "Rekomendasi dapat digunakan untuk keputusan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "22702bec-c62e-4515-85e0-db56daa77fff",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "b9efb3ea-ff87-4217-877b-2f55cac63986",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "f3a1c9b2-ae5b-40d8-9237-1e29fff69390",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Konsultan memahami tujuan dan kebutuhan proyek",
+            "Metode dan proses kerja dijelaskan secara transparan",
+            "Komunikasi dan perkembangan pekerjaan terjaga",
+            "Hasil disampaikan sesuai jadwal dan kesepakatan",
+            "Rekomendasi dapat digunakan untuk keputusan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "1a6a6b20-589b-4bf9-a610-f9d3cc0d2c06",
+      "type": "textarea",
+      "title": "Apa yang perlu ditingkatkan agar layanan riset/konsultansi lebih bernilai bagi organisasi Anda?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "9baab34c-42ad-44e4-aa04-134978467dd4",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Relevansi Kurikulum dan Capaian Kompetensi",
+    "description": "Instrumen evaluasi kurikulum untuk mahasiswa tingkat akhir atau alumni. Hasilnya digunakan sebagai masukan pengembangan kurikulum dan pembelajaran.",
+    "surveyInfo": "Survei ini bertujuan mengumpulkan masukan untuk evaluasi dan perbaikan pendidikan tinggi. Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis agregat dan dijaga kerahasiaannya. Waktu pengisian sekitar 5–8 menit.",
+    "criteria": [
+      "Mahasiswa minimal semester lima atau alumni program studi.",
+      "Responden diharapkan telah mengikuti sebagian besar mata kuliah inti program studi."
+    ],
+    "consent": "Saya telah membaca informasi survei, memahami tujuan dan penggunaan data, serta bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Akademik",
+    "category": "Contoh instrumen pendidikan tinggi",
+    "responsible": {
+      "name": "Tim Peneliti / Pengelola Institusi",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Relevansi Kurikulum dan Capaian Kompetensi",
+    "description": "Menilai kesesuaian kurikulum, keterpaduan materi, pengalaman praktik, dan ketercapaian kompetensi lulusan.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "70ddf645-ccf8-4292-bf54-8736828f83a2",
+      "type": "radio",
+      "title": "Status Anda saat ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Mahasiswa aktif",
+            "Alumni"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "18eef733-2c2a-46a3-beab-f33d930f0a90",
+      "type": "radio",
+      "title": "Kelompok kurikulum yang paling banyak Anda ikuti?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Kurikulum berjalan saat ini",
+            "Kurikulum sebelumnya",
+            "Tidak mengetahui versi kurikulum"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "27a6fb56-3ba4-4c45-a3e5-aa448d224a06",
+      "type": "scale",
+      "title": "Struktur mata kuliah disusun secara runtut dari dasar hingga tingkat lanjut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "8477b3ff-0e00-4659-a326-c0ed358f8c6a",
+      "type": "scale",
+      "title": "Materi mata kuliah inti relevan dengan perkembangan ilmu dan kebutuhan bidang kerja.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "0d901b84-3d92-4f5d-837d-eb9e00620ed2",
+      "type": "scale",
+      "title": "Capaian pembelajaran program studi dijelaskan dengan jelas.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "1cac81e9-0a51-418d-8f3f-b998eec52231",
+      "type": "scale",
+      "title": "Mata kuliah yang ditempuh saling mendukung dan tidak mengulang materi secara berlebihan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5eca21ed-fdda-4e23-962a-69465b8b099e",
+      "type": "scale",
+      "title": "Kurikulum memberi ruang yang cukup untuk praktik, proyek, atau pemecahan masalah nyata.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "637edbde-22c8-4536-8f8a-772fb2e8faf2",
+      "type": "scale",
+      "title": "Pengalaman pembelajaran mengembangkan kemampuan berpikir kritis dan analitis.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "dab273c8-6982-4fd4-984d-97e2ed02e901",
+      "type": "scale",
+      "title": "Pengalaman pembelajaran mengembangkan komunikasi, kolaborasi, dan kepemimpinan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "7e39a249-f0c7-49eb-b31f-b48521603556",
+      "type": "scale",
+      "title": "Pilihan mata kuliah atau kegiatan di luar program studi mendukung kompetensi saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "ee09c2db-124c-4e23-9f99-6f8f515590d8",
+      "type": "matrix",
+      "title": "Seberapa penting penguatan kompetensi berikut dalam kurikulum program studi?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Literasi digital dan data",
+            "Bahasa asing",
+            "Kewirausahaan dan inovasi",
+            "Etika profesi dan tanggung jawab sosial",
+            "Riset dan pemecahan masalah",
+            "Praktik kerja / pengalaman industri"
+          ],
+          "cols": [
+            "1 · Tidak penting",
+            "2 · Kurang penting",
+            "3 · Cukup penting",
+            "4 · Penting",
+            "5 · Sangat penting"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "fae16477-53c9-46cb-a683-7ed43799e656",
+      "type": "scale",
+      "title": "Secara keseluruhan, kurikulum telah membekali kompetensi yang dibutuhkan pada jenjang berikutnya atau dunia kerja.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "1 · Sangat tidak setuju",
+          "maxLabel": "5 · Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5fdbbf75-1392-40ec-a89a-402a7b3461c5",
+      "type": "textarea",
+      "title": "Mata kuliah, materi, atau pengalaman belajar apa yang perlu ditambahkan, diperkuat, atau dikurangi?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    },
+    {
+      "questionId": "dd3b053e-2454-456f-92cb-6da596d8c9b9",
+      "type": "textarea",
+      "title": "Saran utama Anda untuk pengembangan kurikulum program studi?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": ""
+        }
+      }
+    }
+  ]
+}

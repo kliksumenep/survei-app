@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "20f89659-32aa-4e81-98f9-3c93ffff6609",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Survei Kepuasan Orang Tua/Wali terhadap Layanan Sekolah",
+    "description": "Menilai komunikasi sekolah, layanan administrasi, keamanan, dukungan belajar, dan kemitraan dengan keluarga. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Orang tua/wali siswa yang anaknya terdaftar aktif di sekolah."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Sekolah & Lembaga Pendidikan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Survei Kepuasan Orang Tua/Wali terhadap Layanan Sekolah",
+    "description": "Menilai komunikasi sekolah, layanan administrasi, keamanan, dukungan belajar, dan kemitraan dengan keluarga.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "ae5a0f74-b099-4f15-80b2-196ce3308c50",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "81ff5ca5-40c2-47ab-a326-f87eb07302a1",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "PAUD/TK",
+            "SD/MI",
+            "SMP/MTs",
+            "SMA/SMK/MA",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "afd19db5-777d-4593-8405-108fc730e5be",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "04108387-54f3-4fc1-89a1-f392e5f84aae",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Informasi akademik dan kegiatan sekolah disampaikan tepat waktu",
+            "Guru/sekolah mudah dihubungi saat dibutuhkan",
+            "Proses administrasi sekolah jelas",
+            "Sekolah menjaga keamanan dan kenyamanan siswa",
+            "Sekolah melibatkan orang tua dalam dukungan belajar"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "74e1bb28-da5e-4cab-a759-9e4e77d9d9f3",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "6049b90d-46a2-465b-9316-38bdb9b8e69a",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "d963714d-809e-46c6-a384-82fc87791a8e",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Informasi akademik dan kegiatan sekolah disampaikan tepat waktu",
+            "Guru/sekolah mudah dihubungi saat dibutuhkan",
+            "Proses administrasi sekolah jelas",
+            "Sekolah menjaga keamanan dan kenyamanan siswa",
+            "Sekolah melibatkan orang tua dalam dukungan belajar"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "35e37f21-af95-4464-aa18-6794e787b10c",
+      "type": "textarea",
+      "title": "Apa yang paling perlu ditingkatkan agar kerja sama sekolah dan keluarga lebih baik?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

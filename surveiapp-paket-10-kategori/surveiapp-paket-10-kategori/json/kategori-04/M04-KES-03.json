@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "7f6a6d6a-80ff-46d4-9bb0-81a6dafa5eff",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Evaluasi Program Edukasi dan Promosi Kesehatan",
+    "description": "Mengukur keterjangkauan informasi, pemahaman pesan, perubahan pengetahuan, relevansi materi, dan niat perilaku sehat. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Peserta kegiatan edukasi kesehatan atau penerima materi promosi kesehatan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Rumah Sakit, Klinik & Lembaga Kesehatan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Program Edukasi dan Promosi Kesehatan",
+    "description": "Mengukur keterjangkauan informasi, pemahaman pesan, perubahan pengetahuan, relevansi materi, dan niat perilaku sehat.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "c4d9eef3-4f23-4fcf-9d10-bca64227ce78",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8c0906df-7e60-4418-b84a-e2f92b5e0f0e",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Gizi dan pola makan",
+            "Kesehatan ibu dan anak",
+            "Penyakit tidak menular",
+            "Kesehatan lingkungan",
+            "Kesehatan mental"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "92b35db1-e8dc-4acf-8952-45f4ef6c3c7f",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "73db7197-164b-407b-9dda-111baa250882",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Materi disampaikan dengan bahasa yang mudah dipahami",
+            "Informasi berasal dari sumber yang dapat dipercaya",
+            "Contoh yang diberikan relevan dengan kehidupan sehari-hari",
+            "Saya memahami tindakan pencegahan yang dianjurkan",
+            "Saya berniat menerapkan perilaku sehat yang dipelajari"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "da0c8463-c8f2-4a67-bcb8-1b214bfddfea",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "c36c919f-4774-4a65-815f-c37c11e05628",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "5e64af37-9522-4122-86db-d0f28125c63f",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Materi disampaikan dengan bahasa yang mudah dipahami",
+            "Informasi berasal dari sumber yang dapat dipercaya",
+            "Contoh yang diberikan relevan dengan kehidupan sehari-hari",
+            "Saya memahami tindakan pencegahan yang dianjurkan",
+            "Saya berniat menerapkan perilaku sehat yang dipelajari"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "8a8382c4-fd69-43fe-b6c6-cc1bbb89f6dc",
+      "type": "textarea",
+      "title": "Informasi atau topik kesehatan apa yang masih perlu dijelaskan lebih lanjut?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

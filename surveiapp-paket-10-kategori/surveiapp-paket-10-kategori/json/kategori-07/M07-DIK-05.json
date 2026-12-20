@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "9341b0c2-509c-4cbb-bd1f-28079f617833",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Asesmen Kebutuhan Pelatihan Guru dan Tenaga Kependidikan",
+    "description": "Memetakan kompetensi, tantangan pembelajaran, kebutuhan pelatihan, dukungan teknologi, dan prioritas pengembangan profesional. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Guru, kepala sekolah, atau tenaga kependidikan yang aktif bertugas."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Sekolah & Lembaga Pendidikan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Asesmen Kebutuhan Pelatihan Guru dan Tenaga Kependidikan",
+    "description": "Memetakan kompetensi, tantangan pembelajaran, kebutuhan pelatihan, dukungan teknologi, dan prioritas pengembangan profesional.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "abb6627f-d753-4d09-9876-cffe1e7f8c51",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "27fccdb8-4514-485c-bfb6-f5254ff87356",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Guru kelas/mapel",
+            "Kepala sekolah",
+            "Tenaga administrasi",
+            "Pustakawan/laboran",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7a882bd2-fcc0-4d82-ac54-03247e977d13",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "108ac84f-bc82-4d78-859d-76bc97d8c7d8",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Saya memahami kebutuhan pengembangan kompetensi diri",
+            "Saya memiliki akses pada sumber belajar profesional",
+            "Dukungan sekolah memadai untuk mengikuti pelatihan",
+            "Teknologi pembelajaran dapat digunakan secara efektif",
+            "Hasil pelatihan dapat diterapkan dalam pekerjaan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5bd13f2b-b83f-492f-ad2e-a9d7c82e9898",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "985f1479-6519-442a-aeab-e8f06cf9954d",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "32ba8176-dc86-4c90-8fd0-fcb3bd2cc65f",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Saya memahami kebutuhan pengembangan kompetensi diri",
+            "Saya memiliki akses pada sumber belajar profesional",
+            "Dukungan sekolah memadai untuk mengikuti pelatihan",
+            "Teknologi pembelajaran dapat digunakan secara efektif",
+            "Hasil pelatihan dapat diterapkan dalam pekerjaan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "35af1eff-65c3-4cdd-b08a-4f6727174d05",
+      "type": "textarea",
+      "title": "Topik pelatihan apa yang paling dibutuhkan dalam satu tahun ke depan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

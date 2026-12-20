@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "95df1c9d-9aaa-4ca5-8169-9dd7b6688bf8",
+  "slug": "",
+  "survey": {
+    "category": "organization",
+    "title": "Instrumen Baseline Kondisi Sosial dan Ekonomi Komunitas",
+    "description": "Menggambarkan kondisi awal rumah tangga/komunitas, akses layanan, sumber penghidupan, kerentanan, dan kebutuhan prioritas. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Rumah tangga atau perwakilan komunitas yang menjadi sasaran program pembangunan/pemberdayaan."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Lembaga Riset & Konsultan Survei",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Instrumen Baseline Kondisi Sosial dan Ekonomi Komunitas",
+    "description": "Menggambarkan kondisi awal rumah tangga/komunitas, akses layanan, sumber penghidupan, kerentanan, dan kebutuhan prioritas.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "95c133e9-b486-4b18-b633-5d792da01a8c",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "6f470525-0668-4aa5-9701-319540f51fe1",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pertanian/perikanan",
+            "Perdagangan",
+            "Pekerja formal",
+            "Pekerja informal",
+            "Tidak bekerja/lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "cc41c208-bb2c-4da7-b5fc-423d3976441f",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7a2912fa-c852-4708-98ee-a2f42453a543",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Rumah tangga memiliki akses air bersih dan sanitasi",
+            "Anggota keluarga memiliki akses pendidikan dan kesehatan",
+            "Sumber penghasilan relatif stabil",
+            "Warga memiliki akses terhadap informasi dan layanan publik",
+            "Kelompok rentan memperoleh dukungan yang dibutuhkan"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "3b0accce-8b08-4744-b066-0edbc5d3bcba",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "c7063c2b-eb59-42e4-b570-efa6d779af41",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "e479ebce-989e-417e-89d0-b6e01986c452",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Rumah tangga memiliki akses air bersih dan sanitasi",
+            "Anggota keluarga memiliki akses pendidikan dan kesehatan",
+            "Sumber penghasilan relatif stabil",
+            "Warga memiliki akses terhadap informasi dan layanan publik",
+            "Kelompok rentan memperoleh dukungan yang dibutuhkan"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "a5678daf-9dc3-4a08-a72d-5cc8d1a53925",
+      "type": "textarea",
+      "title": "Masalah apa yang paling memengaruhi kesejahteraan rumah tangga/komunitas?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

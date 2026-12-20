@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "8c62287c-baad-4bc3-8032-1cf08c81d73a",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Pengalaman Pembelajaran dan Efektivitas Perkuliahan",
+    "description": "Mengevaluasi proses pembelajaran pada satu mata kuliah atau kegiatan perkuliahan, termasuk kejelasan capaian, relevansi materi, metode, umpan balik, penilaian, dan hasil belajar.",
+    "surveyInfo": "Pikirkan satu mata kuliah atau kegiatan perkuliahan yang paling banyak Anda ikuti pada semester berjalan atau terakhir. Jawablah berdasarkan pengalaman Anda; jangan mencantumkan nama dosen, nama mahasiswa, NIM, atau informasi pribadi.",
+    "criteria": [
+      "Mahasiswa aktif pada perguruan tinggi.",
+      "Telah mengikuti satu mata kuliah atau kegiatan perkuliahan pada semester berjalan atau semester terakhir."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela. Saya memahami bahwa saya dapat berhenti kapan saja."
+  },
+  "organizer": {
+    "name": "Perguruan Tinggi",
+    "category": "Pendidikan Tinggi",
+    "responsible": {
+      "name": "Tim Evaluasi Pembelajaran",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "questions": [
+    {
+      "questionId": "28a1c67b-0438-4d77-beeb-1b07ebea297c",
+      "type": "input",
+      "title": "Apa fakultas dan program studi Anda?",
+      "description": "Opsional; jangan mencantumkan nama atau nomor identitas.",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Fakultas dan program studi",
+          "min": "",
+          "max": ""
+        }
+      }
+    },
+    {
+      "questionId": "m10-01-q02",
+      "type": "select",
+      "title": "Jenjang pendidikan yang sedang Anda tempuh?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "select": {
+          "options": [
+            "Diploma",
+            "Sarjana (S1)",
+            "Magister (S2)",
+            "Doktor (S3)",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0cc7aede-6393-40be-8b96-a352ece63ec7",
+      "type": "radio",
+      "title": "Moda pembelajaran apa yang paling sering Anda ikuti?",
+      "description": "Pilih berdasarkan mata kuliah atau kegiatan yang menjadi acuan jawaban.",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Tatap muka",
+            "Daring atau online",
+            "Blended atau hybrid",
+            "Praktikum atau praktik lapangan",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "7e12996e-371d-4740-9c5b-163b678a1fe1",
+      "type": "checkbox",
+      "title": "Metode pembelajaran apa yang Anda alami?",
+      "description": "Pilih semua yang sesuai.",
+      "required": true,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Ceramah atau penjelasan materi",
+            "Diskusi kelompok",
+            "Presentasi mahasiswa",
+            "Studi kasus",
+            "Praktikum atau simulasi",
+            "Proyek atau penugasan",
+            "Pembelajaran berbasis masalah",
+            "Pembelajaran berbasis teknologi",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "m10-01-q04",
+      "type": "checkbox",
+      "title": "Sumber belajar apa yang membantu Anda?",
+      "description": "Materi unik dari M10-AKA-01; pilih semua yang sesuai.",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Penjelasan dosen",
+            "Bahan bacaan atau modul",
+            "Diskusi kelas",
+            "Praktikum atau proyek",
+            "Platform pembelajaran",
+            "Belajar bersama teman",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "2cd49342-047a-4b10-b1e5-96ecf976dc16",
+      "type": "radio",
+      "title": "Seberapa sering perkuliahan berlangsung sesuai jadwal?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Selalu",
+            "Sering",
+            "Kadang-kadang",
+            "Jarang",
+            "Tidak pernah",
+            "Tidak ingat"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "m10-01-q06",
+      "type": "matrix",
+      "title": "Seberapa setuju Anda dengan pernyataan berikut?",
+      "description": "Nilai pengalaman pada mata kuliah atau kegiatan yang menjadi acuan.",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Tujuan dan capaian pembelajaran dijelaskan dengan jelas",
+            "Materi pembelajaran relevan dengan capaian pembelajaran",
+            "Umpan balik membantu saya memperbaiki pemahaman",
+            "Saya mendapat kesempatan untuk bertanya dan berdiskusi"
+          ],
+          "cols": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "5e76f196-6d97-4475-b82a-3b94bff0e9d8",
+      "type": "scale",
+      "title": "Materi perkuliahan disampaikan secara runtut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "1c71e990-38ae-4932-a60c-d9bb370d3586",
+      "type": "scale",
+      "title": "Materi perkuliahan mudah saya pahami.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "57891312-3691-4f62-b900-8595124853c0",
+      "type": "scale",
+      "title": "Metode pembelajaran membantu saya memahami materi.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "df468207-d5e8-47d1-8c40-76a2a3d8f372",
+      "type": "scale",
+      "title": "Tugas perkuliahan berkaitan dengan materi yang telah dipelajari.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "15cbe585-34d6-4e0c-87c8-388b21091c1e",
+      "type": "scale",
+      "title": "Penilaian perkuliahan mengukur capaian pembelajaran yang telah dijelaskan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "bfe28839-c7d0-48be-9821-2cf856d52dde",
+      "type": "scale",
+      "title": "Perkuliahan meningkatkan pengetahuan saya dalam bidang yang dipelajari.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "190ac4a4-725a-471d-8a8b-215f4f11d365",
+      "type": "scale",
+      "title": "Perkuliahan membantu saya mengembangkan keterampilan yang relevan.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "min": 1,
+          "max": 5,
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "9fa04660-78b2-4cbf-8a48-cc0f2e562729",
+      "type": "stars",
+      "title": "Secara keseluruhan, bagaimana penilaian Anda terhadap pengalaman pembelajaran?",
+      "description": "Berikan penilaian dari 1 sampai 5 bintang; bukan penilaian terhadap individu pengajar.",
+      "required": true,
+      "typeSettings": {
+        "stars": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "questionId": "558c374f-e89d-4fce-8080-3300bd91435e",
+      "type": "input",
+      "title": "Apa satu perubahan yang paling membantu meningkatkan pembelajaran?",
+      "description": "Opsional; jangan mencantumkan nama atau informasi pribadi.",
+      "required": false,
+      "typeSettings": {
+        "input": {
+          "inputType": "text",
+          "placeholder": "Tuliskan saran secara singkat",
+          "min": "",
+          "max": ""
+        }
+      }
+    }
+  ],
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Pengalaman Pembelajaran",
+    "description": "Rancangan review master evaluasi pembelajaran dan efektivitas perkuliahan.",
+    "image": ""
+  }
+}

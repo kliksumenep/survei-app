@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "06c7b071-1523-4fae-bbee-e8f1b6476b5b",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Sarana, Prasarana, dan Lingkungan Belajar Sekolah",
+    "description": "Menilai ruang kelas, sanitasi, perpustakaan, laboratorium, aksesibilitas, keamanan, dan fasilitas pendukung. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Siswa, guru, atau orang tua/wali yang mengetahui penggunaan fasilitas sekolah."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Sekolah & Lembaga Pendidikan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Sarana, Prasarana, dan Lingkungan Belajar Sekolah",
+    "description": "Menilai ruang kelas, sanitasi, perpustakaan, laboratorium, aksesibilitas, keamanan, dan fasilitas pendukung.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "a2a5cf33-85b4-4cc1-bf25-bff9dee996eb",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0e5be215-3bf5-498d-8ce7-615e37c8919c",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Siswa",
+            "Guru/tenaga kependidikan",
+            "Orang tua/wali",
+            "Komite sekolah",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "71a35696-fb95-43ce-a42a-ea3771b54594",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "e996224e-a763-4d59-adaf-e66f02980daa",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Ruang belajar bersih dan memiliki pencahayaan memadai",
+            "Toilet dan fasilitas sanitasi terawat",
+            "Perpustakaan/laboratorium mendukung pembelajaran",
+            "Area sekolah aman dan mudah diakses",
+            "Fasilitas mendukung kebutuhan siswa yang beragam"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0a1b71c9-1174-435d-935f-7bf7061389c1",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "d660a929-8ee1-40e0-8e7e-22be3e97c464",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "93f6ecc6-9472-4d8a-9cb1-6f75eaa3eb2e",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Ruang belajar bersih dan memiliki pencahayaan memadai",
+            "Toilet dan fasilitas sanitasi terawat",
+            "Perpustakaan/laboratorium mendukung pembelajaran",
+            "Area sekolah aman dan mudah diakses",
+            "Fasilitas mendukung kebutuhan siswa yang beragam"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "cf26218a-f7cf-4119-8434-dc89a4a256d2",
+      "type": "textarea",
+      "title": "Fasilitas apa yang paling perlu diperbaiki atau ditambahkan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}

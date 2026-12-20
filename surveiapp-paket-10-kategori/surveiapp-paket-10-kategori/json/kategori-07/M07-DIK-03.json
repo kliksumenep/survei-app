@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "surveyId": "4245a7eb-6f85-4b32-9775-52a5fca44b94",
+  "slug": "",
+  "survey": {
+    "category": "academic",
+    "title": "Evaluasi Pengalaman Belajar dan Praktik Pengajaran Guru",
+    "description": "Mengukur kejelasan tujuan, variasi metode, interaksi, umpan balik, pengelolaan kelas, dan dukungan belajar. Hasil survei digunakan sebagai bahan evaluasi dan perbaikan.",
+    "surveyInfo": "Partisipasi bersifat sukarela. Jawaban digunakan untuk analisis dan pengembangan layanan/program. Hindari mencantumkan data pribadi sensitif pada jawaban terbuka. Waktu pengisian sekitar 5–7 menit.",
+    "criteria": [
+      "Siswa atau orang tua/wali dengan instruksi menjawab sesuai pengalaman peran masing-masing."
+    ],
+    "consent": "Saya telah membaca informasi survei dan bersedia berpartisipasi secara sukarela."
+  },
+  "organizer": {
+    "name": "Survei App — Master Contoh",
+    "category": "Sekolah & Lembaga Pendidikan",
+    "responsible": {
+      "name": "Tim Pengelola Survei",
+      "role": "Penanggung Jawab Survei"
+    },
+    "contacts": {
+      "whatsapp": "",
+      "email": "",
+      "location": ""
+    }
+  },
+  "assets": {
+    "bannerImage": "",
+    "organizerLogo": ""
+  },
+  "openGraph": {
+    "title": "Evaluasi Pengalaman Belajar dan Praktik Pengajaran Guru",
+    "description": "Mengukur kejelasan tujuan, variasi metode, interaksi, umpan balik, pengelolaan kelas, dan dukungan belajar.",
+    "image": ""
+  },
+  "publication": {
+    "latestPublishedVersionId": "",
+    "latestPublishedAt": ""
+  },
+  "questions": [
+    {
+      "questionId": "e8c8596f-1b52-40fc-97ed-1955ba5f446c",
+      "type": "radio",
+      "title": "Apa peran atau posisi Anda dalam konteks survei ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Pengguna/penerima layanan",
+            "Anggota/peserta",
+            "Pengelola/penanggung jawab",
+            "Mitra/pihak terkait",
+            "Lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "0ce30cad-6a5e-44a4-a980-efe730849356",
+      "type": "radio",
+      "title": "Kategori atau jenis layanan/kegiatan yang paling relevan bagi Anda?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Bahasa",
+            "Matematika",
+            "Sains",
+            "Sosial",
+            "Kejuruan/lainnya"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "9884e7dc-9c85-4015-a8ba-9d6a68341c12",
+      "type": "radio",
+      "title": "Seberapa sering Anda berinteraksi dengan layanan/kegiatan ini?",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "radio": {
+          "options": [
+            "Baru pertama kali",
+            "Beberapa kali dalam setahun",
+            "Sekitar setiap bulan",
+            "Beberapa kali dalam sebulan",
+            "Hampir setiap minggu"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d2953b98-be0a-45dd-abb9-1e2754e626ba",
+      "type": "matrix",
+      "title": "Berikan penilaian Anda terhadap aspek-aspek berikut.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "matrix": {
+          "rows": [
+            "Tujuan pembelajaran dijelaskan dengan baik",
+            "Materi disampaikan dengan cara yang mudah dipahami",
+            "Guru memberi kesempatan bertanya dan berdiskusi",
+            "Umpan balik membantu siswa memperbaiki hasil belajar",
+            "Guru menciptakan suasana kelas yang menghargai siswa"
+          ],
+          "cols": [
+            "1 · Sangat tidak puas",
+            "2 · Tidak puas",
+            "3 · Cukup puas",
+            "4 · Puas",
+            "5 · Sangat puas"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "aefdd385-eb7e-430d-876e-d6132661169d",
+      "type": "scale",
+      "title": "Secara keseluruhan, pengalaman atau kondisi pada aspek yang dinilai telah memenuhi harapan saya.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "74725090-0f18-458c-9c71-0a366784f3d8",
+      "type": "scale",
+      "title": "Saya bersedia merekomendasikan layanan/program/organisasi ini kepada pihak lain.",
+      "description": "",
+      "required": true,
+      "typeSettings": {
+        "scale": {
+          "options": [
+            "1 · Sangat tidak setuju",
+            "2 · Tidak setuju",
+            "3 · Netral",
+            "4 · Setuju",
+            "5 · Sangat setuju"
+          ],
+          "min": 1,
+          "max": 5,
+          "minLabel": "Sangat tidak setuju",
+          "maxLabel": "Sangat setuju"
+        }
+      }
+    },
+    {
+      "questionId": "2628d4f4-b635-4125-b7a4-0ab3253c8d2c",
+      "type": "checkbox",
+      "title": "Aspek yang menurut Anda paling perlu diprioritaskan untuk perbaikan?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "checkbox": {
+          "options": [
+            "Tujuan pembelajaran dijelaskan dengan baik",
+            "Materi disampaikan dengan cara yang mudah dipahami",
+            "Guru memberi kesempatan bertanya dan berdiskusi",
+            "Umpan balik membantu siswa memperbaiki hasil belajar",
+            "Guru menciptakan suasana kelas yang menghargai siswa"
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "d0f2c9c1-e362-42eb-adc3-a9314ab68c88",
+      "type": "textarea",
+      "title": "Praktik pembelajaran apa yang paling membantu siswa memahami materi?",
+      "description": "",
+      "required": false,
+      "typeSettings": {
+        "textarea": {
+          "placeholder": "Tuliskan jawaban Anda secara ringkas."
+        }
+      }
+    }
+  ]
+}
